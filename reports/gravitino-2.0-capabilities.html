@@ -26,7 +26,7 @@
   --code-bg:#f7f8fa;
   --radius:8px;
   --page:1280px;
-  --reading:1040px;
+  --reading:1008px;
   --rail:232px;
   --gutter:40px;
   --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
@@ -169,6 +169,7 @@ button{font:inherit}
   white-space:nowrap;
 }
 .toc-sections a.is-active{color:var(--blue);font-weight:500}
+.toc-chapter:not(.is-active) .toc-sections{display:none}
 
 /* ============================================================
    SHELL / SUMMARY / CHAPTERS
@@ -191,6 +192,10 @@ main{max-width:none;margin:0;padding-bottom:8px}
 .summary ul{margin:0;padding-left:22px}
 .summary li{margin:6px 0;font-size:16px;line-height:1.8;color:var(--ink-2);text-wrap:pretty}
 .summary strong{color:var(--ink)}
+.summary p{margin:0 0 10px;font-size:16.5px;line-height:1.8;color:var(--ink-2)}
+.summary p:last-child{margin-bottom:0}
+.reading-path{margin:14px 0 0;font-size:14px;line-height:1.7;color:var(--muted)}
+.reading-path a{color:var(--blue)}
 
 .chapter{
   margin-top:40px;padding-top:24px;
@@ -358,7 +363,7 @@ tbody td code{
 .code-block pre{
   margin:0;padding:14px 16px;overflow-x:auto;
   color:var(--ink);font-family:var(--mono);
-  font-size:13px;line-height:1.7;
+  font-size:13.5px;line-height:1.7;
   white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2;
 }
 .code-block pre code{
@@ -500,14 +505,14 @@ body.lb-open{overflow:hidden}
 
 @media print{
   @page{size:A4;margin:18mm 15mm}
-  .topnav,.topline,.skip-link,.lightbox,.toc-rail{display:none!important}
+  .topnav,.topline,.skip-link,.lightbox,.toc-rail,.chapter-toc{display:none!important}
   .shell{display:block;width:auto;max-width:none;padding:0}
   .page{max-width:none;padding:0}
   .content-col{display:block}
   body{font-size:11pt;line-height:1.6}
   .chapter{break-inside:auto;page-break-inside:auto}
   .plate{break-inside:avoid;page-break-inside:avoid}
-  .figure-scroll{border:1px solid #ddd;padding:0;cursor:default}
+  .figure-scroll{border:1px solid var(--line);padding:0;cursor:default}
   .plate-foot p::after{content:""}
   .code-block pre{white-space:pre-wrap;overflow-wrap:anywhere}
   a{color:inherit;text-decoration:none}
@@ -532,7 +537,7 @@ body.lb-open{overflow:hidden}
 .dg-ui-bold{font-family:var(--sans);font-size:16px;font-weight:600;fill:var(--ink)}
 .dg-ui-dark{font-family:var(--sans);font-size:15px;fill:#ffffff}
 .dg-ui-dark-sm{font-family:var(--sans);font-size:13px;fill:#d0d6dd}
-.dg-title{font-family:var(--sans);font-size:30px;font-weight:600;fill:var(--ink);letter-spacing:-.01em}
+.dg-title{font-family:var(--sans);font-size:28px;font-weight:600;fill:var(--ink);letter-spacing:-.01em}
 .dg-title-sm{font-family:var(--sans);font-size:24px;font-weight:600;fill:var(--ink);letter-spacing:-.01em}
 .dg-cn{font-family:var(--sans);font-size:14px;fill:var(--muted)}
 .dg-cn-xs{font-family:var(--sans);font-size:13px;fill:var(--muted)}
@@ -574,8 +579,8 @@ body.lb-open{overflow:hidden}
     <p class="kicker">APACHE GRAVITINO 2.0.0 ｜ 2026-12-07 发布</p>
     <h1>Apache Gravitino 2.0：多了什么，现在能不能用</h1>
     <p class="subtitle">从只管数据在哪，到管数据是什么意思、谁能看、表健不健康</p>
-    <p class="abstract">Gravitino 原来是跨引擎、跨 catalog 的元数据目录，管表和权限。2.0 在技术元数据旁边加了三样东西：业务定义、按标签生效的访问规则、常驻的 Iceberg 表维护，并让它们共用一套所有权和访问控制。定义和标签已经能用；行级权限要换实验客户端；KMS 只有接口。</p>
-    <p class="meta">发布 2026-12-07 ｜ 调研 2026-12-08 ｜ 阅读时间约 15 分钟</p>
+    <p class="abstract">Gravitino 2.0 想解决的是「找到数据以后」的三件事：这份数据是什么意思，谁能看哪些行和列，表该不该整理。它把这些搬进元数据目录，但只做到定义和规则，执行仍在引擎和客户端。</p>
+    <p class="meta">发布 2026-12-07 ｜ 调研 2026-12-08 ｜ 阅读时间约 18 分钟</p>
   </div>
 </header>
 
@@ -596,13 +601,9 @@ body.lb-open{overflow:hidden}
 
     <section class="summary" id="summary">
       <h2>摘要</h2>
-      <ul>
-        <li><strong>是什么：</strong>Gravitino 是跨引擎元数据目录，2.0 加了三件业务能力：定义、权限、维护。</li>
-        <li><strong>语义：</strong>五类定义对象，能答「净收入怎么算」，但只存定义不算数。</li>
-        <li><strong>治理：</strong>策略挂标签，打一次沿目录树生效。行/列只支持 Iceberg。</li>
-        <li><strong>维护：</strong>四类 Iceberg 作业，alpha，要自带 Spark runtime。</li>
-        <li><strong>工程与判断：</strong>Secret 只有 memory，KMS 只有接口。能先试点的有定义、标签和 compaction。</li>
-      </ul>
+      <p>Gravitino 2.0 于 2026-12-07 发布。1.3.0 时它是跨引擎、跨 catalog 的元数据目录，管表和权限。2.0 在技术元数据旁加了三样东西：业务定义、按标签生效的访问规则、常驻的 Iceberg 表维护，并共用一套所有权与访问控制。</p>
+      <p>能用的是定义和标签。口径可以搬进目录，能授权、能导出，但 Gravitino 只存定义，不执行查询，也不替代数据权限。策略挂在标签上，打一次沿目录树生效。行过滤和列脱敏还是实验性的，只支持 Iceberg，要换 Datastrato 的 fork 客户端。表维护是 alpha，只有四类 Iceberg 作业，要自带 Spark runtime。</p>
+      <p>升级是迁移。数据库脚本先于新 server 执行，策略绑定要停机迁移，内置 IdP 用户要重置密码，外部 catalog 主键也变了。建议先用定义和标签做试点，行级权限只做 PoC，KMS 只当接口，表维护先接 compaction 和孤儿文件清理。</p>
     </section>
 
 <section class="chapter" id="section-1">
@@ -611,7 +612,8 @@ body.lb-open{overflow:hidden}
   </header>
   <div class="chapter-grid">
     <div class="article-col">
-<p class="lede">2.0 在元数据目录旁边加了三样东西：业务定义、标签权限、表维护，另有一批工程基础更新。</p>
+<p class="lede">2.0 在元数据目录旁边加了三样东西：定义、权限、维护。</p>
+<p>如果你熟悉 Hive Metastore，可以把它理解成跨引擎、跨 catalog 的 Metastore，外加权限和语义定义。比如同样是算「活跃客户」，财务、销售、运营的口径可能不一样；2.0 想把这些定义收进目录。另有一批工程基础更新。</p>
 <h3>变了什么，对你意味着什么</h3>
 <div class="table-block">
   <div class="table-head"><span class="th-title"><span>表 1</span>变了什么，对你意味着什么</span><span>EVIDENCE / NOTE</span></div>
@@ -630,7 +632,7 @@ body.lb-open{overflow:hidden}
       </tbody>
     </table>
   </div>
-  <p class="table-note">来源：2.0.0 官方文档、branch-2.0 源码与设计文档，抓取于 2026-12-08。</p>
+  <p class="table-note">来源：变了什么，对你意味着什么，取自 2.0.0 官方文档、branch-2.0 源码与设计文档；抓取于 2026-12-08。</p>
 </div>
 <p>一句话，它没有换掉原来的目录，也没有变成查询引擎。它把原来散在别处的东西搬进目录，并让这些东西和表共用一套权限。</p>
 <h3>四块能力现在是什么状态</h3>
@@ -645,14 +647,14 @@ body.lb-open{overflow:hidden}
         <th scope="col">还差什么</th>
       </tr></thead>
       <tbody>
-        <tr><td>业务语义层</td><td>四类对象未标实验性，本体与映射标 experimental</td><td>Domain、Glossary、知识库文章、语义模型</td><td>只管理定义，不执行查询；模型会静默过期；Ossie 默认版本与规范不一致</td></tr>
+        <tr><td>业务语义层</td><td>四类对象未标实验性，本体与映射标 experimental</td><td>业务域、术语表、知识库文章、语义模型</td><td>只管理定义，不执行查询；模型会静默过期；Ossie 默认版本与规范不一致</td></tr>
         <tr><td>标签化治理</td><td>核心机制正式，行过滤与列脱敏标 experimental</td><td>标签、策略、按标签授权、活跃角色收窄</td><td>行过滤与列脱敏依赖实验构建和 fork 客户端，只覆盖 Iceberg</td></tr>
         <tr><td>内置表维护</td><td>alpha</td><td>四类 Iceberg 作业，cron 与提交后触发</td><td>无 sort/cluster；不自带 Iceberg runtime；Kubernetes 只有 Operator 0.9.x</td></tr>
         <tr><td>工程基础</td><td>混合</td><td>Secret provider、Iceberg V3、MCP 写工具</td><td>KMS 只有接口；幂等默认关闭；联邦默认旁路鉴权</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="table-note">来源：2.0.0 官方文档、branch-2.0 源码与设计文档，抓取于 2026-12-08。</p>
+  <p class="table-note">来源：四块能力现在是什么状态，取自 2.0.0 官方文档、branch-2.0 源码与设计文档；抓取于 2026-12-08。</p>
 </div>
 <p>判断标准只有三条：文档有没有标 experimental 或 alpha；能力是否默认开启；实现是否要求替换官方依赖。行过滤三条全中，只能做 PoC；语义层的四类对象三条都不中，可以试点。</p>
 <h3>你在做哪件事，从哪读起</h3>
@@ -678,7 +680,7 @@ body.lb-open{overflow:hidden}
       </tbody>
     </table>
   </div>
-  <p class="table-note">来源：2.0.0 官方文档、branch-2.0 源码与设计文档，抓取于 2026-12-08。</p>
+  <p class="table-note">来源：你在做哪件事，从哪读起，取自 2.0.0 官方文档、branch-2.0 源码与设计文档；抓取于 2026-12-08。</p>
 </div>
 <p>只关心权限，直接读「权限还要一张表一张表地配吗」；只关心升级，读最后一章。</p>
     </div>
@@ -696,6 +698,7 @@ body.lb-open{overflow:hidden}
   <div class="chapter-grid">
     <div class="article-col">
 <p class="lede">口径能搬进目录，能授权、能导出，但它只存定义，不算数。</p>
+<p>比如财务分析师要查「净收入」，过去要问三个团队；现在他在目录里找到 orders 表，定义挂在表旁边。</p>
 <h3>五类对象，三种生命周期</h3>
 <p>五类对象各自归属不同，生命周期也不一样；只有语义模型按 revision 发布。</p>
 <div class="table-block">
@@ -709,23 +712,23 @@ body.lb-open{overflow:hidden}
         <th scope="col">唯一性</th>
       </tr></thead>
       <tbody>
-        <tr><td>Domain</td><td>metalake，可挂一层子域</td><td>DRAFT、PUBLISHED</td><td>全 metalake 唯一，含子域</td></tr>
-        <tr><td>Glossary term</td><td>metalake 加一个治理域</td><td>DRAFT、APPROVED、DEPRECATED</td><td>全 metalake 唯一，空白与大小写归一后</td></tr>
-        <tr><td>知识库文章</td><td>metalake 加一个治理域</td><td>DRAFT、PUBLISHED、DEPRECATED</td><td>名称由服务端生成，不可变</td></tr>
+        <tr><td>业务域（Domain）</td><td>metalake，顶层租户，可挂一层子域</td><td>DRAFT、PUBLISHED</td><td>全 metalake 唯一，含子域</td></tr>
+        <tr><td>术语（Glossary term）</td><td>metalake 加一个归属域</td><td>DRAFT、APPROVED、DEPRECATED</td><td>全 metalake 唯一，空白与大小写归一后</td></tr>
+        <tr><td>知识库文章</td><td>metalake 加一个归属域</td><td>DRAFT、PUBLISHED、DEPRECATED</td><td>名称由服务端生成，不可变</td></tr>
         <tr><td>语义模型</td><td>关系型 catalog 的 schema</td><td>按 revision 发布，默认保留 100 个修订</td><td>schema 内唯一</td></tr>
         <tr><td>本体与映射</td><td>本体属 metalake，映射属某个模型</td><td>文档未定义状态字段</td><td>一个模型对一个本体至多一份映射</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="table-note">来源：2.0.0 官方文档、branch-2.0 源码与设计文档，抓取于 2026-12-08。</p>
+  <p class="table-note">来源：语义对象与生命周期，取自 2.0.0 官方文档、branch-2.0 源码与设计文档；抓取于 2026-12-08。</p>
 </div>
 <p>几个容易踩的细节。每个 metalake 自带一个已发布的 <code>General</code> 域，不能改名或删除。子域只有一层，域名不超过 64 个字符，<code>*</code> 和 <code>system</code> 是保留名。术语层级单条路径最多 20 条边，并拒绝成环；同义词最多 20 个，每个不超过 128 个字符。知识库文章正文上限 1 MiB，只保留当前正文，覆盖写会用 <code>expectedRevision</code> 做并发校验。</p>
-<p>语义模型的「状态」不是实体状态，而是当前 revision 的状态。默认每次保存即发布，也可以配置延迟发布；显式发布过的 revision 永久可读。文档没有给改名之外的归档动作，这一点和 Domain、术语、文章的三态模型不同。</p>
-<h3>Domain 的成员不是一张表</h3>
-<p>Domain 的成员由 backing tag 派生，没有 add-member 或 remove-member API。一个域绑定一个标签，一个标签最多支撑一个域。对象携带该标签且不带值时，成为成员；标签带值就不算成员，并且会覆盖从祖先继承来的无值赋值。</p>
+<p>语义模型的「状态」不是实体状态，而是当前 revision 的状态。默认每次保存即发布，也可以配置延迟发布；显式发布过的 revision 永久可读。文档没有给改名之外的归档动作，这一点和业务域、术语、文章的三态模型不同。</p>
+<h3>业务域的成员不是一张表</h3>
+<p>业务域的成员由 backing tag 派生，没有 add-member 或 remove-member API。一个域绑定一个标签，一个标签最多支撑一个域。对象携带该标签且不带值时，成为成员；标签带值就不算成员，并且会覆盖从祖先继承来的无值赋值。</p>
 <div class="table-block">
-  <div class="table-head"><span class="th-title"><span>表 5</span>Domain 的三种成员关系</span><span>EVIDENCE / NOTE</span></div>
-  <div class="table-wrap" tabindex="0" role="region" aria-label="Domain 的三种成员关系，可横向滚动">
+  <div class="table-head"><span class="th-title"><span>表 5</span>业务域的三种成员关系</span><span>EVIDENCE / NOTE</span></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="业务域的三种成员关系，可横向滚动">
     <table>
       <thead><tr>
         <th scope="col">关系</th>
@@ -739,17 +742,17 @@ body.lb-open{overflow:hidden}
       </tbody>
     </table>
   </div>
-  <p class="table-note">来源：2.0.0 官方文档、branch-2.0 源码与设计文档，抓取于 2026-12-08。</p>
+  <p class="table-note">来源：业务域的三种成员关系，取自 2.0.0 官方文档、branch-2.0 源码与设计文档；抓取于 2026-12-08。</p>
 </div>
 <p>继承在读取时解析，不在对象上存储，所以给 catalog 打标签后，新建的表会立即成为成员。摘掉叶子上的标签不等于退出继承，要退出必须去改赋值源头。文档还明确：成员查询没有分页，也没有总数；外部 catalog 的空结果不能证明外部对象不存在，因为服务不会去爬后端。</p>
 <h3>Ossie 互通有一个版本陷阱</h3>
 <p>2.0 原生支持 Apache Ossie，一套供不同工具交换语义定义的开放规范。语义模型、本体与映射都可以按 Ossie 文档导入导出。模型导入走 <code>POST /catalogs/{catalog}/schemas/{schema}/semantic-models/ossie</code>，导出加 <code>?format=json|yaml</code>；本体和映射各有对应的 <code>/ossie</code> 端点。导入会新建对象，重名返回冲突。导出不是无损往返，原生读取响应不是 Ossie 导入文档，字段命名也不同，<code>primaryKey</code> 对应 <code>primary_key</code>，Gravitino 自有属性走根级 <code>GRAVITINO_PROPERTIES</code>，其 <code>data</code> 是字符串编码的 JSON。</p>
-<p>真正的问题是版本。语义模型的 <code>ossie-version</code> 默认 <code>0.2.0.dev0</code>，本体与映射默认 <code>0.3.0.dev0</code>。Ossie 规范已经写明没有 0.2.0 发布，声明 <code>0.2.0.dev0</code> 的文档必须改成 <code>0.3.0.dev0</code>。而 dbt 的 Ossie 支持只接受 <code>0.1.0</code> 和 <code>0.1.1</code>。三个工具各说各的版本，默认值不能拿来互通。跨工具交换前必须显式设置 <code>ossie-version</code>，并在消费端做一次导入验证。</p>
+<p>真正的问题是版本。语义模型的 <code>ossie-version</code> 默认 <code>0.2.0.dev0</code>，本体与映射默认 <code>0.3.0.dev0</code>。Ossie 规范已经写明没有 0.2.0 发布，声明 <code>0.2.0.dev0</code> 的文档必须改成 <code>0.3.0.dev0</code>。而 dbt 的 Ossie 支持只接受 <code>0.1.0</code> 和 <code>0.1.1</code>。三个工具各说各的版本，默认值不能拿来互通。跨工具交换前必须显式设置 <code>ossie-version</code>，并在消费端做一次导入验证。更根本的是，Ossie 0.3.0 本身还是 draft，规范原文说不要在生产依赖；Gravitino 的 schema 钉在 revision 3719487，规范一改就要跟。</p>
 <h3>它不执行查询，也不替代数据权限</h3>
-<p>文档把责任边界写得很清楚：Gravitino 管理定义，查询编译、执行、物化和发布引擎侧语义对象由消费方负责。它不执行指标表达式，也不因为你能加载语义模型就给你源数据的读权限。反过来，源表被改列或删列后，加载、导出、改名、改注释都不会重新校验，模型会静默过期。</p>
+<p>文档把责任边界写得很清楚：Gravitino 管理定义，查询编译、执行、物化和发布引擎侧语义对象由消费方负责。它不执行指标表达式，也不因为你能加载语义模型就给你源数据的读权限。反过来，源表被改列或删列后，加载、导出、改名、改注释都不会重新校验，模型会静默过期。老模型没有索引绑定，也没有自动回填；源改名保留关联但不重写 <code>Dataset.source</code>，删掉重建同名源会换 ID；指标改名等于换身份，必须显式重新绑定。</p>
 <p>权限上复用同一套所有权与访问控制。<code>USE_DOMAIN</code> 和 <code>MANAGE_DOMAIN</code> 只负责发现与管理，不授予 catalog、schema、表或任何后端数据权限。语义模型有 <code>CREATE_SEMANTIC_MODEL</code>、<code>USE_SEMANTIC_MODEL</code>、<code>MODIFY_SEMANTIC_MODEL</code>，删除只认 ownership，单有修改权限不够。本体与映射的 <code>CREATE_ONTOLOGY</code> 等权限只出现在本体文档里，没有进访问控制汇总表，实际是否生效需要实测。</p>
 <h3>它站在什么位置</h3>
-<p>它是 Apache 项目，不绑定单一厂商；比 DataHub 多出指标模型和本体映射，比 dbt 更靠近目录和权限。代价是它不执行，所有计算仍要回到引擎或下游语义层。逐项对照见附录 A。</p>
+<p>它是 Apache 项目，不绑定单一厂商；比 DataHub 多出指标模型和本体映射，比 dbt 更靠近目录和权限。代价是它不执行，所有计算仍要回到引擎或下游语义层。逐项对照见<a href="#appendix-comparison">附录「同类方案对照」</a>。</p>
     </div>
     <aside class="margin-col" aria-label="补充说明">
       <div class="margin-note"><div class="mn-label">Why / 为什么</div><p>定义和表住同一个目录，Agent 才能查到表的同时查到口径。</p></div>
@@ -765,6 +768,7 @@ body.lb-open{overflow:hidden}
   <div class="chapter-grid">
     <div class="article-col">
 <p class="lede">权限可以不再逐表配，打一次标签沿目录树生效；行级和列级还要实验构建。</p>
+<p>比如新入职的分析师只能看华东区域，过去要逐表配；现在给华东标签配一次策略。</p>
 <h3>标签继承是读时解析，最近赋值生效</h3>
 <p>继承只按标签名取最近赋值，不按标签之间的关系继承。</p>
 <p>标签是 metalake 级命名对象，可以挂在十类元数据对象上，包括列，但 metalake 本身不能挂。名称全局唯一，不超过 128 个字符，不能含点号，不能以 <code>gravitino_hidden_</code> 开头，这个前缀保留给内部策略标签。值可以是无值、任意值或枚举值，值约束创建后不能改。</p>
@@ -793,12 +797,12 @@ body.lb-open{overflow:hidden}
       </tbody>
     </table>
   </div>
-  <p class="table-note">来源：2.0.0 官方文档、branch-2.0 源码与设计文档，抓取于 2026-12-08。</p>
+  <p class="table-note">来源：内建策略类型与消费方，取自 2.0.0 官方文档、branch-2.0 源码与设计文档；抓取于 2026-12-08。</p>
 </div>
 <p>策略与标签的关联带一个 selector。<code>ALL_VALUES</code> 只看标签是否存在，标签无值也算存在；<code>TAG_VALUE</code> 要求某个生效赋值精确等于给定值，大小写敏感，无值标签直接拒绝。selector 属于关联本身，不能就地修改，要改只能删了重加。</p>
 <p>对象策略查询是只读派生结果。禁用策略后，标签关联还在，但对象查询不再返回它。1.3 里「禁用策略」只是建议性的，2.0 会真正剔除，升级前需要盘点一遍。</p>
 <h3>标签授权只能加，不能减</h3>
-<p><code>system_access_control</code> 把权限授予「活跃角色命中 <code>applicableRoles</code>」的调用者。这是加法，叠在对象级 RBAC 之上。RBAC 的显式 DENY 仍然胜出，包括被活跃角色排除掉的角色里的 DENY。要让它真正生效，<code>gravitino.authorization.enable</code> 和 <code>gravitino.authorization.tagBasedAuthorization.enabled</code> 两个开关都要打开，后者默认是 false。</p>
+<p><code>system_access_control</code> 把权限授予「活跃角色命中 <code>applicableRoles</code>」的调用者。这是加法，叠在对象级 RBAC 之上。RBAC 的显式 DENY 仍然胜出，包括被活跃角色排除掉的角色里的 DENY。要让它真正生效，<code>gravitino.authorization.enable</code> 和 <code>gravitino.authorization.tagBasedAuthorization.enabled</code> 两个开关都要打开，后者默认是 false；关着时策略可以建、关联可以加，但不产生任何权限。</p>
 <div class="table-block">
   <div class="table-head"><span class="th-title"><span>表 7</span>标签授权能授予与不能授予的权限</span><span>EVIDENCE / NOTE</span></div>
   <div class="table-wrap" tabindex="0" role="region" aria-label="标签授权能授予与不能授予的权限，可横向滚动">
@@ -812,10 +816,10 @@ body.lb-open{overflow:hidden}
       </tbody>
     </table>
   </div>
-  <p class="table-note">来源：2.0.0 官方文档、branch-2.0 源码与设计文档，抓取于 2026-12-08。</p>
+  <p class="table-note">来源：标签授权能授予与不能授予的权限，取自 2.0.0 官方文档、branch-2.0 源码与设计文档；抓取于 2026-12-08。</p>
 </div>
-<p>所以只给一张表授 <code>SELECT_TABLE</code> 还不够，调用者仍需要 catalog 和 schema 的使用权。列上的标签不会给它的表授予权限。这套边界决定了标签授权只能做「在已能到达的范围内加权限」，不能拿它当访问边界。</p>
-<p>活跃角色收窄通过 <code>X-Gravitino-Active-Roles</code> 请求头实现，值可以是角色列表、<code>ALL</code> 或 <code>NONE</code>，缺省是 <code>ALL</code>。规则有四条：只做减法，不能借此提权；DENY 仍然是全局的；ownership 不受影响；请求内所有判定都按收窄后的角色计算。限制在于 Spark 和 Trino 只能按 catalog 静态配置这个头，做不到按会话区分；Java 客户端可以在实例上按请求带 header。</p>
+<p>所以只给一张表授 <code>SELECT_TABLE</code> 还不够，调用者仍需要 catalog 和 schema 的使用权。列上的标签不会给它的表授予权限。这套边界决定了标签授权只能做「在已能到达的范围内加权限」，不能拿它当访问边界。把 access-control 策略关联到一个已经存在的 tag，会一次性覆盖当前所有命中该 tag 的对象；敏感 tag 应由管理员持有 ownership，并用 <code>DENY_APPLY_TAG</code> 收紧。</p>
+<p>活跃角色收窄通过 <code>X-Gravitino-Active-Roles</code> 请求头实现，值可以是角色列表、<code>ALL</code> 或 <code>NONE</code>，缺省是 <code>ALL</code>。规则有四条：只做减法，不能借此提权；DENY 仍然是全局的；ownership 不受影响；请求内所有判定都按收窄后的角色计算。限制在于 Spark 和 Trino 只能按 catalog 静态配置这个头，做不到按会话区分；Java 客户端可以在实例上按请求带 header。另外，配了 <code>authorization-provider=ranger</code> 或 <code>chain</code> 的 catalog 把鉴权下推给外部系统，这个头根本不进那条链路，收窄不会生效。</p>
 <h3>行过滤与列脱敏是实验性外挂</h3>
 <p>行过滤和列脱敏使用一套叫 <code>restricted-sql-v1</code> 的闭集表达式语言。表达式要先声明参数和返回类型，再写 SQL 体。行过滤返回 BOOLEAN，列脱敏恰好一个入参。所谓「按用户、按用户组」不是策略字段，而是表达式里的 <code>CURRENT_USER()</code> 和 <code>is_group_member('group')</code>。组信息来自认证器，Gravitino 不会因为开启授权就填充组，<code>simple</code> 认证下组相关分支会走非成员路径。嵌套组不支持。</p>
 <p>支持的类型和算子有限。注释、多语句、CAST、算术、子查询、限定名、嵌套字段都被拒绝。资源上限写得很细：整段定义 16 KiB，表达式节点 1024，嵌套深度 16，<code>IN</code> 元素 1000，参数 256。脱敏函数是九个闭集函数，包括 <code>mask_alphanum</code>、<code>show_first_4</code>、<code>show_last_4</code>、<code>truncate_to_year</code>、<code>sha256_global</code>、<code>sha256_query_local</code> 等，加一个固定值替换。</p>
@@ -831,7 +835,7 @@ body.lb-open{overflow:hidden}
 <h3>Lance 共用一套身份与权限</h3>
 <p>Lance 数据集和 Iceberg 表共用同一套用户、角色、权限和所有权。辅助模式下，Spark 等引擎把调用者身份和活跃角色透传给 Lance REST 服务，服务逐个请求交给 Gravitino 鉴权；只有匿名请求才回落到服务账号 <code>lance-rest-server</code>。standalone 模式不按用户鉴权，官方不推荐。</p>
 <p>边界也要写清楚：Lance 不发放按用户收窄的存储凭证，per-user 的临时凭证发放不在支持范围内。这意味着数据面的隔离仍要靠底层存储权限，元数据面的权限只解决「能不能看到这个数据集」。</p>
-<p>与 Ranger、Unity Catalog、OPA 的逐项对照见附录 A。最值得记住的一条是 Unity Catalog 明确不支持通过 Iceberg REST 访问带行过滤或列脱敏的表，Gravitino 恰好选在这条路上做。</p>
+<p>与 Ranger、Unity Catalog、OPA 的逐项对照见<a href="#appendix-comparison">附录「同类方案对照」</a>。最值得记住的一条是 Unity Catalog 明确不支持通过 Iceberg REST 访问带行过滤或列脱敏的表，Gravitino 恰好选在这条路上做。</p>
     </div>
     <aside class="margin-col" aria-label="补充说明">
       <div class="margin-note"><div class="mn-label">Why / 为什么</div><p>标签把逐表配置变成一次赋值，沿目录树生效。</p></div>
@@ -853,25 +857,25 @@ body.lb-open{overflow:hidden}
       <text x="150" y="50" class="dg-cn">行过滤与列脱敏，限制随 loadTable 下发</text>
 
       <rect x="50" y="96" width="180" height="92" rx="8" fill="#ffffff" stroke="#e6e9f0"/>
-      <text x="66" y="120" class="dg-mono-red">01 / POLICY</text>
+      <text x="66" y="120" class="dg-mono-red">POLICY</text>
       <text x="66" y="148" class="dg-ui-bold">策略</text>
       <text x="66" y="170" class="dg-cn-xs">row filter / column mask</text>
       <line x1="230" y1="142" x2="270" y2="142" stroke="#5c6370" stroke-width="1.5" marker-end="url(#arrow-rf)"/>
 
       <rect x="280" y="96" width="180" height="92" rx="8" fill="#ffffff" stroke="#e6e9f0"/>
-      <text x="296" y="120" class="dg-mono-red">02 / TAG</text>
+      <text x="296" y="120" class="dg-mono-red">TAG</text>
       <text x="296" y="148" class="dg-ui-bold">标签</text>
       <text x="296" y="170" class="dg-cn-xs">赋给表或列</text>
       <line x1="460" y1="142" x2="500" y2="142" stroke="#5c6370" stroke-width="1.5" marker-end="url(#arrow-rf)"/>
 
       <rect x="510" y="96" width="180" height="92" rx="8" fill="#ffffff" stroke="#e6e9f0"/>
-      <text x="526" y="120" class="dg-mono-red">03 / LOADTABLE</text>
+      <text x="526" y="120" class="dg-mono-red">LOADTABLE</text>
       <text x="526" y="148" class="dg-ui-bold">解析</text>
       <text x="526" y="170" class="dg-cn-xs">下发 read-restrictions</text>
       <line x1="690" y1="142" x2="730" y2="142" stroke="#5c6370" stroke-width="1.5" marker-end="url(#arrow-rf)"/>
 
       <rect x="740" y="96" width="180" height="92" rx="8" fill="#ffffff" stroke="#e6e9f0"/>
-      <text x="756" y="120" class="dg-mono-red">04 / READER</text>
+      <text x="756" y="120" class="dg-mono-red">READER</text>
       <text x="756" y="148" class="dg-ui-bold">执行</text>
       <text x="756" y="170" class="dg-cn-xs">客户端过滤与投影</text>
 
@@ -893,6 +897,7 @@ body.lb-open{overflow:hidden}
   <div class="chapter-grid">
     <div class="article-col">
 <p class="lede">表维护能交给它，但它是 alpha，只有四类 Iceberg 作业。</p>
+<p>比如一张 Iceberg 表每天写入，三天后小文件堆到几千个，运维要跑脚本合并。</p>
 <h3>三层不是三个产品</h3>
 <p>三层分别负责调度、命令行和跑 Spark，不是三个产品。</p>
 <div class="table-block">
@@ -911,9 +916,10 @@ body.lb-open{overflow:hidden}
       </tbody>
     </table>
   </div>
-  <p class="table-note">来源：2.0.0 官方文档、branch-2.0 源码与设计文档，抓取于 2026-12-08。</p>
+  <p class="table-note">来源：表维护的三层，取自 2.0.0 官方文档、branch-2.0 源码与设计文档；抓取于 2026-12-08。</p>
 </div>
 <p><code>optimizer</code> 是历史名字，配置键和脚本名都保留，不是第二个产品。服务本身不打包 Iceberg runtime，<code>gravitino-jobs</code> 的模板 <code>jars</code> 为空，需要把匹配 Spark、Scala、Iceberg 版本的 <code>iceberg-spark-runtime</code> 放进 <code>SPARK_HOME/jars</code>。测试基线是 Spark 3.5.x 加 Iceberg 1.11.0。</p>
+<p>先做三件事，否则不会跑。第一，至少成功跑过一次 <code>builtin-iceberg-update-stats</code>，否则 compaction 策略不会触发。第二，确认 <code>gravitino.job.executor</code> 不是默认的 <code>local</code>，否则 Spark 跑在 server 主机上。第三，开鉴权时配 <code>gravitino.maintenance.jobSubmitter</code>，并给该身份 <code>RUN_JOB</code> 和 <code>USE_JOB_TEMPLATE</code>。</p>
 <h3>四类作业与 alpha 的真实边界</h3>
 <p>内建四类 Iceberg 作业，都有策略处理器和直连 <code>runJob</code> 模板。</p>
 <div class="table-block">
@@ -933,17 +939,17 @@ body.lb-open{overflow:hidden}
       </tbody>
     </table>
   </div>
-  <p class="table-note">来源：2.0.0 官方文档、branch-2.0 源码与设计文档，抓取于 2026-12-08。</p>
+  <p class="table-note">来源：四类内置作业与默认值，取自 2.0.0 官方文档、branch-2.0 源码与设计文档；抓取于 2026-12-08。</p>
 </div>
 <p>「compaction 只支持 identity 分区」这句话在官方文档里找不到原文。原文是 alpha 内置范围「includes ... on identity-partitioned tables」，CLI 参考写的是「prefer identity-partitioned tables for the policy/strategy path」，同一页又明确策略路径会为非 identity 分区生成 <code>catalog.system.*</code> 谓词。代码里没有 identity-only 守卫，真正的失败点是 Spark filter 翻译，需要匹配的 Iceberg runtime 1.4 以上。更准确的说法是：alpha 推荐 identity 分区，非 identity 有代码路径，但可能在谓词翻译时失败，官方给的回退是直连加空 <code>where_clause</code> 做全表重写。</p>
 <p>sort 和 cluster 维护没有内建，需要自定义策略。非 Iceberg 表格式也没有内建，框架可以扩展，但开箱不可用。</p>
 <h3>触发、最近策略与指标</h3>
 <p>触发只有三种。<code>timeTrigger</code> 是六段 Quartz cron，秒级；<code>commitTrigger</code> 在 Iceberg REST 表更新成功后按 compaction、manifest 重写、快照过期的固定顺序链式执行；手动则走 CLI 或 <code>POST .../jobs/runs</code>。orphan 清理只支持 cron。<code>minIntervalMs</code> 只在提交触发下有效，默认 1 小时，cron 路径只靠 in-flight 检查防重。</p>
 <p>策略经标签下发，取最近一层。表标签覆盖 schema 标签，schema 覆盖 catalog。同一对象同类型有两个策略算冲突，这张表会被跳过，不会二选一。这个行为在排障时很容易被忽略。</p>
-<p>指标容易写错。维护的前后指标写进 Gravitino 元数据库的 <code>table_snapshot_metrics</code>，由作业内的三个内部回调写入，服务端 Prometheus 端点没有 maintenance 指标源。CLI 路径的指标另存到 <code>gravitino.optimizer.jdbcMetrics.*</code> 指向的 JDBC 库，和 TMS 存储是否互通，文档没有说明。</p>
+<p>指标容易写错。维护的前后指标写进 Gravitino 元数据库的 <code>table_snapshot_metrics</code>，由作业内的三个内部回调写入，服务端 Prometheus 端点没有 maintenance 指标源。CLI 路径的指标另存到 <code>gravitino.optimizer.jdbcMetrics.*</code> 指向的 JDBC 库，和 TMS（表维护服务）存储是否互通，文档没有说明。</p>
 <h3>执行器决定它能不能上生产</h3>
 <p>local 执行器在 server 主机上起 Spark 子进程，状态只在内存，重启后旧作业最终变成 FAILED，多 server 需要共享 staging 目录，适合测试。k8s 执行器提交 <code>SparkApplication</code>，状态在集群里，重启可继续，但没有队列和并发上限，突发会直接打到集群。状态拉取默认 5 分钟一轮，REST 里看到的状态可能滞后一个周期。</p>
-<p>与 Iceberg procedures、Databricks 预测优化、Snowflake 自动聚类的对照见附录 A。</p>
+<p>与 Iceberg procedures、Databricks 预测优化、Snowflake 自动聚类的对照见<a href="#appendix-comparison">附录「同类方案对照」</a>。</p>
     </div>
     <aside class="margin-col" aria-label="补充说明">
       <div class="margin-note"><div class="mn-label">Why / 为什么</div><p>维护从外部脚本变成常驻服务，价值在策略化和跨 catalog。</p></div>
@@ -958,7 +964,8 @@ body.lb-open{overflow:hidden}
   </header>
   <div class="chapter-grid">
     <div class="article-col">
-<p class="lede">2.0 的默认值里有四个必须改，另有 V3 和 KMS 两个容易误判的点。</p>
+<p class="lede">2.0 的默认值里有七个点要处理：五个必须改，V3 和 KMS 容易误判。</p>
+<p>比如你按默认值上线，客户端重试两次，订单表可能出现重复数据。</p>
 <h3>一张表：默认关、默认开错、只有接口</h3>
 <div class="table-block">
   <div class="table-head"><span class="th-title"><span>表 10</span>上线前要处理的默认值</span><span>EVIDENCE / NOTE</span></div>
@@ -971,15 +978,16 @@ body.lb-open{overflow:hidden}
       </tr></thead>
       <tbody>
         <tr><td>幂等写</td><td>默认关闭；不比较请求体；in-memory 多副本不去重</td><td>要开就配 JDBC，共享库，时钟同步</td></tr>
+        <tr><td>标签授权</td><td><code>tagBasedAuthorization.enabled</code> 默认 false，策略可建但不生效</td><td>两个开关都开，再验证一条策略</td></tr>
         <tr><td>远程 REST 联邦</td><td><code>disable-rest-authz</code> 默认 true</td><td>改成 false，或确认 IRC2 自己鉴权</td></tr>
-        <tr><td>MCP server</td><td>配了 token 后，不带 Authorization 会落到服务身份</td><td>多调用方加 <code>--no-service-identity-fallback</code></td></tr>
+        <tr><td>MCP server（Agent 调工具的接口）</td><td>配了 token 后，不带 Authorization 会落到服务身份</td><td>多调用方加 <code>--no-service-identity-fallback</code></td></tr>
         <tr><td>Secret</td><td>唯一内置 provider 是 memory，Base64 不是加密</td><td>生产自己实现 <code>SecretProvider</code></td></tr>
-        <tr><td>KMS</td><td>只有 <code>getKeyProperties</code> 接口，无实现</td><td>不要当加密能力</td></tr>
+        <tr><td>KMS（密钥管理服务）</td><td>只有 <code>getKeyProperties</code> 接口，无实现</td><td>不要当加密能力</td></tr>
         <tr><td>Iceberg V3</td><td><code>format-version</code> 默认 2，V3 必须 3</td><td>建表显式指定，连接器侧实测</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="table-note">来源：2.0.0 官方文档、branch-2.0 源码与设计文档，抓取于 2026-12-08。</p>
+  <p class="table-note">来源：上线前要处理的默认值，取自 2.0.0 官方文档、branch-2.0 源码与设计文档；抓取于 2026-12-08。</p>
 </div>
 <h3>四个上线前必须处理的点</h3>
 <p>幂等写默认关闭。打开后靠 <code>Idempotency-Key</code> 请求头，值必须是 UUIDv7。服务端只按方法、路径和查询参数判重，不比较请求体。同一个 key 配一个改过的请求体，会重放第一次的响应。默认的 in-memory 存储是节点本地的，多副本不去重。要用 JDBC 存储，多副本必须共享同一个 MySQL 或 PostgreSQL，时钟同步，key 生命周期大于最长请求时间加时钟偏差。</p>
@@ -987,7 +995,7 @@ body.lb-open{overflow:hidden}
 <p>MCP server 有三种认证：静态 token、OAuth 服务身份、逐请求透传。配置了前两种后，HTTP 请求不带 <code>Authorization</code> 会被当成服务身份，不是匿名。多调用方部署必须加 <code>--no-service-identity-fallback</code>。MCP 侧没有 OAuth 资源服务器那一套，凭据透传给 Gravitino，鉴权完全下推。</p>
 <p>Secret 只留 URN，读明文只有 <code>getSecrets</code> 一条路，缺 <code>USE_SECRETS</code> 返回 200 加空 map，不返回 403。唯一内置 provider 是 <code>memory</code>，文档自承 Base64 不是加密。KMS 只有 <code>getKeyProperties</code> 接口，没有实现，2.0.0 没有加密路径。</p>
 <h3>其余更新：V3、引擎版本、扫描规划</h3>
-<p>Iceberg V3 的类型映射覆盖 <code>variant</code>、<code>geometry</code>、<code>geography</code>、<code>timestamp_ns</code>，<code>format-version</code> 支持 1 到 4，默认 2，V3 类型必须用版本 3。连接器侧只有发布说明一处表述，分册没有细则。引擎矩阵有三处口径冲突，见附录 A。服务端扫描规划只承诺 <code>completed</code> 返回结构化 <code>file-scan-tasks</code>，不再输出旧版 <code>plan-tasks</code>。V3、REST、MCP 的细节见附录 B，引擎矩阵见附录 A。</p>
+<p>Iceberg V3 的类型映射覆盖 <code>variant</code>、<code>geometry</code>、<code>geography</code>、<code>timestamp_ns</code>，<code>format-version</code> 支持 1 到 4，默认 2，V3 类型必须用版本 3。连接器侧只有发布说明一处表述，分册没有细则。引擎矩阵有三处口径冲突，见<a href="#appendix-comparison">附录「同类方案对照」</a>。服务端扫描规划只承诺 <code>completed</code> 返回结构化 <code>file-scan-tasks</code>，不再输出旧版 <code>plan-tasks</code>。Trino 连接器新增视图管理，但只支持 Hive 或 Iceberg catalog，没有 Trino SQL 表示的视图会静默不可见；Flink 2.x 不支持 Hive catalog；Spark 4 只支持 Scala 2.13 和 JDK 17。V3、REST、MCP 的细节见<a href="#appendix-defaults">附录「默认值与版本口径」</a>，引擎矩阵见<a href="#appendix-comparison">附录「同类方案对照」</a>。</p>
     </div>
     <aside class="margin-col" aria-label="补充说明">
       <div class="margin-note"><div class="mn-label">Why / 为什么</div><p>默认值的问题通常在上线后才暴露，改起来最贵。</p></div>
@@ -1003,6 +1011,7 @@ body.lb-open{overflow:hidden}
   <div class="chapter-grid">
     <div class="article-col">
 <p class="lede">升级要停机、要迁移策略、要重置密码，不是换一个 jar。</p>
+<p>比如周五下午升级，数据库脚本跑完才发现策略绑定没迁移，周一早上权限全空。</p>
 <h3>五个硬动作与两个回滚点</h3>
 <ol>
   <li>数据库升级脚本必须在新 server 启动前执行，先备份、停机。</li>
@@ -1013,6 +1022,26 @@ body.lb-open{overflow:hidden}
 </ol>
 <p>另外，Spark 3.3、3.4 和 Trino 435 到 439 停止支持，Kafka 客户端升到 3.9.2，<code>gravitino.bypass.config.providers*</code> 会被拒绝。</p>
 <p>策略迁移和主键变更都可能回滚，先在快照环境演练。旧版和新版 server 不能在内部策略标签创建后混跑，旧版不认识这个前缀，会暴露或修改这些标签。</p>
+<p>还有四条会静默打断集成方。</p>
+<div class="table-block">
+  <div class="table-head"><span class="th-title"><span>表 11</span>升级时会被静默打断的集成方</span><span>EVIDENCE / NOTE</span></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="升级时会被静默打断的集成方，可横向滚动">
+    <table>
+      <thead><tr>
+        <th scope="col">集成类型</th>
+        <th scope="col">断点</th>
+        <th scope="col">怎么发现</th>
+      </tr></thead>
+      <tbody>
+        <tr><td>Ranger 下推</td><td>共享 owner role 改为带 ID 后缀，不会自动迁移</td><td>升级后检查 owner 是否还在</td></tr>
+        <tr><td>自建 <code>General</code> 域</td><td>域要改名，否则授权留在错域</td><td>升级前查一遍 <code>General</code> 域</td></tr>
+        <tr><td>策略 API 集成</td><td>写接口移除，Java 和 Python 方法改名</td><td>跑一遍策略读写</td></tr>
+        <tr><td>Python 客户端</td><td>拆成 extras，保留属性不再返回</td><td>装 extras，回归属性读取</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="table-note">来源：升级时会被静默打断的集成方，取自 2.0.0 官方文档、branch-2.0 源码与设计文档；抓取于 2026-12-08。</p>
+</div>
 <h3>上线前必须亲手验的八件事</h3>
 <ol>
   <li>行过滤在目标客户端上的行为。构造一个带 <code>read-restrictions</code> 的 <code>loadTable</code> 响应，确认客户端是拒绝、忽略还是报错。在 2.0.0 源码里没有找到能力协商实现，这是 fail-open 风险的关键。</li>
@@ -1034,16 +1063,16 @@ body.lb-open{overflow:hidden}
   </div>
 </section>
 
-<section class="chapter" id="section-7">
+<section class="chapter appendix" id="section-7">
   <header class="chapter-head">
     <h2>附录</h2>
   </header>
   <div class="chapter-grid">
     <div class="article-col">
-<h3>A 同类方案对照</h3>
+<h3 id="appendix-comparison">同类方案对照</h3>
 <h4>语义层：Gravitino、Snowflake、dbt、Unity Catalog、DataHub</h4>
 <div class="table-block">
-  <div class="table-head"><span class="th-title"><span>表 11</span>语义层四家对照</span><span>EVIDENCE / NOTE</span></div>
+  <div class="table-head"><span class="th-title"><span>表 12</span>语义层四家对照</span><span>EVIDENCE / NOTE</span></div>
   <div class="table-wrap" tabindex="0" role="region" aria-label="语义层四家对照，可横向滚动">
     <table>
       <thead><tr>
@@ -1061,11 +1090,11 @@ body.lb-open{overflow:hidden}
       </tbody>
     </table>
   </div>
-  <p class="table-note">来源：2.0.0 官方文档、branch-2.0 源码与设计文档，抓取于 2026-12-08。</p>
+  <p class="table-note">来源：语义层四家对照，取自 2.0.0 官方文档、branch-2.0 源码与设计文档；抓取于 2026-12-08。</p>
 </div>
 <h4>行过滤：Gravitino、Ranger、Unity Catalog、OPA</h4>
 <div class="table-block">
-  <div class="table-head"><span class="th-title"><span>表 12</span>行过滤四家对照</span><span>EVIDENCE / NOTE</span></div>
+  <div class="table-head"><span class="th-title"><span>表 13</span>行过滤四家对照</span><span>EVIDENCE / NOTE</span></div>
   <div class="table-wrap" tabindex="0" role="region" aria-label="行过滤四家对照，可横向滚动">
     <table>
       <thead><tr>
@@ -1084,11 +1113,11 @@ body.lb-open{overflow:hidden}
       </tbody>
     </table>
   </div>
-  <p class="table-note">来源：2.0.0 官方文档、branch-2.0 源码与设计文档，抓取于 2026-12-08。</p>
+  <p class="table-note">来源：行过滤四家对照，取自 2.0.0 官方文档、branch-2.0 源码与设计文档；抓取于 2026-12-08。</p>
 </div>
 <h4>表维护：Gravitino、Iceberg procedures、Databricks、Snowflake</h4>
 <div class="table-block">
-  <div class="table-head"><span class="th-title"><span>表 13</span>表维护做法对照</span><span>EVIDENCE / NOTE</span></div>
+  <div class="table-head"><span class="th-title"><span>表 14</span>表维护做法对照</span><span>EVIDENCE / NOTE</span></div>
   <div class="table-wrap" tabindex="0" role="region" aria-label="表维护做法对照，可横向滚动">
     <table>
       <thead><tr>
@@ -1107,12 +1136,12 @@ body.lb-open{overflow:hidden}
       </tbody>
     </table>
   </div>
-  <p class="table-note">来源：2.0.0 官方文档、branch-2.0 源码与设计文档，抓取于 2026-12-08。</p>
+  <p class="table-note">来源：表维护做法对照，取自 2.0.0 官方文档、branch-2.0 源码与设计文档；抓取于 2026-12-08。</p>
 </div>
-<p class="lede">Gravitino 的差异是「策略化、随标签走、能跨 catalog」，不是「维护算法更强」。它包装的仍然是 Iceberg 的那四个 procedure。</p>
+<p>Gravitino 的差异是「策略化、随标签走、能跨 catalog」，不是「维护算法更强」。它包装的仍然是 Iceberg 的那四个 procedure。</p>
 <h4>引擎矩阵：文档与发布说明的冲突</h4>
 <div class="table-block">
-  <div class="table-head"><span class="th-title"><span>表 14</span>引擎矩阵口径对照</span><span>EVIDENCE / NOTE</span></div>
+  <div class="table-head"><span class="th-title"><span>表 15</span>引擎矩阵口径对照</span><span>EVIDENCE / NOTE</span></div>
   <div class="table-wrap" tabindex="0" role="region" aria-label="引擎矩阵口径对照，可横向滚动">
     <table>
       <thead><tr>
@@ -1127,10 +1156,10 @@ body.lb-open{overflow:hidden}
       </tbody>
     </table>
   </div>
-  <p class="table-note">来源：2.0.0 官方文档、branch-2.0 源码与设计文档，抓取于 2026-12-08。</p>
+  <p class="table-note">来源：引擎矩阵口径对照，取自 2.0.0 官方文档、branch-2.0 源码与设计文档；抓取于 2026-12-08。</p>
 </div>
 <p>三处不一致要按文档执行，但要知道发布说明漏了什么。Flink 1.18 已经从文档里消失，发布说明没有声明；Flink 1.19 和 1.20 仍然支持，发布说明只提 2.x。Trino 的下界文档写 469，发布说明只提 479，440 到 468 的状态没有任何官方表述。升级前按目标版本查对应连接器文档，不要按发布说明的区间做兼容性判断。</p>
-<h3>B 默认值与版本口径核对</h3>
+<h3 id="appendix-defaults">默认值与版本口径核对</h3>
 <h4>Secret 与 KMS</h4>
 <p>Secret 管理把密码和访问密钥从实体属性里挪出去。创建 catalog、schema、fileset 时可以传 <code>secretBindings</code> 或 <code>secretReferences</code>，元数据里只留一个 secret URN，读取对象时不再返回明文。读明文只有 <code>GET .../objects/{type}/{fullName}/secrets</code> 一条路，缺 <code>USE_SECRETS</code> 时返回 HTTP 200 加空 map，不返回 403，这个语义在排障时很容易被误判成「没有配置」。</p>
 <p>本版唯一被文档点名的 provider 是 <code>memory</code>，文档自己写着「Base64, not encryption」，值在重启后丢失，只适合开发和测试。生产级的 Vault 或云 Secrets Manager 实现，文档没有给，需要自己实现 <code>SecretProvider</code>。</p>
@@ -1150,7 +1179,7 @@ gravitino.secret.provider.memory.className = org.apache.gravitino.secret.memory.
 <p>列默认值只能读，不能通过 Gravitino API 写。<code>unknown</code> 必须是可空列，只能通过 schema evolution 提升为具体类型。<code>geometry</code> 和 <code>geography</code> 不能做 identifier field，因为 Iceberg 不定义它们的相等性。</p>
 <h4>REST 三项增强</h4>
 <div class="table-block">
-  <div class="table-head"><span class="th-title"><span>表 15</span>REST 三项机制与缺口</span><span>EVIDENCE / NOTE</span></div>
+  <div class="table-head"><span class="th-title"><span>表 16</span>REST 三项机制与缺口</span><span>EVIDENCE / NOTE</span></div>
   <div class="table-wrap" tabindex="0" role="region" aria-label="REST 三项机制与缺口，可横向滚动">
     <table>
       <thead><tr>
@@ -1165,7 +1194,7 @@ gravitino.secret.provider.memory.className = org.apache.gravitino.secret.memory.
       </tbody>
     </table>
   </div>
-  <p class="table-note">来源：2.0.0 官方文档、branch-2.0 源码与设计文档，抓取于 2026-12-08。</p>
+  <p class="table-note">来源：REST 三项机制与缺口，取自 2.0.0 官方文档、branch-2.0 源码与设计文档；抓取于 2026-12-08。</p>
 </div>
 <p>幂等写的坑最具体。请求身份只看方法、路径和查询参数，不比较请求体。同一个 key 配一个改过的请求体，会重放第一次的响应，不会执行新请求。默认的 in-memory 存储是节点本地的，多副本下不保证去重，重试可能执行两次。要用 JDBC 存储，多副本必须共享同一个 MySQL 或 PostgreSQL，时钟同步，且 key 生命周期要大于最长请求时间加时钟偏差。</p>
 <p>联邦的坑在安全默认值。REST backend 默认 <code>disable-rest-authz=true</code>，IRC1 只做代理，鉴权交给 IRC2。如果 IRC2 本身不鉴权，这条链路就是裸的。文档自己给了 caution。改用服务账号模式时，IRC1 会强制鉴权，不受这个开关影响。</p>
@@ -1175,9 +1204,34 @@ gravitino.secret.provider.memory.className = org.apache.gravitino.secret.memory.
 <p>发布公告说「新增认证、逐请求鉴权和审计日志」，这个表述把 1.3 已有的能力算进去了。1.3 已经有逐请求转发和审计日志，2.0 的增量是 OAuth 服务身份、拒绝服务身份回退的开关、审计字段扩充和写工具。</p>
 <p>最需要注意的安全默认值：配置了 OAuth 或静态 token 后，HTTP 请求不带 <code>Authorization</code> 会被当成服务身份，而不是匿名。只要端点可被多个调用方访问，任何人不带头就能拿到服务身份的全部权限。多调用方部署必须加 <code>--no-service-identity-fallback</code>。</p>
 <p>从文档与实现看，MCP 侧没有 OAuth 资源服务器那一套，未发现 RFC 9728 元数据、<code>WWW-Authenticate</code> 声明或 token audience 校验。它把凭据透传给 Gravitino，鉴权完全下推。规范允许「不做授权方」，但这也意味着 MCP 层不能作为独立的安全边界。</p>
-<h3>C 取证方法与未决问题</h3>
+<h3 id="appendix-evidence">取证方法与未决问题</h3>
 <h4>取证方法与口径</h4>
 <p>四个方向分别取证，再逐条回查官方文档与源码。语义层和治理部分以文档站 2.0.0 为准，表维护补充了 <code>design-docs</code> 与 <code>maintenance/</code> 源码，工程基础部分补充了 Iceberg REST OpenAPI 和 MCP 规范。三方口径冲突时保留冲突，并写清各自出处。竞品信息只取各自官方文档，搜索工具本次不可用，未覆盖到的能力一律标未证实。</p>
+<h4>术语</h4>
+<div class="table-block">
+  <div class="table-head"><span class="th-title"><span>表 17</span>术语</span><span>EVIDENCE / NOTE</span></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="术语，可横向滚动">
+    <table>
+      <thead><tr>
+        <th scope="col">术语</th>
+        <th scope="col">一句话解释</th>
+      </tr></thead>
+      <tbody>
+        <tr><td>Gravitino</td><td>跨引擎、跨 catalog 的元数据目录，2.0 加入语义、权限与维护</td></tr>
+        <tr><td>metalake</td><td>顶层租户，下面挂 catalog、schema 和表</td></tr>
+        <tr><td>业务域（Domain）</td><td>给数据资产分组的业务分类，成员由标签派生</td></tr>
+        <tr><td>归属域</td><td>术语或知识库文章所属的业务域</td></tr>
+        <tr><td>Ossie</td><td>跨工具交换语义定义的开放规范，仍是 draft</td></tr>
+        <tr><td>KMS</td><td>密钥管理服务，这一版只有接口</td></tr>
+        <tr><td>MCP</td><td>Agent 调用外部工具的协议，这里是 Gravitino 的 MCP server</td></tr>
+        <tr><td>TMS</td><td>表维护服务</td></tr>
+        <tr><td>IRC</td><td>Iceberg REST 服务，Gravitino 的 Iceberg REST 实现</td></tr>
+        <tr><td>alpha / experimental</td><td>官方成熟度标记，alpha 更早，experimental 更不稳定</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="table-note">来源：术语，取自 2.0.0 官方文档、branch-2.0 源码与设计文档；抓取于 2026-12-08。</p>
+</div>
 <h4>未决问题</h4>
 <ul>
   <li>行过滤的失败状态码与 fail-open 行为。文档只写「失败即失败」，源码抛 <code>IllegalStateException</code>，没有专门的 HTTP 映射。</li>
@@ -1225,7 +1279,7 @@ gravitino.secret.provider.memory.className = org.apache.gravitino.secret.memory.
   </main>
 
   <footer class="site-footer">
-    <p>基于 Gravitino 2.0.0 官方文档、branch-2.0 源码与 Iceberg/Ossie 规范整理 · 2026-12-08</p>
+    <p>基于 Gravitino 2.0.0 官方文档、branch-2.0 源码与 Iceberg/Ossie 规范整理 · 主题版本 2.0.0 · 2026-12-08</p>
     <p><a href="#top">回到顶部</a></p>
   </footer>
   </div>
@@ -1491,7 +1545,8 @@ gravitino.secret.provider.memory.className = org.apache.gravitino.secret.memory.
     nav.appendChild(label);
     nav.appendChild(ol);
     var lede = chapter.querySelector('.article-col > .lede');
-    var anchor = lede || chapter.querySelector('.chapter-head');
+    var scene = lede ? lede.nextElementSibling : null;
+    var anchor = (scene && scene.tagName === 'P') ? scene : (lede || chapter.querySelector('.chapter-head'));
     if (anchor) anchor.insertAdjacentElement('afterend', nav);
   });
 
