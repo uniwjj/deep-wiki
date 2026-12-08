@@ -601,9 +601,9 @@ body.lb-open{overflow:hidden}
 
     <section class="summary" id="summary">
       <h2>摘要</h2>
-      <p>Gravitino 2.0 于 2026-12-07 发布。1.3.0 时它是跨引擎、跨 catalog 的元数据目录，管表和权限。2.0 在技术元数据旁加了三样东西：业务定义、按标签生效的访问规则、常驻的 Iceberg 表维护，并共用一套所有权与访问控制。</p>
-      <p>能用的是定义和标签。口径可以搬进目录，能授权、能导出，但 Gravitino 只存定义，不执行查询，也不替代数据权限。策略挂在标签上，打一次沿目录树生效。行过滤和列脱敏还是实验性的，只支持 Iceberg，要换 Datastrato 的 fork 客户端。表维护是 alpha，只有四类 Iceberg 作业，要自带 Spark runtime。</p>
-      <p>升级是迁移。数据库脚本先于新 server 执行，策略绑定要停机迁移，内置 IdP 用户要重置密码，外部 catalog 主键也变了。建议先用定义和标签做试点，行级权限只做 PoC，KMS 只当接口，表维护先接 compaction 和孤儿文件清理。</p>
+      <p>2.0 最大的新增是业务语义层：业务域、术语表、知识库文章、语义模型、本体与映射五类对象从 wiki、BI 和同事脑子里搬进了跨引擎、跨 catalog 的元数据目录，查得到表就查得到定义，定义和表共用一套权限。它只存定义，不执行查询，可按 Ossie 导入导出。</p>
+      <p>其次是治理：策略从绑对象改成绑标签，打一次沿目录树生效；行过滤和列脱敏还是实验性的，只支持 Iceberg。表维护是 alpha，只有四类 Iceberg 作业；另有五个默认值必须改，幂等、联邦鉴权、MCP 服务身份都在里面。</p>
+      <p>升级要迁数据库、迁策略绑定、重置密码。先用定义和标签做试点，行级权限只做 PoC，KMS 只当接口。</p>
     </section>
 
 <section class="chapter" id="section-1">
@@ -612,49 +612,51 @@ body.lb-open{overflow:hidden}
   </header>
   <div class="chapter-grid">
     <div class="article-col">
-<p class="lede">2.0 在元数据目录旁边加了三样东西：定义、权限、维护。</p>
-<p>如果你熟悉 Hive Metastore，可以把它理解成跨引擎、跨 catalog 的 Metastore，外加权限和语义定义。比如同样是算「活跃客户」，财务、销售、运营的口径可能不一样；2.0 想把这些定义收进目录。另有一批工程基础更新。</p>
+<p class="lede">业务语义层是唯一的新增面，其余三块是改造、包装和配套。</p>
+<p>如果你熟悉 Hive Metastore，可以把它理解成跨引擎、跨 catalog 的 Metastore，外加权限和语义定义。比如同样是算「活跃客户」，财务、销售、运营的口径可能不一样；2.0 想把这些定义收进目录。具体说，它新增了五类对象和一套 Ossie 互操作；其他三块要么改造已有机制，要么是配套。</p>
 <h3>变了什么，对你意味着什么</h3>
 <div class="table-block">
   <div class="table-head"><span class="th-title"><span>表 1</span>变了什么，对你意味着什么</span><span>EVIDENCE / NOTE</span></div>
   <div class="table-wrap" tabindex="0" role="region" aria-label="变了什么，对你意味着什么，可横向滚动">
     <table>
       <thead><tr>
+        <th scope="col">性质</th>
         <th scope="col">你原来的做法</th>
         <th scope="col">2.0 多出来的东西</th>
         <th scope="col">对你的直接变化</th>
       </tr></thead>
       <tbody>
-        <tr><td>口径记在 wiki、BI、同事脑子里</td><td>业务域、术语表、知识库文章、语义模型、本体与映射</td><td>定义和表住同一个目录，查到表就能查到口径；但只存定义，不算数</td></tr>
-        <tr><td>权限一张表一张表配</td><td>策略挂标签，标签赋给 catalog、schema、表、列</td><td>打一次标签沿目录树生效；行过滤、列脱敏要实验构建</td></tr>
-        <tr><td>小文件、旧快照靠脚本和外部调度</td><td>内置表维护服务，四类 Iceberg 作业</td><td>按 cron 或提交后触发；alpha，要自带 Spark runtime</td></tr>
-        <tr><td>语义定义锁在某个 BI 工具里</td><td>Ossie YAML/JSON 导入导出</td><td>可以跨工具搬，但版本号要对齐</td></tr>
+        <tr><td>新增面</td><td>口径记在 wiki、BI、同事脑子里</td><td>业务域、术语表、知识库文章、语义模型、本体与映射，可按 Ossie 导入导出</td><td>定义和表住同一个目录，查到表就能查到口径；但只存定义，不算数</td></tr>
+        <tr><td>改造面</td><td>权限一张表一张表配</td><td>策略挂标签，标签赋给 catalog、schema、表、列</td><td>打一次标签沿目录树生效；行过滤、列脱敏要实验构建</td></tr>
+        <tr><td>包装式新增</td><td>小文件、旧快照靠脚本和外部调度</td><td>内置表维护服务，四类 Iceberg 作业</td><td>按 cron 或提交后触发；alpha，要自带 Spark runtime</td></tr>
+        <tr><td>配套面</td><td>连接密码、版本兼容、Agent 接入各管一摊</td><td>Secret、Iceberg V3、REST 幂等与联邦、MCP 写工具</td><td>五个默认值必须改；KMS 只有接口</td></tr>
       </tbody>
     </table>
   </div>
   <p class="table-note">来源：变了什么，对你意味着什么，取自 2.0.0 官方文档、branch-2.0 源码与设计文档；抓取于 2026-12-08。</p>
 </div>
 <p>一句话，它没有换掉原来的目录，也没有变成查询引擎。它把原来散在别处的东西搬进目录，并让这些东西和表共用一套权限。</p>
-<h3>四块能力现在是什么状态</h3>
+<h3>四块变更的性质与状态</h3>
 <div class="table-block">
-  <div class="table-head"><span class="th-title"><span>表 2</span>四块能力现在是什么状态</span><span>EVIDENCE / NOTE</span></div>
-  <div class="table-wrap" tabindex="0" role="region" aria-label="四块能力现在是什么状态，可横向滚动">
+  <div class="table-head"><span class="th-title"><span>表 2</span>四块变更的性质与状态</span><span>EVIDENCE / NOTE</span></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="四块变更的性质与状态，可横向滚动">
     <table>
       <thead><tr>
         <th scope="col">能力块</th>
+        <th scope="col">性质</th>
         <th scope="col">状态</th>
         <th scope="col">现在能做什么</th>
         <th scope="col">还差什么</th>
       </tr></thead>
       <tbody>
-        <tr><td>业务语义层</td><td>四类对象未标实验性，本体与映射标 experimental</td><td>业务域、术语表、知识库文章、语义模型</td><td>只管理定义，不执行查询；模型会静默过期；Ossie 默认版本与规范不一致</td></tr>
-        <tr><td>标签化治理</td><td>核心机制正式，行过滤与列脱敏标 experimental</td><td>标签、策略、按标签授权、活跃角色收窄</td><td>行过滤与列脱敏依赖实验构建和 fork 客户端，只覆盖 Iceberg</td></tr>
-        <tr><td>内置表维护</td><td>alpha</td><td>四类 Iceberg 作业，cron 与提交后触发</td><td>无 sort/cluster；不自带 Iceberg runtime；Kubernetes 只有 Operator 0.9.x</td></tr>
-        <tr><td>工程基础</td><td>混合</td><td>Secret provider、Iceberg V3、MCP 写工具</td><td>KMS 只有接口；幂等默认关闭；联邦默认旁路鉴权</td></tr>
+        <tr><td>业务语义层</td><td>新增面</td><td>四类对象未标实验性，本体与映射标 experimental</td><td>业务域、术语表、知识库文章、语义模型</td><td>只管理定义，不执行查询；模型会静默过期；Ossie 默认版本与规范不一致</td></tr>
+        <tr><td>标签化治理</td><td>改造面</td><td>核心机制正式，行过滤与列脱敏标 experimental</td><td>标签、策略、按标签授权、活跃角色收窄</td><td>行过滤与列脱敏依赖实验构建和 fork 客户端，只覆盖 Iceberg</td></tr>
+        <tr><td>内置表维护</td><td>包装式新增</td><td>alpha</td><td>四类 Iceberg 作业，cron 与提交后触发</td><td>无 sort/cluster；不自带 Iceberg runtime；Kubernetes 只有 Operator 0.9.x</td></tr>
+        <tr><td>工程基础</td><td>配套面</td><td>混合</td><td>Secret provider、Iceberg V3、MCP 写工具</td><td>KMS 只有接口；幂等默认关闭；联邦默认旁路鉴权</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="table-note">来源：四块能力现在是什么状态，取自 2.0.0 官方文档、branch-2.0 源码与设计文档；抓取于 2026-12-08。</p>
+  <p class="table-note">来源：四块变更的性质与状态，取自 2.0.0 官方文档、branch-2.0 源码与设计文档；抓取于 2026-12-08。</p>
 </div>
 <p>判断标准只有三条：文档有没有标 experimental 或 alpha；能力是否默认开启；实现是否要求替换官方依赖。行过滤三条全中，只能做 PoC；语义层的四类对象三条都不中，可以试点。</p>
 <h3>你在做哪件事，从哪读起</h3>
