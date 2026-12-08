@@ -628,7 +628,7 @@ body.lb-open{overflow:hidden}
       </tr></thead>
       <tbody>
         <tr><td>元数据目录</td><td>metalake、catalog、schema、表</td><td>不变</td><td>引擎、目录</td></tr>
-        <tr><td>业务语义</td><td>无</td><td>业务域、术语、文章、语义模型、本体</td><td>人、Agent、BI</td></tr>
+        <tr><td>业务语义层</td><td>无</td><td>业务域、术语、文章、语义模型、本体</td><td>人、Agent、BI</td></tr>
         <tr><td>访问规则</td><td>策略直接绑对象</td><td>策略挂标签；行/列实验</td><td>人、Agent、引擎</td></tr>
         <tr><td>表维护</td><td>optimizer CLI</td><td>常驻服务，alpha</td><td>运维</td></tr>
         <tr><td>接口</td><td>REST、Iceberg REST</td><td>加 V3、幂等、扫描规划、联邦、MCP</td><td>引擎、Agent</td></tr>
@@ -1202,7 +1202,7 @@ gravitino.secret.provider.memory.className = org.apache.gravitino.secret.memory.
 <p>从文档与实现看，MCP 侧没有 OAuth 资源服务器那一套，未发现 RFC 9728 元数据、<code>WWW-Authenticate</code> 声明或 token audience 校验。它把凭据透传给 Gravitino，鉴权完全下推。规范允许「不做授权方」，但这也意味着 MCP 层不能作为独立的安全边界。</p>
 <h3 id="appendix-evidence">取证方法与未决问题</h3>
 <h4>取证方法与口径</h4>
-<p>四个方向分别取证，再逐条回查官方文档与源码。语义层和治理部分以文档站 2.0.0 为准，表维护补充了 <code>design-docs</code> 与 <code>maintenance/</code> 源码，其他更新部分补充了 Iceberg REST OpenAPI 和 MCP 规范。三方口径冲突时保留冲突，并写清各自出处。竞品信息只取各自官方文档，搜索工具本次不可用，未覆盖到的能力一律标未证实。</p>
+<p>四个方向分别取证，再逐条回查官方文档与源码。业务语义层和访问规则部分以文档站 2.0.0 为准，表维护补充了 <code>design-docs</code> 与 <code>maintenance/</code> 源码，其他更新部分补充了 Iceberg REST OpenAPI 和 MCP 规范。三方口径冲突时保留冲突，并写清各自出处。竞品信息只取各自官方文档，搜索工具本次不可用，未覆盖到的能力一律标未证实。</p>
 <h4>术语</h4>
 <div class="table-block">
   <div class="table-head"><span class="th-title"><span>表 16</span>术语</span><span>EVIDENCE / NOTE</span></div>
