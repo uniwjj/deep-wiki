@@ -5,7 +5,7 @@ aliases: [Deep Study, 知识库首页]
 tags: [meta, summary]
 sources: [2026/05/10/lint-stub.md]
 created: 2026-05-09
-updated: 2026-11-23
+updated: 2026-12-08
 ---
 
 # Deep Study
@@ -33,6 +33,7 @@ updated: 2026-11-23
 
 ## 最近更新
 
+- [[gravitino-2-0]] — Gravitino 2.0（2026-12-07）：业务语义层五部分（Domain / Glossary / 知识库文章 / 语义模型 / 本体与映射）+ Ossie 原生导入导出；标签化策略与行列级控制（实验性）、Lance 同权、内置表维护；1.3 升级需迁移策略绑定
 - [[taobao-flash-ontology-platform]] — 淘宝闪购本体平台（阿里技术，2026-11-18）：三层元模型（3E/1L/7S）+ 单向派生链路；变更查重、三方合并、回调对账与稳定标识；四端 18 方法「只提供定义、不承担计算」，机器可读性三问
 - [[taobao-flash-query-evolution]] — 淘宝闪购查询链路（阿里技术，2026-11-18）：三代引擎演进 GDB → OpenSearch/Hologres → NeuG 多模图数据库；节点先于边、MERGE 三层幂等与写租约；RRF 融合 + 降级契约；9511 条回放评测（Top-1 命中 54.2% vs 42.8%）
 - [[livex-wiki]] — LiveX Wiki（大淘宝直播互动，2026-11-20）：Coding Agent 的业务知识库——域/场景/共享知识三层、层次索引 + Agentic Search 五步消费、冷启/自更新/自审查 + Git 五道门禁；同批次端到端生码综合得分较无知识库 +54.5% / +23.8%（均值 39.15%），较 RAG +44.3% / +15.9%（均值 30.1%），链路 F1 1.38 : 0.10

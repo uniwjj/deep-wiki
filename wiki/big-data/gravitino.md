@@ -1,16 +1,18 @@
 ---
 title: Apache Gravitino
-description: 统一元数据湖——高性能/地理分布式/联邦化定位、Metalake→Catalog→Schema→Table 四层对象模型、统一 REST API、与 Hive Metastore 关系、RBAC 授权下推、AI 模型元数据、与 DataHub/Unity Catalog 对比
+description: 统一元数据湖——高性能/地理分布式/联邦化定位、Metalake→Catalog→Schema→Table 四层对象模型、统一 REST API、与 Hive Metastore 关系、RBAC 授权下推、AI 模型元数据、与 DataHub/Unity Catalog 对比；2.0 加入业务语义层、标签化策略与表维护
 aliases: [Gravitino, Apache Gravitino, 元数据湖, Metadata Lake, 统一元数据管理]
 tags: [big-data, tool, concept]
-sources: [2026/07/01/gravitino-core-objects.html, 2026/07/01/gravitino-governance-paradigm.html, 2026/07/01/gravitino-enterprise-architecture.html, 2026/07/01/gravitino-federated-lake.html, 2026/07/01/gravitino-geo-distributed.html, 2026/07/01/gravitino-unified-bloodline.html, 2026/07/01/gravitino-ml-practice.html, 2026/07/01/gravitino-1-0-context.html, 2026/07/01/gravitino-xiaomi-upgrade.html, 2026/07/01/gravitino-ranger-auth.html, 2026/07/01/gravitino-tbds-upgrade.html, 2026/07/01/gravitino-hive-iceberg-kafka.html, 2026/07/01/gravitino-datahub-unity-comparison.html, 2026/07/01/gravitino-bilibili-practice.html, 2026/07/01/gravitino-multimodal-lakehouse.html, 2026/07/01/gravitino-ai-unified.html]
+sources: [2026/07/01/gravitino-core-objects.html, 2026/07/01/gravitino-governance-paradigm.html, 2026/07/01/gravitino-enterprise-architecture.html, 2026/07/01/gravitino-federated-lake.html, 2026/07/01/gravitino-geo-distributed.html, 2026/07/01/gravitino-unified-bloodline.html, 2026/07/01/gravitino-ml-practice.html, 2026/07/01/gravitino-1-0-context.html, 2026/07/01/gravitino-xiaomi-upgrade.html, 2026/07/01/gravitino-ranger-auth.html, 2026/07/01/gravitino-tbds-upgrade.html, 2026/07/01/gravitino-hive-iceberg-kafka.html, 2026/07/01/gravitino-datahub-unity-comparison.html, 2026/07/01/gravitino-bilibili-practice.html, 2026/07/01/gravitino-multimodal-lakehouse.html, 2026/07/01/gravitino-ai-unified.html, 2026/12/08/Apache Gravitino 2.0 正式发布：跨引擎、跨 catalog，语义和数据共用一套权限.html]
 created: 2026-07-01
-updated: 2026-07-01
+updated: 2026-12-08
 ---
 
 # Apache Gravitino
 
 Apache Gravitino 是一个**高性能、地理分布式、联邦化的统一元数据湖平台**（Metadata Lake）。它把数据湖、数据仓库、消息队列、文件系统、AI 模型等异构数据源的元数据统一到一套标准对象模型与 REST API 之下，实现统一发现、统一权限、统一血缘，解决多云多源导致的数据孤岛与元数据碎片化问题。
+
+2.0（2026-12-07）在统一元数据之外加入**业务语义层**与**标签化策略/权限**，并把 Iceberg 表维护收进平台，定位扩展为人和 Agent 共用的"语义 + 治理 + 健康"底座（细节见 [[gravitino-2-0]]）。
 
 ## 要解决的问题
 
@@ -113,9 +115,19 @@ Gravitino 的"地理分布式、联邦化"定位（来源 高性能地理分布�
 
 Gravitino 的差异化在于**主动操作元数据**（不只读不写）+ **覆盖 AI 模型**+ **地理分布式联邦**。
 
-## 1.0 与未来：从元数据管理到智能上下文工程
+## 版本演进：从元数据管理到语义与治理
 
-来源 1.0.0 指出 Gravitino 1.0 的方向：从单纯的元数据管理演进到**智能上下文工程**——为 AI Agent 提供统一的上下文（数据资产 + 模型 + 权限 + 血缘），成为 AI 时代数据与 AI 资产的统一入口。这与多模态湖仓（Gravitino + Daft + Lance，来源 多模态湖仓）的方向一致。
+**1.0 的方向**（来源 1.0.0）：从单纯的元数据管理演进到**智能上下文工程**——为 AI Agent 提供统一的上下文（数据资产 + 模型 + 权限 + 血缘），成为 AI 时代数据与 AI 资产的统一入口。这与多模态湖仓（Gravitino + Daft + Lance，来源 多模态湖仓）的方向一致。
+
+**2.0（2026-12-07）把方向落成三块能力**（来源 2.0 发布，86 位贡献者、1,300+ commit）：
+
+| 能力 | 内容 | 回答的问题 |
+|------|------|-----------|
+| 业务语义层 | 业务域 / 术语表 / 知识库文章 / 语义模型 / 本体与映射；语义模型与本体映射可按 Apache Ossie 规范以 YAML 或 JSON 导入导出 | 数据是什么意思 |
+| 标签化策略与权限 | 策略挂标签、标签可带值、按标签授权、客户端可只启用部分角色；行过滤与列脱敏（实验性）；Lance 数据集共用同一套用户/角色/权限/所有权 | 谁能看哪些行、哪些列 |
+| 内置表维护 | 小文件合并、快照过期、重写 manifest、清理孤儿文件；策略经标签应用到表，按计划或提交后执行；Kubernetes 作业执行器 | 数据现在健不健康 |
+
+同版还包括 Secret 管理（可插拔 secret provider + KMS 接口）、Iceberg V3 与 REST 幂等写、引擎版本更新（Spark 4.0/4.1、Flink 2.1/2.2、Trino 479–483），以及 MCP server 的认证、逐请求鉴权、审计与写操作工具。逐项细节与 1.3 升级注意事项见 [[gravitino-2-0]]。
 
 ## 落地案例
 
@@ -126,6 +138,8 @@ Gravitino 的差异化在于**主动操作元数据**（不只读不写）+ **�
 
 ## 相关页面
 
+- [[gravitino-2-0]] — 2.0 发布详解：业务语义层五部分、Ossie 导入导出、标签化策略与表维护、1.3 升级注意
+- [[apache-ossie]] — 2.0 原生支持的语义交换规范（语义模型与本体映射的 YAML / JSON 互转）
 - [[iceberg]] — Iceberg 场景下推荐直接用 Gravitino REST Catalog
 - [[paimon]] — Paimon 表格式（Gravitino 统一管理 Paimon 元数据）
 - [[apache-flink]] — Flink 是 Gravitino 深度集成的引擎之一

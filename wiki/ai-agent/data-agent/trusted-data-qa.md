@@ -3,9 +3,9 @@ title: 企业级可信问数：让 Data Agent 的每个回答都有据可查
 description: 从"能问数"到"可信问数"的工程闭环——业务口径、授权范围、结果可追溯、可持续维护四问；Gravitino Semantic Model 的语义与治理、Data Agent 的可信执行与证据链、Semantic Generator 的构建审核维护，以及最终回答评测与业务共建
 aliases: [Trusted Data QA, 可信问数, 有据可查, Gravitino Semantic Model, Semantic Generator, 企业级问数]
 tags: [ai-agent, big-data, practice, architecture]
-sources: [2026/10/29/2026DACon北京站/决策智能 Agent：从数据洞察到经营动作/李明皇-让+Data+Agent+的每个回答都有据可查：企业级可信问数的工程闭环.pdf]
+sources: [2026/10/29/2026DACon北京站/决策智能 Agent：从数据洞察到经营动作/李明皇-让+Data+Agent+的每个回答都有据可查：企业级可信问数的工程闭环.pdf, 2026/12/08/Apache Gravitino 2.0 正式发布：跨引擎、跨 catalog，语义和数据共用一套权限.html]
 created: 2026-10-29
-updated: 2026-11-04
+updated: 2026-12-08
 ---
 
 # 企业级可信问数：让 Data Agent 的每个回答都有据可查
@@ -92,6 +92,8 @@ Semantic Model 包含五类内容：**Datasets / Fields、Relationships、Metric
 - **Custom Extensions**：`vendor_name + data`，厂商特定扩展信息（结构说明）。
 
 设计要点：语义不是只有计算公式，还带**业务含义、使用说明、同义词、示例**——这些正是供 Agent 选择与解释的上下文。
+
+> **2026-12 更新**：Gravitino 2.0.0（2026-12-07）发布后，Semantic Model 进入正式产品形态——业务语义层由业务域、术语表、知识库文章、语义模型、本体与映射五部分组成，语义模型与本体/映射可按 Ossie 规范以 YAML 或 JSON 导入导出，且语义与数据共用同一套所有权与访问控制。本文的 Semantic Model 结构（Datasets / Metrics / AI Context 等）与 2.0 的「语义模型」组件是否为同一实现，发布公告未说明。详见 [[gravitino-2-0]]。
 
 ### 从自然语言到可执行 SQL：职责分工
 
@@ -343,6 +345,7 @@ BIRD #1493 的最终答案：2012 年 2 月，在当月有月度记录的客户�
 - [[dataagent-semantic-layer]] — DataAgent 语义层的实物层面内容（语义层承载哪些结构化知识）
 - [[ontological-semantic-layer]] — 本体化语义层：语义控制面的概念框架
 - [[apache-ossie]] — Apache Ossie：Semantic Model 采用 Ossie 兼容结构表达业务语义
+- [[gravitino-2-0]] — 2.0 发布：Semantic Model 的产品形态、五部分语义层与 Ossie 导入导出
 - [[zhihu-dataclaw]] — 知乎 DataClaw：语义层三阶段演进与知识图谱
 - [[qunar-ota-data-agent]] — 去哪儿 Data Agent：MCP 出数与"LLM 不碰业务计算"
 - [[data-agent-onboarding]] — Data Agent 上岗标准：Context 与"干得对"的过程可信

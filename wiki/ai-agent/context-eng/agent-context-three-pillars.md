@@ -3,9 +3,9 @@ title: Agent Context 的三重支柱：开放语义、Ontology 与统一元数�
 description: 堵俊平（Datastrato）在 DACon 2026 的演讲——Agent 从 Answer、Reason 到 Act 演进时暴露四类上下文缺口，需要统一元数据、开放语义层、业务本体三重支柱共同支撑，并由治理贯穿；落地路径是 Top-down 与 Bottom-up 结合的混合闭环
 aliases: [Agent Context 三重支柱, Agent Context 的三重支柱, 开放语义 Ontology 元数据, 三重支柱, Datastrato Agent Context]
 tags: [ai-agent, big-data, architecture, concept]
-sources: [2026/10/29/2026DACon北京站/主论坛/堵俊平-开放语义、Ontology 与元数据：Agent Context 的三重支柱.pdf]
+sources: [2026/10/29/2026DACon北京站/主论坛/堵俊平-开放语义、Ontology 与元数据：Agent Context 的三重支柱.pdf, 2026/12/08/Apache Gravitino 2.0 正式发布：跨引擎、跨 catalog，语义和数据共用一套权限.html]
 created: 2026-10-29
-updated: 2026-10-29
+updated: 2026-12-08
 ---
 
 # Agent Context 的三重支柱
@@ -327,6 +327,8 @@ Bottom-up 的典型缺口是「有结构、没含义」。演讲用 `order_date`
 
 这张表把「已经可用」和「计划中」分开标注。阅读时要注意：Ossie models、语义 MCP、OPA、原生本体与 Context Graph 都属于 planned 或后续，不是演讲时点已经交付的能力。
 
+> **2026-12 更新**：Apache Gravitino 2.0.0 已于 2026-12-07 发布，planned 一栏中的 **Ossie models、domains、glossary** 已落地——业务语义层包含业务域（Domain）与业务术语表（Glossary），语义模型与本体/映射可按 Ossie 规范导入导出；语义 MCP、OPA、原生本体与 Context Graph 是否随 2.0 交付，原文未说明。详见 [[gravitino-2-0]]。
+
 ## 经验与边界
 
 演讲用三个判断收束：
@@ -343,7 +345,7 @@ Bottom-up 的典型缺口是「有结构、没含义」。演讲用 `order_date`
 
 - 这是一场**厂商演讲**，参考架构和产品模块带有 Datastrato / Gravitino 的产品视角；Ossie、Gravitino 是演讲选用的代表实现。
 - 收入口径案例在原文中明确标注为「示意案例」，未说明来自客户实测。
-- 演讲没有给出量化效果（如准确率提升、建模周期缩短），只给了架构、流程和发布路线；路线图中的 2.0 能力明确标注为 planned。
+- 演讲没有给出量化效果（如准确率提升、建模周期缩短），只给了架构、流程和发布路线；路线图中的 2.0 能力明确标注为 planned（2.0.0 已于 2026-12-07 发布，见上文「2026-12 更新」）。
 - 原文没有把「三重支柱」称为行业标准，也没有声称三者有唯一实现顺序，反而强调「按任务组合所需上下文，三者并非每次都完整经过的固定流水线」。
 
 ## 相关页面
@@ -352,6 +354,7 @@ Bottom-up 的典型缺口是「有结构、没含义」。演讲用 `order_date`
 - [[open-semantic-interchange]] — OSI 开放语义标准与指标治理
 - [[apache-ossie]] — Apache Ossie 语义层项目
 - [[gravitino]] — Apache Gravitino 统一元数据湖
+- [[gravitino-2-0]] — 2.0 发布：演讲路线图 planned 一栏（Ossie models / domains / glossary）的落地情况
 - [[ontological-semantic-layer]] — 本体化语义层：数仓之上的业务语义控制面
 - [[dataagent-semantic-layer]] — DataAgent 语义层的实物层面
 - [[data-agent-vs-ontology-agent]] — 指标驱动与本体驱动的推理范式对比

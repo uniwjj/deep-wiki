@@ -5,7 +5,7 @@ aliases: [big-data, 大数据]
 tags: [big-data, meta, summary]
 sources: [2026/05/10/lint-stub.md, 2026/07/26/从 Arrow 到 Iceberg 到 Polaris 到 Ossie：语义标准化的最后一块拼图.html]
 created: 2026-05-10
-updated: 2026-10-29
+updated: 2026-12-08
 ---
 
 # 大数据技术
@@ -38,6 +38,7 @@ updated: 2026-10-29
 
 - [[apache-polaris]] — Apache Polaris 开放目录：Iceberg REST Catalog、Snowflake+Databricks 联手推进
 - [[gravitino]] — Apache Gravitino 统一元数据湖：Metalake→Catalog→Schema→Table 四层模型、统一 REST API、与 Hive Metastore 关系、RBAC 授权下推、AI 模型元数据
+- [[gravitino-2-0]] — Gravitino 2.0 发布（2026-12-07）：业务语义层五部分（Domain / Glossary / 知识库文章 / 语义模型 / 本体与映射）、Ossie 原生导入导出、标签化策略与行列级控制（实验性）、Lance 同权、内置表维护与 1.3 升级注意
 
 ## 语义层
 

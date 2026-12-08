@@ -1613,3 +1613,17 @@ Append-only record of wiki operations. Format: `[date] verb | subject`
 - 配图处理：原文 21 张图全部下载，多模态解析在当前会话不可用（read_image 返回 Unsupported），降级用正文上下文推断；嵌入 11 张与论证直接相关的架构/链路图（原文 URL），封面、装饰动图与文字已全覆盖的图表未收录
 - 产物：`article-summaries/淘宝闪购本体平台：让人与 AI Agent 共用一份实时可信的业务知识.md`（不影响 sources/ 与 wiki/）
 - run `llm-wiki sync`
+
+## [2026-12-08] ingest | Apache Gravitino 2.0 正式发布：跨引擎、跨 catalog，语义和数据共用一套权限
+- 来源：公众号「Apache Gravitino」，2026-12-08 12:04 发布（社区发布公告，非技术长文）；curl + 浏览器 UA 直接取到完整页面，提取 `#js_content` 正文（约 4.7k 字）+ 8 张配图。配图逐张视觉复核：5 张是正文要点的复述图，1 张另给 Iceberg REST 增强的三项（幂等写、服务端扫描规划、远程 REST catalog 联邦），1 张是贡献者致谢与 Star/入群二维码，无新增事实
+- 归档：`sources/2026/12/08/Apache Gravitino 2.0 正式发布：跨引擎、跨 catalog，语义和数据共用一套权限.html`（自包含 HTML，注入基础 CSS，8 张懒加载图改回真实 src，去掉脚本与非正文节点）+ 同名 `.md` sidecar（仅 frontmatter）
+- 发布事实：2026-12-07 发布 2.0.0；自 1.3.0 起 86 位贡献者、1,300+ commit；原定位统一元数据目录，2.0 扩为「语义 + 治理 + 健康」底座
+- created `gravitino-2-0` — 2.0 详解：①语义层三要点（跨引擎跨 catalog / 与数据共用所有权与访问控制 / Ossie 互通）；②五部分（Domain、Glossary、知识库文章、语义模型、本体与映射；含 schema 打标签带表入域、术语与数据双向回查、本体引用可追踪）；③标签化策略四条（策略挂标签、标签带值、按标签授权、SET ROLE 式子集角色）+ 行过滤/列脱敏（实验性，只收窄不授予，由实验性 Iceberg REST 服务端端到端执行，需配套实验性客户端）；④Lance 与 Iceberg 共用一套用户/角色/权限/所有权；⑤表维护服务（四类动作、标签应用、计划或提交后执行、运行前后记指标、K8s 作业执行器）；⑥其他更新（Secret provider + KMS 接口、Iceberg V3 与幂等写、Spark 4.0/4.1/3.5 + Flink 2.1/2.2 + Trino 479–483、MCP server 认证/逐请求鉴权/审计/写工具）；⑦1.3 升级四注意（DB 脚本须先于新 server、策略绑定迁移脚本、IdP 密码重置、停支持版本与 Python 3.11）
+- updated `gravitino` — 首段加 2.0 定位；「1.0 与未来」改写为「版本演进：从元数据管理到语义与治理」，三块能力表 + 同版其他变化，指向 `gravitino-2-0`；frontmatter 补来源
+- updated `agent-context-three-pillars` — 发布边界表后加「2026-12 更新」：planned 一栏的 Ossie models / domains / glossary 已落地，语义 MCP / OPA / 原生本体 / Context Graph 是否随 2.0 交付原文未说明；边界小节同步标注 2.0 已发布
+- updated `apache-ossie` — 行业现状加「平台侧落点（2026-12）」：Gravitino 2.0 原生支持 Ossie，语义模型与本体/映射可 YAML/JSON 互转，Ossie 进入元数据平台原生能力列表
+- updated `open-data-stack-evolution` — 新增「2026-12：目录层开始向上吸收语义」：层间依赖不变、边界会移动；选目录时「能否承载 Ossie 语义定义」成为一个可评估维度
+- updated `trusted-data-qa` — Gravitino Semantic Model 小节加 2026-12 更新：2.0 的五部分语义层与 Ossie 导入导出；并注明演讲里的 Semantic Model 内部结构是否等于 2.0 的「语义模型」组件，发布公告未说明
+- updated `big-data/index`（元数据治理 +1）、`ai-agent/data-agent/index`（语义层与本体 +1）、`homepage`（最近更新 +1）
+- 口径说明：本文是社区发布公告，原文没有性能、迁移耗时或语义对象规模等量化数据；行过滤/列脱敏与 Iceberg REST 端到端执行均为「实验性」；配图中「Iceberg REST 增强：服务端扫描规划、远程 REST catalog 联邦」为图内信息、正文未提，按配图口径写入
+- run `llm-wiki sync`

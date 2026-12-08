@@ -3,9 +3,9 @@ title: 开放数据标准栈十年演进
 description: 从 Parquet 到 Ossie，Apache 开源标准逐层吃掉企业数据平台的五层架构——文件→内存→表→目录→语义，十年的产业共识演进
 aliases: [五层开放数据栈, Open Data Stack Evolution, 数据标准栈, 语义标准化]
 tags: [big-data, concept, architecture]
-sources: [2026/07/26/从 Arrow 到 Iceberg 到 Polaris 到 Ossie：语义标准化的最后一块拼图.html]
+sources: [2026/07/26/从 Arrow 到 Iceberg 到 Polaris 到 Ossie：语义标准化的最后一块拼图.html, 2026/12/08/Apache Gravitino 2.0 正式发布：跨引擎、跨 catalog，语义和数据共用一套权限.html]
 created: 2026-07-27
-updated: 2026-07-27
+updated: 2026-12-08
 ---
 
 # 开放数据标准栈十年演进
@@ -74,6 +74,12 @@ Parquet 统一文件格式
 1. **AI Agent 倒逼**：以前 BI 工具查数据，人还能纠错。Agent 直接根据查询结果做决策，没人复核，"含义"就变成了必须标准化的硬问题。
 2. **生态成熟**：下层稳了，上层才可能标准化。
 
+## 2026-12：目录层开始向上吸收语义
+
+2026-12-07，Apache Gravitino 2.0.0 原生支持 Apache Ossie (incubating)：语义模型与本体/映射可按 Ossie 规范以 YAML 或 JSON 导入导出，且业务语义与数据共用同一套所有权与访问控制（详见 [[gravitino-2-0]]）。
+
+这不是推翻层间依赖，而是说明边界会移动——语义定义不再只能由独立的语义层工具承载，目录也可以内建。对架构师有两个可操作的变化：一是目录层多了一个把 Ossie 当交换格式的信号；二是选目录时，「能否承载 Ossie 语义定义」开始成为一个可评估的维度。Ossie 自身是否进入生产，这次发布公告未提及。
+
 ## 对架构师的启示
 
 - **Parquet + Iceberg 是 2026 年的起点线**，不是附加分——文件用 Parquet、表用 Iceberg，没有争议。
@@ -93,6 +99,7 @@ Parquet 统一文件格式
 - [[iceberg]] — 表格式层
 - [[apache-polaris]] — 目录 & 治理层
 - [[apache-ossie]] — 语义层
+- [[gravitino-2-0]] — 目录层内建 Ossie 语义的落点（2026-12）
 - [[lakehouse]] — 湖仓一体架构（五层标准栈所支撑的目标架构）
 - [[table-format-selection]] — Iceberg vs Delta/Hudi/Paimon 选型对比
 - [[agentic-data-cloud]] — Google 跨云 Lakehouse 依赖这些开放标准
