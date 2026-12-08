@@ -1,10 +1,10 @@
 ---
-title: Apache Gravitino 2.0：多了什么，现在能不能用
-description: 最大新增是业务语义层：五类对象与 Ossie；访问规则改为标签，表维护是 alpha，其他更新有默认值要改
+title: Apache Gravitino 2.0：从元数据目录到语义与治理底座
+description: 新增对象类型最多的是业务语义层：五类对象与 Ossie；访问规则改为标签驱动，表维护是 alpha，另有七项默认值与缺口
 date: 2026-12-08
 version: 2.0.0
 thesis: 从元数据目录，到语义与治理底座
-model: control-plane
+model: metadata-catalog
 ---
 
 # Apache Gravitino 2.0：从元数据目录到语义与治理底座
@@ -13,28 +13,32 @@ model: control-plane
 
 ## 摘要
 
-Gravitino 2.0 从统一元数据目录，走向语义与治理底座。它在目录里加入三件事：业务定义、访问规则、表维护；另有 Secret、Iceberg V3、引擎和 MCP 的更新。最大的一块是业务语义层：五类对象从 wiki、BI 工具和人员经验中纳入目录，人和 Agent 查到表就查到定义，定义和表共用一套权限。
+Gravitino 2.0 从统一元数据目录，走向语义与治理底座。它在目录里加入业务定义和表维护，并把访问规则从对象绑定改为标签驱动；另有 Secret、Iceberg V3、引擎和 MCP 的更新。新增对象类型最多的是业务语义层：五类对象从 wiki、BI 工具和人员经验中纳入目录，人和 Agent 查到表就查到定义，定义和表共用同一套所有权与授权机制，定义权不等于数据权。
 
-其次是访问规则：策略从绑对象改成绑标签，打一次沿目录树生效；行过滤和列脱敏还是实验性的，只支持 Iceberg。表维护 1.3 已有 optimizer CLI，2.0 做成 server 内的常驻服务，仍是 alpha；另有五个默认值必须改。
+其次是访问规则：策略从绑对象改成绑标签，打一次沿目录树生效；行过滤和列脱敏还是实验性的，只支持 Iceberg。表维护 1.3 已有 optimizer CLI，2.0 做成 server 内的常驻服务，仍是 alpha；另有七项默认值与缺口，标签授权和幂等写都要在上线前处理。
 
 升级要迁数据库、迁策略绑定、重置密码。先用业务定义和标签做试点，行级权限只做 PoC，KMS 只当接口。
 
-## 先看全局：从元数据目录到语义与治理底座
+## 全局视图：从元数据目录到语义与治理底座
 
 2.0 从统一元数据目录，走向语义与治理底座。
 
-它没有变成查询引擎，执行和存储仍在引擎与客户端。1.3 的目录只有元数据；2.0 在目录里加入业务定义、访问规则、表维护。如果你熟悉 Hive Metastore，可以把它理解成跨引擎、跨 catalog 的 Metastore，外加权限和语义定义。
+它没有变成查询引擎，执行和存储仍在引擎与客户端。1.3 已有对象级 RBAC、tag 和直接绑对象的 policy；2.0 把策略改为经标签选择，并加入业务定义和表维护。如果你熟悉 Hive Metastore，可以把它理解成跨引擎、跨 catalog 的 Metastore，外加业务语义层。
 
-### 一张表看清变了什么
+### 变更与状态
 
-| 部分 | 1.3 | 2.0 | 谁使用 |
-|---|---|---|---|
-| 元数据目录 | metalake、catalog、schema、表 | 不变 | 引擎、目录 |
-| 业务语义层 | 无 | 业务域、术语、文章、语义模型、本体 | 人、Agent、BI |
-| 访问规则 | 策略直接绑对象 | 策略挂标签；行/列实验 | 人、Agent、引擎 |
-| 表维护 | optimizer CLI | 常驻服务，alpha | 运维 |
-| 接口 | REST、Iceberg REST | 加 V3、幂等、扫描规划、联邦、MCP | 引擎、Agent |
-| 引擎与存储 | 执行和存储 | 归属不变；版本和表格式有更新 | Spark、Flink、Trino、reader |
+| 变更 | 1.3 → 2.0 | 状态 | 谁使用 | 还差什么 |
+|---|---|---|---|---|
+| 业务语义层 | 1.3 无 → 业务域、术语、文章、语义模型、本体；可按 Ossie 导入导出 | 四类对象未标实验性，本体与映射 experimental | 人、Agent、BI（目前主要 REST/SDK） | 只管理定义，不执行查询；模型会静默过期；Ossie 版本不一致 |
+| 访问规则 | 对象级 RBAC、直接绑对象的 policy → 策略挂标签，打一次沿目录树生效 | 核心机制正式；行过滤与列脱敏 experimental | 人、Agent、引擎 | 行过滤或列脱敏依赖实验构建和 fork 客户端，只覆盖 Iceberg；没有内建 PUBLIC 角色 |
+| 表维护 | optimizer CLI → server 内常驻服务，四类 Iceberg 作业 | alpha | 运维 | 无 sort/cluster；不自带 Iceberg runtime；Kubernetes 只有 Operator 0.9.x |
+| 其他更新 | 连接密码、版本兼容、Agent 接入分别管理 → Secret、V3、REST 幂等与联邦、MCP | 混合 | 引擎、Agent | 七项默认值与缺口；KMS 只有接口 |
+
+三条判断标准：文档是否标 experimental 或 alpha；能力是否默认开启；实现是否要求替换官方依赖。行过滤三条都满足，只能做 PoC；业务语义层的四类对象三条都不中，可以试点。
+
+### 公共前提：标签继承
+
+一条标签同时决定三件事：业务域成员（无值才算成员）、策略命中（最近赋值生效）、维护策略下发（表就近覆盖 schema，schema 覆盖 catalog）。一套 ownership 同时管定义和数据。这是「底座」的具体含义，后三章只回指这条前提。
 
 它不做什么：
 
@@ -43,28 +47,13 @@ Gravitino 2.0 从统一元数据目录，走向语义与治理底座。它在目
 - 不行使行过滤，只由 Iceberg REST 下发，reader 执行。
 - 维护是 alpha，KMS 只有接口。
 
-所以 2.0 不是把目录变成引擎，而是在目录里加入业务定义、访问规则、表维护。业务语义层新增的内容最多：五类对象加一套 Ossie 互操作。
-
-### 变了什么，现在是什么状态
-
-| 变更 | 1.3 的做法 | 2.0 的变化 | 状态 | 还差什么 |
-|---|---|---|---|---|
-| 业务语义层 | 口径记在 wiki、BI、同事脑子里 | 业务域、术语表、知识库文章、语义模型、本体与映射，可按 Ossie 导入导出；定义和表同目录 | 四类对象未标实验性，本体与映射 experimental | 只管理定义，不执行查询；模型会静默过期；Ossie 默认版本与规范不一致 |
-| 访问规则 | 权限一张表一张表配 | 策略挂标签，标签赋给 catalog、schema、表、列；打一次沿目录树生效 | 核心机制正式，行过滤与列脱敏 experimental | 行过滤或列脱敏依赖实验构建和 fork 客户端，只覆盖 Iceberg |
-| 表维护 | 脚本和外部调度；1.3 已有 optimizer CLI | 常驻服务，四类 Iceberg 作业，cron 或提交后触发 | alpha | 无 sort/cluster；不自带 Iceberg runtime；Kubernetes 只有 Operator 0.9.x |
-| 其他更新 | 连接密码、版本兼容、Agent 接入分别管理 | Secret、Iceberg V3、REST 幂等与联邦、MCP 写工具 | 混合 | 五个默认值必须改；KMS 只有接口 |
-
-判断标准只有三条：文档有没有标 experimental 或 alpha；能力是否默认开启；实现是否要求替换官方依赖。行过滤三条都满足，只能做 PoC；语义层的四类对象三条都不中，可以试点。
-
-只关心访问规则，直接读「权限还要逐表配置吗」；只关心升级，读最后一章。
-
-## 口径散在 wiki 和 BI 里，能不能纳入目录？
+## 业务语义层：定义纳入元数据目录
 
 口径能纳入目录，能授权、能导出，但它只存定义，不执行计算。
 
-这一章回答新定位的第一问：数据是什么意思。比如财务分析师要查「净收入」，过去要问不同团队；现在他在目录里找到对应的表，定义挂在表旁边。
+业务语义层回答的是数据表示什么。比如财务分析师要查「净收入」，过去要问不同团队；现在他在目录里找到对应的表，定义挂在表旁边。
 
-### 五类对象，三种生命周期
+### 五类对象与生命周期
 
 五类对象各自归属不同，生命周期也不一样；只有语义模型按 revision 发布。
 
@@ -78,11 +67,11 @@ Gravitino 2.0 从统一元数据目录，走向语义与治理底座。它在目
 
 几个需要注意的细节。每个 metalake 自带一个已发布的 `General` 域，不能改名或删除。子域只有一层，域名不超过 64 个字符，`*` 和 `system` 是保留名。术语层级单条路径最多 20 条边，并拒绝成环；同义词最多 20 个，每个不超过 128 个字符。知识库文章正文上限 1 MiB，只保留当前正文，覆盖写会用 `expectedRevision` 做并发校验。
 
-语义模型的「状态」不是实体状态，而是当前 revision 的状态。默认每次保存即发布，也可以配置延迟发布；显式发布过的 revision 永久可读。文档没有给改名之外的归档动作，这一点和业务域、术语、文章的三态模型不同。
+语义模型的「状态」不是实体状态，而是当前 revision 的状态。默认每次保存即发布，也可以配置延迟发布；显式发布过的 revision 在模型存续期内可读。文档没有给改名之外的归档动作，这一点和业务域的两态、术语与文章的三态模型不同。
 
-### 业务域的成员不是一张表
+### 业务域：成员由标签派生
 
-业务域的成员由 backing tag 派生，没有 add-member 或 remove-member API。一个域绑定一个标签，一个标签最多支撑一个域。对象携带该标签且不带值时，成为成员；标签带值就不算成员，并且会覆盖从祖先继承来的无值赋值。
+业务域的成员由 backing tag 派生，没有 add-member 或 remove-member API。一个域绑定一个标签，一个标签最多支撑一个域；成员判定与继承规则见「公共前提：标签继承」。
 
 | 关系 | 含义 | 何时出现 |
 |---|---|---|
@@ -90,41 +79,33 @@ Gravitino 2.0 从统一元数据目录，走向语义与治理底座。它在目
 | inherited | 从最近的 catalog 或 schema 继承 | 只有 `expand=true` |
 | via_subdomain | 由某个子域的成员关系贡献 | 顶层域查询子域成员 |
 
-继承在读取时解析，不在对象上存储，所以给 catalog 打标签后，新建的表会立即成为成员。摘掉叶子上的标签不等于退出继承，要退出必须去改赋值源头。文档还明确：成员查询没有分页，也没有总数；外部 catalog 的空结果不能证明外部对象不存在，因为服务不会去爬后端。
+摘掉叶子上的标签不等于退出继承，要退出必须去改赋值源头。成员查询没有分页，也没有总数；外部 catalog 的空结果不能证明外部对象不存在，因为服务不会去爬后端。
 
-### Ossie 互通有一个版本陷阱
+### Ossie 互通：版本与规范状态
 
-2.0 原生支持 Apache Ossie，一套供不同工具交换语义定义的开放规范。语义模型、本体与映射都可以按 Ossie 文档导入导出。模型导入走 `POST /catalogs/{catalog}/schemas/{schema}/semantic-models/ossie`，导出加 `?format=json|yaml`；本体和映射各有对应的 `/ossie` 端点。导入会新建对象，重名返回冲突。导出不是无损往返，原生读取响应不是 Ossie 导入文档，字段命名也不同，`primaryKey` 对应 `primary_key`，Gravitino 自有属性走根级 `GRAVITINO_PROPERTIES`，其 `data` 是字符串编码的 JSON。
+2.0 原生支持 Apache Ossie，一套供不同工具交换语义定义的开放规范。语义模型、本体与映射都可以按 Ossie 文档导入导出。模型导入走 `POST /catalogs/{catalog}/schemas/{schema}/semantic-models/ossie`，导出加 `?format=json|yaml`；本体和映射各有对应的 `/ossie` 端点。导入会新建对象，重名返回冲突。导出不是无损往返。原生读取响应不是 Ossie 导入文档，字段命名也不同：`primaryKey` 对应 `primary_key`；Gravitino 自有属性走根级 `GRAVITINO_PROPERTIES`，其 `data` 是字符串编码的 JSON。
 
 真正的问题是版本。语义模型的 `ossie-version` 默认 `0.2.0.dev0`，本体与映射默认 `0.3.0.dev0`。Ossie 规范已经写明没有 0.2.0 发布，声明 `0.2.0.dev0` 的文档必须改成 `0.3.0.dev0`。而 dbt 的 Ossie 支持只接受 `0.1.0` 和 `0.1.1`。三个工具的版本号不一致，默认值不能拿来互通。跨工具交换前必须显式设置 `ossie-version`，并在消费端做一次导入验证。更根本的是，Ossie 0.3.0 本身还是 draft，规范原文说不要在生产依赖；Gravitino 的 schema 固定在 revision 3719487，规范一改就要跟。
 
-### 它不执行查询，也不替代数据权限
+### 边界：只存定义，不执行查询
 
-文档把责任边界写得很清楚：Gravitino 管理定义，查询编译、执行、物化和发布引擎侧语义对象由消费方负责。它不执行指标表达式，也不因为你能加载语义模型就给你源数据的读权限。反过来，源表被改列或删列后，加载、导出、改名、改注释都不会重新校验，模型会静默过期。老模型没有索引绑定，也没有自动回填；源改名保留关联但不重写 `Dataset.source`，删掉重建同名源会换 ID；指标改名等于换身份，必须显式重新绑定。
+文档把责任边界写得很清楚：Gravitino 管理定义，查询编译、执行、物化和发布引擎侧语义对象由消费方负责。Web UI 目前没有语义模型流程，Domain 变更只能走 REST 或 SDK；MCP 的 domain 工具只读。成本主要是建模和审核人力，原文没有给出官方工作量数据。它不执行指标表达式，也不因为你能加载语义模型就给你源数据的读权限。反过来，源表被改列或删列后，加载、导出、改名、改注释都不会重新校验，模型会静默过期。老模型没有索引绑定，也没有自动回填；源改名保留关联但不重写 `Dataset.source`，删掉重建同名源会换 ID；指标改名等于换身份，必须显式重新绑定。
 
 权限上复用同一套所有权与访问控制。`USE_DOMAIN` 和 `MANAGE_DOMAIN` 只负责发现与管理，不授予 catalog、schema、表或任何后端数据权限。语义模型有 `CREATE_SEMANTIC_MODEL`、`USE_SEMANTIC_MODEL`、`MODIFY_SEMANTIC_MODEL`，删除只认 ownership，单有修改权限不够。本体与映射的 `CREATE_ONTOLOGY` 等权限只出现在本体文档里，没有进访问控制汇总表，实际是否生效需要实测。
 
-### 它在同类方案中的位置
-
-它是 Apache 项目，不绑定单一厂商；比 DataHub 多出指标模型和本体映射，比 dbt 更靠近目录和权限。代价是它不执行，所有计算仍要回到引擎或下游语义层。逐项对照见[附录「同类方案对照」](#appendix-comparison)。
-
-## 权限还要逐表配置吗？
+## 访问控制：对象绑定与标签策略
 
 权限可以不再逐表配置，打一次标签沿目录树生效；行级和列级还要实验构建。
 
-这一章回答第二问：谁能看哪些行和列。比如新入职的分析师只能看华东区域，过去要逐表配置；现在给华东标签配一次策略。
+访问控制回答的是谁能访问哪些行和列。比如新入职的分析师只能看华东区域，过去要逐表配置；现在给华东标签配一次策略。
 
-### 标签继承是读时解析，最近赋值生效
+### 标签模型与策略匹配
 
-继承只按标签名取最近赋值，不按标签之间的关系继承。
+标签是 metalake 级命名对象，可以挂在十类元数据对象上，包括列，但 metalake 本身不能挂。名称在一个 metalake 内唯一，不超过 128 个字符，不能含点号，不能以 `gravitino_hidden_` 开头，这个前缀保留给内部策略标签。值可以是无值、任意值或枚举值，值约束创建后不能改。
 
-标签是 metalake 级命名对象，可以挂在十类元数据对象上，包括列，但 metalake 本身不能挂。名称全局唯一，不超过 128 个字符，不能含点号，不能以 `gravitino_hidden_` 开头，这个前缀保留给内部策略标签。值可以是无值、任意值或枚举值，值约束创建后不能改。
+策略匹配用的是生效赋值。catalog 上是 `data_domain=finance`，表上是 `data_domain=risk`，表只显示 `risk`；`TAG_VALUE("finance")` 不命中这张表，`ALL_VALUES` 仍命中。迁移工具用无值的隐藏标签加 `ALL_VALUES`，就是为了避开这个交互。
 
-继承按标签名做最近赋值优先。直接赋值覆盖祖先，近祖先覆盖远祖先，值不合并。catalog 上是 `data_domain=finance`，表上是 `data_domain=risk`，表只显示 `risk`。这个规则直接影响策略匹配：带 `TAG_VALUE("finance")` 的策略不会命中这张表，而 `ALL_VALUES` 仍然命中。迁移工具用无值的隐藏标签加 `ALL_VALUES`，就是为了避开这个交互。
-
-只有继承来的标签不能在子对象上摘除。要给一批表去掉某个标签，必须回到赋值源头。这个设计让成员关系只有一个真相源，也意味着只删叶子上的标签不是退出操作。
-
-### 策略只剩一条路径：标签到对象
+### 策略路径：从对象绑定到标签
 
 内建策略有七种，加一种自定义策略。
 
@@ -139,13 +120,13 @@ Gravitino 2.0 从统一元数据目录，走向语义与治理底座。它在目
 | `system_access_control` | 权限与适用角色 | 内建授权器，需显式开启 |
 | `custom` | 自定义内容 | 调用方自己实现 |
 
-策略与标签的关联带一个 selector。`ALL_VALUES` 只看标签是否存在，标签无值也算存在；`TAG_VALUE` 要求某个生效赋值精确等于给定值，大小写敏感，无值标签直接拒绝。selector 属于关联本身，不能就地修改，要改只能删了重加。
+策略与标签的关联带一个 selector。`ALL_VALUES` 只看标签是否存在，标签无值也算存在；`TAG_VALUE` 要求某个生效赋值精确等于给定值，大小写敏感；值约束为 `NO_VALUE` 的标签拒绝 `TAG_VALUE`，`ALLOWED_VALUES` 只接受精确匹配。selector 属于关联本身，不能就地修改，要改只能删了重加。
 
 对象策略查询是只读派生结果。禁用策略后，标签关联还在，但对象查询不再返回它。1.3 里「禁用策略」只是建议性的，2.0 会真正剔除，升级前需要盘点一遍。
 
-### 标签授权只能加，不能减
+### 标签授权：只增不减
 
-`system_access_control` 把权限授予「活跃角色命中 `applicableRoles`」的调用者。这是加法，叠在对象级 RBAC 之上。RBAC 的显式 DENY 仍然胜出，包括被活跃角色排除掉的角色里的 DENY。要让它真正生效，`gravitino.authorization.enable` 和 `gravitino.authorization.tagBasedAuthorization.enabled` 两个开关都要打开，后者默认是 false；关着时策略可以建、关联可以加，但不产生任何权限。
+`system_access_control` 把权限授予「活跃角色命中 `applicableRoles`」的调用者。这是加法，叠在对象级 RBAC 之上。RBAC 的显式 DENY 仍然胜出，包括被活跃角色排除掉的角色里的 DENY。要让它真正生效，`gravitino.authorization.enable` 和 `gravitino.authorization.tagBasedAuthorization.enabled` 两个开关都要打开；后者默认是 false。关着时策略可以建、关联可以加，但不产生任何权限。这一版没有内建 PUBLIC 角色，未显式授予的权限不生效。
 
 | 能授予 | 不能授予 |
 |---|---|
@@ -155,11 +136,11 @@ Gravitino 2.0 从统一元数据目录，走向语义与治理底座。它在目
 
 活跃角色收窄通过 `X-Gravitino-Active-Roles` 请求头实现，值可以是角色列表、`ALL` 或 `NONE`，缺省是 `ALL`。规则有四条：只做减法，不能借此提权；DENY 仍然是全局的；ownership 不受影响；请求内所有判定都按收窄后的角色计算。限制在于 Spark 和 Trino 只能按 catalog 静态配置这个头，做不到按会话区分；Java 客户端可以在实例上按请求带 header。另外，配了 `authorization-provider=ranger` 或 `chain` 的 catalog 把鉴权下推给外部系统，这个头根本不进那条链路，收窄不会生效。
 
-### 行过滤与列脱敏是实验性能力
+### 行过滤与列脱敏：实验性能力
 
 行过滤和列脱敏使用一套叫 `restricted-sql-v1` 的闭集表达式语言。表达式要先声明参数和返回类型，再写 SQL 体。行过滤返回 BOOLEAN，列脱敏恰好一个入参。所谓「按用户、按用户组」不是策略字段，而是表达式里的 `CURRENT_USER()` 和 `is_group_member('group')`。组信息来自认证器，Gravitino 不会因为开启授权就填充组，`simple` 认证下组相关分支会走非成员路径。嵌套组不支持。
 
-支持的类型和算子有限。注释、多语句、CAST、算术、子查询、限定名、嵌套字段都被拒绝。资源上限写得很细：整段定义 16 KiB，表达式节点 1024，嵌套深度 16，`IN` 元素 1000，参数 256。脱敏函数是九个闭集函数，包括 `mask_alphanum`、`show_first_4`、`show_last_4`、`truncate_to_year`、`sha256_global`、`sha256_query_local` 等，加一个固定值替换。
+支持的类型和算子有限。注释、多语句、CAST、算术、子查询、限定名、嵌套字段都被拒绝。资源上限写得很细：整段定义 16 KiB，表达式节点 1024，嵌套深度 16，`IN` 元素 1000，参数 256。脱敏函数是九个闭集函数，包括 `mask_alphanum`、`show_first_4`、`show_last_4`、`truncate_to_year`、`sha256_global`、`sha256_query_local`、`mask_to_fixed_value` 固定值替换等。
 
 执行链是这条能力最关键的地方：
 
@@ -170,37 +151,37 @@ Gravitino 2.0 从统一元数据目录，走向语义与治理底座。它在目
 
 限制同样明确。只有 Iceberg 表；只有辅助模式，standalone 不支持访问控制；要开 `gravitino.authorization.enable=true`，没有授权时带策略分发器的服务会启动失败；要用 `-PincludeExperimentalIceberg=true` 自建实验包；要把 Iceberg runtime 换成 `com.datastrato` 的 fork，版本固定为 `experimental-1.13.1`。多个不同的行过滤，或同一列多个不同的脱敏，会让 `loadTable` 直接失败，不做合并。启用 loader 后，名字里含点号的对象一律返回 400，即使没有策略命中。每次 `loadTable` 还会绕过原来的 304 快路径，完整解析一次，官方没有给性能基准。
 
-还有一个尚未证实的问题。设计文档写了客户端能力协商，`X-Gravitino-Client-Capabilities`，不支持时返回 406。在 2.0.0 源码里没有找到这个实现。普通 Iceberg 客户端读到带 `read-restrictions` 的响应，是忽略还是报错，取决于客户端实现。这直接决定当前版本是否 fail-open，上线前必须用目标客户端实测。
+还有一个尚未证实的问题。设计文档写了客户端能力协商，`X-Gravitino-Client-Capabilities`，不支持时返回 406。在 `branch-2.0` HEAD（2.0.1-SNAPSHOT）中没有找到这个实现，未逐 tag 比对 v2.0.0。普通 Iceberg 客户端读到带 `read-restrictions` 的响应，是忽略还是报错，取决于客户端实现。这直接决定当前版本是否 fail-open，上线前必须用目标客户端实测。
 
-### Lance 共用一套身份与权限
+### Lance：共用身份与权限
 
 Lance 数据集和 Iceberg 表共用同一套用户、角色、权限和所有权。辅助模式下，Spark 等引擎把调用者身份和活跃角色透传给 Lance REST 服务，服务逐个请求交给 Gravitino 鉴权；只有匿名请求才回落到服务账号 `lance-rest-server`。standalone 模式不按用户鉴权，官方不推荐。
 
 边界也要写清楚：Lance 不发放按用户收窄的存储凭证，per-user 的临时凭证发放不在支持范围内。这意味着底层存储的隔离仍要靠存储权限，目录里的权限只解决「能不能看到这个数据集」。
 
-与 Ranger、Unity Catalog、OPA 的逐项对照见[附录「同类方案对照」](#appendix-comparison)。最值得记住的一条是 Unity Catalog 明确不支持通过 Iceberg REST 访问带行过滤或列脱敏的表，Gravitino 选择在 Iceberg REST 的 `read-restrictions` 上实现。
+与 Ranger、Unity Catalog、OPA 的逐项对照见[附录「同类方案对照」](#appendix-comparison)。最值得记住的一条是 Unity Catalog 基本不支持通过 Iceberg REST 访问带行过滤或列脱敏的表，例外是跨引擎 ABAC 的外部引擎读；Gravitino 选择在 Iceberg REST 的 `read-restrictions` 上实现。
 
-## 小文件持续累积，谁来维护？
+## 表维护：从 optimizer CLI 到常驻服务
 
 表维护能交给它，但它是 alpha，只有四类 Iceberg 作业。
 
-这一章回答第三问：表健不健康。比如一张 Iceberg 表持续写入，小文件累积后，运维要运行脚本合并。
+表维护回答的是表是否需要整理。比如一张 Iceberg 表持续写入，小文件累积后，运维要运行脚本合并。
 
-### 服务、optimizer 和作业执行器
+### 服务、optimizer 与作业执行器
 
 三者是三种职责，不是三个独立产品。
 
-| 层 | 是什么 | 部署 |
+| 组件 | 是什么 | 部署 |
 |---|---|---|
 | 表维护服务 | Gravitino server 内的进程内插件，负责取最近策略、调度、提交 | 与 server 同 JVM，靠 `extensionPackages` 加载 |
 | optimizer | 独立 CLI，做采集、评估、提交、观察四步 | 独立进程，`bin/gravitino-optimizer.sh` |
 | 作业执行器 | 真正运行 Spark 的组件，分 local 与 k8s | server 模块加外部集群 |
 
-`optimizer` 是历史名字，配置键和脚本名都保留，不是第二个产品。服务本身不打包 Iceberg runtime，`gravitino-jobs` 的模板 `jars` 为空，需要把匹配 Spark、Scala、Iceberg 版本的 `iceberg-spark-runtime` 放进 `SPARK_HOME/jars`。测试基线是 Spark 3.5.x 加 Iceberg 1.11.0。
+`optimizer` 是历史名字，配置键和脚本名都保留，不是第二个产品。服务本身不打包 Iceberg runtime，`gravitino-jobs` 的模板 `jars` 为空。需要把匹配 Spark、Scala、Iceberg 版本的 `iceberg-spark-runtime` 放进 `SPARK_HOME/jars`；测试基线是 Spark 3.5.x 加 Iceberg 1.11.0。
 
-先做三件事，否则不会执行。第一，至少成功执行过一次 `builtin-iceberg-update-stats`，否则 compaction 策略不会触发。第二，确认 `gravitino.job.executor` 不是默认的 `local`，否则 Spark 运行在 server 主机上。第三，开鉴权时配 `gravitino.maintenance.jobSubmitter`，并给该身份 `RUN_JOB` 和 `USE_JOB_TEMPLATE`。
+最小配置是 `gravitino.job.executor=k8s` 和 `gravitino.maintenance.jobSubmitter=<user>`。模板在 `gravitino-jobs` 里。要触发 compaction，必须先成功执行过 `builtin-iceberg-update-stats`；manifest 重写另需 manifest 统计。`gravitino.job.executor` 默认是 `local`，Spark 会运行在 server 主机上，生产建议改用 k8s。开鉴权时配 `gravitino.maintenance.jobSubmitter`，并给该身份 `RUN_JOB` 和 `USE_JOB_TEMPLATE`。
 
-### 四类作业与 alpha 的真实边界
+### 四类作业与 alpha 边界
 
 内建四类 Iceberg 作业，都有策略处理器和直连 `runJob` 模板。
 
@@ -211,31 +192,31 @@ Lance 数据集和 Iceberg 表共用同一套用户、角色、权限和所有�
 | 快照过期 | `olderThanDays` 默认 5，`retainLast` 默认 1 | 按时间与保留数 |
 | 清理孤儿文件 | `olderThanDays` 默认 3，显式 cutoff 至少 24 小时 | 只能 cron 触发 |
 
-「compaction 只支持 identity 分区」这句话在官方文档里找不到原文。原文是 alpha 内置范围「includes ... on identity-partitioned tables」，CLI 参考写的是「prefer identity-partitioned tables for the policy/strategy path」，同一页又明确策略路径会为非 identity 分区生成 `catalog.system.*` 谓词。代码里没有 identity-only 守卫，真正的失败点是 Spark filter 翻译，需要匹配的 Iceberg runtime 1.4 以上。更准确的说法是：alpha 推荐 identity 分区，非 identity 有代码路径，但在 Spark filter 翻译不匹配时会失败，官方给的回退是直连加空 `where_clause` 做全表重写。
+「compaction 只支持 identity 分区」这句话在官方文档里找不到原文。原文的 alpha 内置范围写的是「includes ... on identity-partitioned tables」。CLI 参考写的是「prefer identity-partitioned tables for the policy/strategy path」。同一页又明确策略路径会为非 identity 分区生成 `catalog.system.*` 谓词。代码里没有 identity-only 守卫；真正的失败点是 Spark filter 翻译，需要匹配的 Iceberg runtime 1.4 以上。更准确的说法是：alpha 推荐 identity 分区，非 identity 有代码路径，但在 Spark filter 翻译不匹配时会失败。官方给的回退是直连加空 `where_clause` 做全表重写。
 
-sort 和 cluster 维护没有内建，需要自定义策略。非 Iceberg 表格式也没有内建，框架可以扩展，但默认不提供。
+sort 和 cluster 维护没有内建，需要自定义策略；非 Iceberg 表格式也没有内建，框架可以扩展，但默认不提供。内置模板只覆盖四类作业的部分参数，不能替代原生 Iceberg CALL 的全部选项。
 
-### 触发、最近策略与指标
+### 触发、策略与指标
 
-触发只有三种。`timeTrigger` 是六段 Quartz cron，秒级；`commitTrigger` 在 Iceberg REST 表更新成功后按 compaction、manifest 重写、快照过期的固定顺序链式执行；手动则走 CLI 或 `POST .../jobs/runs`。orphan 清理只支持 cron。`minIntervalMs` 只在提交触发下有效，默认 1 小时，cron 路径只靠 in-flight 检查防重。
+触发只有三种。`timeTrigger` 是六段 Quartz cron，秒级；`commitTrigger` 在 Iceberg REST 表更新成功后按 compaction、manifest 重写、快照过期的固定顺序链式执行；它需要配置 `PostCommitMaintenanceListener`，没有 listener 时只有 `timeTrigger` 会运行。手动触发走 CLI 或 `POST .../jobs/runs`。orphan 清理只支持 cron。`minIntervalMs` 只在提交触发下有效，默认 1 小时，cron 路径只靠 in-flight 检查防重。
 
 策略经标签下发，取最近一层。表标签覆盖 schema 标签，schema 覆盖 catalog。同一对象同类型有两个策略算冲突，这张表会被跳过，不会在两个策略中择一。这个行为在排障时很容易被忽略。
 
-指标常见的错误是混用两套存储。维护的前后指标写进 Gravitino 元数据库的 `table_snapshot_metrics`，由作业内的三个内部回调写入，服务端 Prometheus 端点没有 maintenance 指标源。CLI 路径的指标另存到 `gravitino.optimizer.jdbcMetrics.*` 指向的 JDBC 库，和 TMS（表维护服务）存储是否互通，文档没有说明。
+指标常见的错误是混用两套存储。维护的前后指标写进 Gravitino 元数据库的 `table_snapshot_metrics`，由作业内的三个内部回调写入。服务端 Prometheus 端点没有 maintenance 指标源。CLI 路径的指标另存到 `gravitino.optimizer.jdbcMetrics.*` 指向的 JDBC 库，和 TMS（表维护服务）存储是否互通，文档没有说明。
 
-### 执行器决定它能不能上生产
-
-local 执行器在 server 主机上起 Spark 子进程，状态只在内存，重启后旧作业最终变成 FAILED，多 server 需要共享 staging 目录，适合测试。k8s 执行器提交 `SparkApplication`，状态在集群里，重启可继续，但没有队列和并发上限，突发会直接打到集群。状态拉取默认 5 分钟一轮，REST 里看到的状态最多滞后一个状态拉取周期。
+local 执行器在 server 主机上起 Spark 子进程，状态只在内存，重启后旧作业最终变成 FAILED，多 server 需要共享 staging 目录，适合测试。k8s 执行器提交 `SparkApplication`，状态在集群里，重启可继续，但没有队列和并发上限，突发会直接打到集群。状态拉取默认 5 分钟一轮，REST 里看到的状态最多滞后一个状态拉取周期。资源成本是每次维护作业一组 Spark executor；原文没有给出单次作业的资源量级。
 
 与 Iceberg procedures、Databricks 预测优化、Snowflake 自动聚类的对照见[附录「同类方案对照」](#appendix-comparison)。
 
-## 哪些默认值必须在上线前改？
+## 默认值与缺口：上线前要处理的七项
 
-2.0 的默认值里有七个点要处理：五个必须改，V3 和 KMS 容易误判。
+2.0 有七项默认值与缺口。
+
+四项默认关闭：幂等写、标签授权、联邦鉴权、MCP 服务身份回退。一项未实现：KMS。一项只有文档实现：Secret 的 memory provider。一项需要显式指定：Iceberg V3 的 format-version。
 
 比如幂等写没开，客户端超时重试时，同一个请求会重复执行。
 
-### 一张表：默认关闭、默认未鉴权、只有接口
+### 默认值清单：关闭、未鉴权、仅接口
 
 | 能力 | 默认值或状态 | 上线前的动作 |
 |---|---|---|
@@ -243,25 +224,17 @@ local 执行器在 server 主机上起 Spark 子进程，状态只在内存，�
 | 标签授权 | `tagBasedAuthorization.enabled` 默认 false，策略可建但不生效 | 两个开关都开，再验证一条策略 |
 | 远程 REST 联邦 | `disable-rest-authz` 默认 true | 改成 false，或确认 IRC2 自己鉴权 |
 | MCP server（Agent 调工具的接口） | 配了 token 后，不带 Authorization 会落到服务身份 | 多调用方加 `--no-service-identity-fallback` |
-| Secret | 唯一内置 provider 是 memory，Base64 不是加密 | 生产自己实现 `SecretProvider` |
+| Secret | 文档点名的 provider 只有 memory，Base64 不是加密 | 生产自己实现 `SecretProvider` |
 | KMS（密钥管理服务） | 只有 `getKeyProperties` 接口，无实现 | 不要当加密能力 |
 | Iceberg V3 | `format-version` 默认 2，V3 必须 3 | 建表显式指定，连接器侧实测 |
 
-### 四个上线前必须处理的点
+### 其他更新：V3、引擎版本、扫描规划
 
-幂等写默认关闭。要开启就配置 JDBC 存储，多副本共享同一个数据库并同步时钟；请求体不参与判重，改过的请求体会重放第一次的响应。
+Iceberg V3 的类型映射已在 API 层支持 `variant`、`geometry`、`geography` 和纳秒时间戳；连接器侧只有发布说明一处表述，分册没有细则，上线前要在目标引擎建表验证。
 
-联邦默认 `disable-rest-authz=true`。改成 `false`，或确认 IRC2 自己鉴权；服务账号模式会强制 IRC1 鉴权，`remote-signing` 不支持。
+引擎侧新增 Spark 4.0/4.1、Flink 2.1/2.2、Trino 479 到 483；Spark 3.3/3.4 和 Trino 435–439 停止支持。Flink 2.x 没有 Hive catalog；Spark 4 要求 JDK 17；Trino 连接器能读写视图，但只支持 Hive 或 Iceberg。引擎矩阵还有三处口径冲突，扫描规划的端点覆盖未文档化，细节见[附录「同类方案对照」](#appendix-comparison)和[附录「默认值与版本口径」](#appendix-defaults)。
 
-MCP 配了 OAuth 或静态 token 后，不带 `Authorization` 的请求会落到服务身份。多调用方部署加 `--no-service-identity-fallback`。
-
-Secret 只有 `memory` provider，Base64 不是加密；KMS 只有 `getKeyProperties` 接口，没有加密实现。
-
-### 其余更新：V3、引擎版本、扫描规划
-
-Iceberg V3 已在 API 和连接器层支持 `variant`、`geometry`、`geography` 和纳秒时间戳；引擎矩阵有三处口径冲突，扫描规划的端点范围有限，细节见[附录「同类方案对照」](#appendix-comparison)和[附录「默认值与版本口径」](#appendix-defaults)。
-
-## 从 1.3 升级，要安排多少停机、验哪几件事？
+## 升级：停机安排与验证清单
 
 升级要停机、要迁移策略、要重置密码，不是换一个 jar。
 
@@ -284,13 +257,13 @@ Iceberg V3 已在 API 和连接器层支持 `variant`、`geometry`、`geography`
 | 集成类型 | 断点 | 怎么发现 |
 |---|---|---|
 | Ranger 下推 | 共享 owner role 改为带 ID 后缀，不会自动迁移 | 升级后检查 owner 是否还在 |
-| 自建 `General` 域 | 域要改名，否则授权留在错域 | 升级前查一遍 `General` 域 |
-| 策略 API 集成 | 写接口移除，Java 和 Python 方法改名 | 执行一遍策略读写 |
-| Python 客户端 | 拆成 extras，保留属性不再返回 | 装 extras，回归属性读取 |
+| 自建 `General` 域 | 开发库中用户自建的同名域需先改名，避免与新内置 `General` 冲突 | 升级前查一遍 `General` 域 |
+| 策略 API 集成 | 写接口移除，Java 方法改名；Python 客户端没有 policy API | 执行一遍策略读写 |
+| Python 客户端 | 拆成 extras；保留属性不再出现在 API 响应 | 装 extras，回归属性读取 |
 
-### 上线前必须亲手验的八件事
+### 上线前必须验证的八项
 
-1. 行过滤在目标客户端上的行为。构造一个带 `read-restrictions` 的 `loadTable` 响应，确认客户端是拒绝、忽略还是报错。在 2.0.0 源码里没有找到能力协商实现，这是 fail-open 风险的关键。
+1. 行过滤在目标客户端上的行为。构造一个带 `read-restrictions` 的 `loadTable` 响应，确认客户端是拒绝、忽略还是报错。在 `branch-2.0` HEAD（2.0.1-SNAPSHOT）中没有找到能力协商实现，未逐 tag 比对 v2.0.0；这是 fail-open 风险的关键。
 2. Ossie 版本互通。用真实消费端导入 Gravitino 导出的 YAML 或 JSON，确认版本号和字段命名都能被接受，不要依赖默认值。
 3. Trino 的实际版本。440 到 468 没有官方表述，用目标版本做一次连接器冒烟测试。
 4. 表维护指标的落点。确认 `table_snapshot_metrics` 与 CLI 的 JDBC 指标库是否都需要接，监控告警接哪个。
@@ -303,9 +276,9 @@ Iceberg V3 已在 API 和连接器层支持 `variant`、`geometry`、`geography`
 
 | 场景 | 建议 | 从哪读起 | 前置条件 | 主要风险 |
 |---|---|---|---|---|
-| 统一业务定义与指标口径 | 试点 | 语义 | 明确每个域的 owner 和术语审核流程；下游有语义编译或 BI 消费方 | 模型不执行，定义会静默过期；Ossie 版本要显式对齐 |
-| 标签化策略与授权 | 新集群可采用 | 权限 | 先治理标签命名与值约束；升级集群要停机迁移策略绑定 | 标签值覆盖会改变策略命中；禁用策略不再返回 |
-| 行过滤与列脱敏 | 只做 PoC | 权限 | 实验构建、fork 客户端、目标引擎实测 | fail-open 未验证；名字含点号直接 400；无性能基准 |
+| 统一业务定义与指标口径 | 试点 | 业务语义 | 明确每个域的 owner 和术语审核流程；下游有语义编译或 BI 消费方 | 模型不执行，定义会静默过期；Ossie 版本要显式对齐 |
+| 标签驱动的访问控制 | 新集群可采用 | 访问控制 | 先治理标签命名与值约束；升级集群要停机迁移策略绑定 | 标签值覆盖会改变策略命中；禁用策略不再返回 |
+| 行过滤与列脱敏 | 只做 PoC | 访问控制 | 实验构建、fork 客户端、目标引擎实测 | fail-open 未验证；名字含点号直接 400；无性能基准 |
 | Iceberg 表维护 | 试点 compaction 与 orphan | 表维护 | 自带匹配的 Iceberg runtime；先执行统计作业；k8s 评估 Operator 0.9.x | alpha；无 sort/cluster；指标不进 Prometheus |
 | Secret 与 KMS | 观察 | 默认值 | 生产 provider 需自研；KMS 不能当加密能力 | memory provider 只适合测试；读明文缺权限返回空 map |
 | MCP 接 Agent | 试点 | 默认值 | 多调用方必须关闭服务身份回退；逐请求头透传 | 无 audience 校验；审计主体只是凭据指纹 |
@@ -313,9 +286,11 @@ Iceberg V3 已在 API 和连接器层支持 `variant`、`geometry`、`geography`
 
 如果目标是让 Agent 和人有同一份业务定义可查，2.0 的语义层值得现在就试点，但要接受它不执行查询，也不替代数据权限。如果目标是统一权限，标签化策略可以进新集群，行过滤与列脱敏先做 PoC，不要写进上线承诺。表维护适合先接 compaction 和孤儿文件清理，sort、cluster 和非 Iceberg 格式留到后续。Secret 和 KMS 按「接口已就位、实现待补」处理。升级则要按一次真正的迁移来排期，不是替换依赖版本。
 
-### 结论
+## 结论
 
-2.0 在元数据目录里加入业务定义、访问规则、表维护，执行和存储仍由引擎与客户端承担。它没有变成查询引擎，也没有替业务做判断；能不能用，取决于你接不接受定义、规则和维护放在目录里，执行留在原处。
+目录扩展，执行未变。
+
+2.0 在目录里加入业务定义和表维护，把访问规则改为标签驱动，执行和存储仍由引擎与客户端承担。它没有变成查询引擎，执行仍在外面；能不能用，取决于你接不接受定义、规则和维护放在目录里，执行留在原处。
 
 ## 附录
 
@@ -367,11 +342,11 @@ Gravitino 的差异是「策略化、随标签走、能跨 catalog」，不是�
 
 #### Secret 与 KMS
 
-Secret 管理把密码和访问密钥从实体属性里挪出去。创建 catalog、schema、fileset 时可以传 `secretBindings` 或 `secretReferences`，元数据里只留一个 secret URN，读取对象时不再返回明文。读明文只有 `GET .../objects/{type}/{fullName}/secrets` 一条路，缺 `USE_SECRETS` 时返回 HTTP 200 加空 map，不返回 403，缺权限时返回 200 加空 map，排障时会被误判成「没有配置」。
+Secret 管理把密码和访问密钥从实体属性里挪出去。创建 catalog、schema、fileset 时可以传 `secretBindings` 或 `secretReferences`，元数据里只留一个 secret URN。读取对象时不再返回明文。读明文只有 `GET .../objects/{type}/{fullName}/secrets` 一条路。`GET …/secrets` 缺 `USE_SECRETS` 时返回 HTTP 200 加空 map，不返回 403，排障时会被误判成「没有配置」；`GET …/secrets/providers` 缺权限则返回 403。
 
 本版唯一被文档点名的 provider 是 `memory`，文档自己写着「Base64, not encryption」，值在重启后丢失，只适合开发和测试。生产级的 Vault 或云 Secrets Manager 实现，文档没有给，需要自己实现 `SecretProvider`。
 
-KMS 更靠前。发布说明的措辞是「为后续版本的加密能力打基础」，实际只有接口：`KmsClient` 只有一个方法 `getKeyProperties`，配置 `gravitino.kms.providers` 和对应 `className` 注册工厂。文档明确写「Gravitino does not ship AWS or Azure factories」，服务端默认没有任何 KMS 客户端。在文档与源码中没有找到 KMS 加密元数据或 secret 的调用路径。把它当加密能力会误判为可用。
+KMS 更靠前。发布说明的措辞是「为后续版本的加密能力打基础」，实际只有接口。`KmsClient` 只有一个方法 `getKeyProperties`；配置 `gravitino.kms.providers` 和对应 `className` 注册工厂。文档明确写「Gravitino does not ship AWS or Azure factories」，服务端默认没有任何 KMS 客户端。在文档与源码中没有找到 KMS 加密元数据或 secret 的调用路径。把它当加密能力会误判为可用。
 
 #### Iceberg V3
 
@@ -403,13 +378,13 @@ MCP 工具表从 1.3 的 34 个增加到 91 个。新增的主要是写工具，
 
 #### 取证方法与口径
 
-四个方向分别取证，再逐条回查官方文档与源码。业务语义层和访问规则部分以文档站 2.0.0 为准，表维护补充了 `design-docs` 与 `maintenance/` 源码，其他更新部分补充了 Iceberg REST OpenAPI 和 MCP 规范。三方口径冲突时保留冲突，并写清各自出处。竞品信息只取各自官方文档，搜索工具本次不可用，未覆盖到的能力一律标未证实。
+四个方向分别取证，再逐条回查官方文档与源码。源码基线为 `branch-2.0` HEAD `2bd16e1`（2.0.1-SNAPSHOT）；行为断言以 2.0.0 文档为准，代码只用于判断实现是否存在。业务语义层和访问规则部分以文档站 2.0.0 为准，表维护补充了 `design-docs` 与 `maintenance/` 源码，其他更新部分补充了 Iceberg REST OpenAPI 和 MCP 规范。三方口径冲突时保留冲突，并写清各自出处。竞品信息只取各自官方文档，搜索工具本次不可用，未覆盖到的能力一律标未证实。
 
 #### 术语
 
 | 术语 | 简要解释 |
 |---|---|---|
-| Gravitino | 跨引擎、跨 catalog 的元数据目录，2.0 加入语义、权限与维护 |
+| Gravitino | 跨引擎、跨 catalog 的元数据目录，2.0 加入语义与维护，权限改为标签驱动 |
 | metalake | 顶层租户，下面挂 catalog、schema 和表 |
 | 业务域（Domain） | 给数据资产分组的业务分类，成员由标签派生 |
 | 归属域 | 术语或知识库文章所属的业务域 |
@@ -433,14 +408,14 @@ MCP 工具表从 1.3 的 34 个增加到 91 个。新增的主要是写工具，
 
 #### 来源
 
-官方文档路径均相对于 `https://gravitino.apache.org`。
+官方文档路径均相对于 `https://gravitino.apache.org/docs/2.0.0`。
 
 官方文档（2.0.0）：
 
-- 语义层：`/docs/2.0.0/domains`、`/business-glossary`、`/knowledge-base-articles`、`/semantic-models`、`/ontologies-and-mappings`、`/manage-domains-in-gravitino`、`/manage-glossary-terms-in-gravitino`、`/manage-semantic-model-metadata-using-gravitino`、`/manage-ontologies-and-mappings-in-gravitino`
-- 治理：`/tags`、`/policies`、`/manage-tags-in-gravitino`、`/manage-policies-in-gravitino`、`/security/access-control`、`/security/authorization-pushdown`、`/iceberg-rest-service`、`/lance-rest-service`
+- 业务语义层：`/domains`、`/business-glossary`、`/knowledge-base-articles`、`/semantic-models`、`/ontologies-and-mappings`、`/manage-domains-in-gravitino`、`/manage-glossary-terms-in-gravitino`、`/manage-semantic-model-metadata-using-gravitino`、`/manage-ontologies-and-mappings-in-gravitino`
+- 访问控制：`/tags`、`/policies`、`/manage-tags-in-gravitino`、`/manage-policies-in-gravitino`、`/security/access-control`、`/security/authorization-pushdown`、`/iceberg-rest-service`、`/lance-rest-service`
 - 维护：`/table-maintenance-service/optimizer`、`/table-maintenance-service/service`、`/local-job-executor`、`/k8s-job-executor`、`/manage-jobs-in-gravitino`、`/metrics`
-- 工程：`/security/secret-manager`、`/gravitino-server-config`、`/lakehouse-iceberg-catalog`、`/gravitino-mcp-server`、`/spark-connector/spark-connector`、`/flink-connector/flink-connector`、`/trino-connector/requirements`、`/trino-connector/sql-support`、`/migration-guide`、`/how-to-upgrade`
+- 接口与其他：`/security/secret-manager`、`/gravitino-server-config`、`/lakehouse-iceberg-catalog`、`/gravitino-mcp-server`、`/spark-connector/spark-connector`、`/flink-connector/flink-connector`、`/trino-connector/requirements`、`/trino-connector/sql-support`、`/migration-guide`、`/how-to-upgrade`
 
 规范与源码：
 
