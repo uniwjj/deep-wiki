@@ -17,7 +17,7 @@ SAG-Wiki 是 Zleap AI 的开源本地文件知识库，面向个人与 Agent；�
 - 本地文件夹接入；快速搜索、引用问答、Markdown 编辑、HTML 预览、文档关联探索；终端也能搜索。
 - PDF、Office、EPUB、CHM 等内置转换；图片识别与音视频转写是按需组件；Office 可选“仅提取文字”。
 - 导入聊天和笔记：Claude Code、Codex、Evernote、Google Keep、Apple Notes（macOS）；在线来源包括飞书、Notion、语雀、GitHub、GitLab、钉钉文档、腾讯 ima、RSS/Atom；Apify 可按需导入网页或结构化结果。
-- CLI（npm 包 `@zleap-ai/sag`）与桌面端；发布产物不要求用户安装 Node.js、Python 或 Rust；通过 Skill 接入 Claude Code、Codex、OpenCode。
+- CLI（npm 包 `@zleap-ai/sag`）与桌面端；桌面端和随附 CLI 的发布产物不要求安装 Node.js、Python 或 Rust（通过 npm 安装 CLI 需要 Node.js 18+）；通过 Skill 接入 Claude Code、Codex、OpenCode。
 - 原文件保留在用户目录；索引、文件监听、检索缓存和模型客户端由本机服务统一管理。SAG-Wiki 开源（MIT），外部模型服务费用取决于所选服务商。
 
 ## 本地存储与索引

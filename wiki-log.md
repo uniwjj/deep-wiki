@@ -1648,3 +1648,7 @@ Append-only record of wiki operations. Format: `[date] verb | subject`
 - 口径说明：论文 v2 与官方 README 有 0.01–0.09 的数值差异（Enterprise 81.10 vs 81.12、MuSiQue BM25 54.41 vs 54.50）；基线 dense/structure-augmented 数字来自 Wu et al. (2026) 原始运行；MuSiQue 用于方法开发；论文主指标为检索召回，不含答案生成；“本地 Personal Agent 适合 SAG2”与“LLM Wiki 冷热分层”为工程判断，非论文结论
 - 外部分享稿：`reports/SAG2-深度解析.md`（`.gitignore` 已忽略 `reports/`，未纳入本次提交）
 - run `llm-wiki sync`
+
+## [2026-12-15] ingest | SAG2（补正）
+- updated `sag-wiki` — 修正 CLI 安装口径：通过 npm 安装 CLI 需要 Node.js 18+；桌面端与随附 CLI 的发布产物不要求安装 Node.js、Python 或 Rust
+- run `llm-wiki sync`
