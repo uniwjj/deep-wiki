@@ -33,6 +33,7 @@ updated: 2026-12-15
 
 ## 最近更新
 
+- [[data-platform-2027-competitor-directions]] — 2027 数据平台竞品方向（2026-12-15，AI 判断 + 人工补充）：数字员工、语义回归、自进化 Harness 五条主线；RSI 分模型 RSI / Harness RSI / 业务递归，数据平台落点是后两类
 - [[sag2]] — SAG2（Zleap AI，2026-10）：Embedding-Free 多跳检索——SQLite FTS5 + 查询时决策模型，不建向量/图；MuSiQue/2Wiki/HotpotQA R@10 86.62/97.43/99.00；建库 2.36 s，成本从索引挪到查询
 - [[sag-wiki]] — SAG-Wiki：本地文件知识库——原文件保留、哈希校验、增量索引、CLI/Skill 接入 Claude Code/Codex/OpenCode；与 LLM Wiki 冷热分层
 - [[manus-ai-product-principles]] — Manus 产品负责人张涛（北大分享）：AI 产品设计六原则——全新体验而非改良旧体验、免费是最大陷阱、轻结构重智能用单 Agent、Day One 做 General Agent、Personal Agent 看本地化、AI 产品经理是科技与美好生活的桥梁

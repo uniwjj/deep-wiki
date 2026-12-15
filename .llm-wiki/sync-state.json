@@ -2,8 +2,8 @@
   "entries": {
     "wiki/homepage.md": {
       "path": "wiki/homepage.md",
-      "mtime": 1797302633385.1682,
-      "contentHash": "2c331e8e1782cef9",
+      "mtime": 1797313781275.2908,
+      "contentHash": "77379d3ae0223183",
       "lastSynced": "2026-12-15"
     },
     "wiki/ai-agent/dacon-2026-beijing.md": {
@@ -14,8 +14,8 @@
     },
     "wiki/ai-agent/index.md": {
       "path": "wiki/ai-agent/index.md",
-      "mtime": 1797302633378.1497,
-      "contentHash": "ca11ca104ae3f0f5",
+      "mtime": 1797313781266.264,
+      "contentHash": "1c5230dba17368ae",
       "lastSynced": "2026-12-15"
     },
     "wiki/ai-ml/amap-route-recommendation-agent.md": {
@@ -458,8 +458,8 @@
     },
     "wiki/ai-agent/agent-core/agent-self-evolution.md": {
       "path": "wiki/ai-agent/agent-core/agent-self-evolution.md",
-      "mtime": 1786451395273.3289,
-      "contentHash": "b92be2d1151d6995",
+      "mtime": 1797313781283.4985,
+      "contentHash": "3e6405ab1b0601bd",
       "lastSynced": "2026-12-15"
     },
     "wiki/ai-agent/agent-core/agent-skill-test-case.md": {
@@ -1122,6 +1122,12 @@
       "contentHash": "f709540a1f28d4fd",
       "lastSynced": "2026-12-15"
     },
+    "wiki/ai-agent/data-agent/data-platform-2027-competitor-directions.md": {
+      "path": "wiki/ai-agent/data-agent/data-platform-2027-competitor-directions.md",
+      "mtime": 1797313771573.7178,
+      "contentHash": "ca12ab881b272def",
+      "lastSynced": "2026-12-15"
+    },
     "wiki/ai-agent/data-agent/data-qa-interview-framework.md": {
       "path": "wiki/ai-agent/data-agent/data-qa-interview-framework.md",
       "mtime": 1794534758975.5623,
@@ -1274,8 +1280,8 @@
     },
     "wiki/ai-agent/data-agent/index.md": {
       "path": "wiki/ai-agent/data-agent/index.md",
-      "mtime": 1796709175316.8997,
-      "contentHash": "f5132429d37d59f1",
+      "mtime": 1797313781257.1692,
+      "contentHash": "666fd2344386fc4c",
       "lastSynced": "2026-12-15"
     },
     "wiki/ai-agent/data-agent/infinisynapse.md": {
@@ -4204,6 +4210,12 @@
       "path": "sources/2026/12/08/Apache Gravitino 2.0 正式发布：跨引擎、跨 catalog，语义和数据共用一套权限.md",
       "mtime": 1796709102279.4797,
       "contentHash": "0fcd0b027c7176c1",
+      "lastSynced": "2026-12-15"
+    },
+    "sources/2026/12/15/2027数据平台竞品方向（AI判断，含RSI补充）.md": {
+      "path": "sources/2026/12/15/2027数据平台竞品方向（AI判断，含RSI补充）.md",
+      "mtime": 1797313758111.5735,
+      "contentHash": "a0390f035e289ca6",
       "lastSynced": "2026-12-15"
     },
     "sources/2026/12/15/Manus产品负责人张涛：AI产品设计的六个核心观点.md": {

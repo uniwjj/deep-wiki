@@ -1652,3 +1652,11 @@ Append-only record of wiki operations. Format: `[date] verb | subject`
 ## [2026-12-15] ingest | SAG2（补正）
 - updated `sag-wiki` — 修正 CLI 安装口径：通过 npm 安装 CLI 需要 Node.js 18+；桌面端与随附 CLI 的发布产物不要求安装 Node.js、Python 或 Rust
 - run `llm-wiki sync`
+
+## [2026-12-15] ingest | 2027 数据平台竞品方向：Agent 的五条判断（含 RSI 三层落点）
+- 来源：work-atlas 笔记《20261215-调研-2027数据平台竞品方向（AI判断）》的 deep-wiki 归档版；按要求补入贾跃亭 2026-12-14 观点与 RSI 三层划分，未改 work-atlas 原笔记
+- created `data-platform-2027-competitor-directions` — 2027 五条主线（数字员工 / 语义回归 / Agent 数据面安全 / 自进化数据 Agent / 入口生态与多模态）；RSI 分模型 RSI、Harness RSI、业务递归，数据平台落点是后两类；含贾跃亭「AI 递归」五点的来源转述与 EasyData 三条规划建议
+- updated `agent-self-evolution` — 新增「产业口径（2026-12）」：RSI 三层划分；相关页面 +1
+- updated `data-agent/index`（演进方向 +1）、`ai-agent/index`（data-agent 95→96）、`homepage`（最近更新 +1）
+- 口径说明：原稿为「AI 判断 + 人工补充」，不是已核实事实；贾跃亭观点为来源转述，未取得原文链接；原文未展开数据平台如何实现 RSI
+- run `llm-wiki sync`

@@ -5,7 +5,7 @@ aliases: [data-agent, Data Agent, AI 数据平台]
 tags: [ai-agent, big-data, meta, summary]
 sources: [2026/05/10/lint-stub.md]
 created: 2026-07-01
-updated: 2026-12-08
+updated: 2026-12-15
 ---
 
 # Data Agent 与 AI 数据平台
@@ -128,6 +128,7 @@ AI Agent 在数据领域的应用——Data Agent 产品、AI 原生数据平台
 ## 演进方向
 
 - [[data-agent-next-stage]] — Data Agent 下一步综合：语义层基础设施化、能力 Skills 化、从问数到受控行动、反馈闭环与成熟度爬坡
+- [[data-platform-2027-competitor-directions]] — 2027 数据平台竞品方向（2026-12-15，AI 判断 + 人工补充）：数字员工、语义回归、自进化 Harness 五条主线；RSI 分为模型 RSI / Harness RSI / 业务递归
 
 ## 实践案例
 

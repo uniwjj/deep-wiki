@@ -3,9 +3,9 @@ title: 自进化智能体——研究与实践
 description: 肖仰华（复旦大学）2026 Agent 大会主论坛 Keynote——自进化智能体的四个闭环（经验沉淀→可学习更新→验证写回→持续评估）、"资产-决策-治理"视图、九大技术方向前沿综述（记忆/Skill/工作流/工具/训练/环境/用户模型/安全/架构）、GenericAgent 极简自进化实践（<30K 上下文、9 原子工具、四条进化铁律、Token 成本 1/3-1/10）与落地原则（可审计/可评测/可回滚的改进闭环、Harness 进化、人审产品化）
 aliases: [自进化智能体, Self-Evolving Agent, Self-Evolving Agents, GenericAgent, 自进化Agent, 大模型驱动的自进化智能体, 肖仰华, Agent 自进化]
 tags: [ai-agent, concept, practice]
-sources: [2026/08/11/主论坛Keynote演讲/01-肖仰华-大模型驱动的自进化智能体研究与实践.pdf]
+sources: [2026/08/11/主论坛Keynote演讲/01-肖仰华-大模型驱动的自进化智能体研究与实践.pdf, 2026/12/15/2027数据平台竞品方向（AI判断，含RSI补充）.md]
 created: 2026-08-11
-updated: 2026-08-11
+updated: 2026-12-15
 ---
 
 # 自进化智能体——研究与实践
@@ -330,6 +330,8 @@ Benchmarking 的核心要素：**评测维度、评测数据、评测指标、�
 
 Harness = 工具 + 记忆 + 权限 + 可观测性 + 评估。**模型升级后应同步精简 Harness**。来源：lilianweng.github.io (2026-07-04, harness optimization)。
 
+**产业口径（2026-12）**：[[data-platform-2027-competitor-directions|2027 数据平台竞品方向]]把 RSI 分成模型 RSI（模型、算法、研究层）、Harness RSI（工具、反馈、记忆、评测）与业务递归（数据飞轮、AI 与业务闭环、组织）三类，数据平台对应后两类；贾跃亭 2026-12-14 的文章也把 AI 描述为从「工具」变成「自我迭代的生产系统」。
+
 ### 评估器决定方向，记忆决定改进能否累积
 
 - **Evaluator：把失败转化为可比较的信号**——生产失败 → 可重复评估 → 候选修改 → 验证。缺一不可：**弱评估会让错误放大**。
@@ -442,3 +444,4 @@ AI 的大规模使用并没有显著降低当代人的工作压力，因为劳�
 - [[dynamic-workflow-agent-paradigm]] — 动态工作流范式（SOPFlow 将 SOP 编译为可复用控制层）
 - [[ai-governance]] — AI 治理（安全与溯源贯穿自进化生命周期）
 - [[openjiuwen-agent-os]] — JiuwenSwarm（同一主论坛：从 Model Scale up 走向 Agent Scale）
+- [[data-platform-2027-competitor-directions]] — 2027 数据平台竞品方向：模型 RSI / Harness RSI / 业务递归三层划分与五条判断
