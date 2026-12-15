@@ -2,8 +2,8 @@
   "entries": {
     "wiki/homepage.md": {
       "path": "wiki/homepage.md",
-      "mtime": 1797301253308.9185,
-      "contentHash": "f4f229b9d7f0a4cd",
+      "mtime": 1797302633385.1682,
+      "contentHash": "2c331e8e1782cef9",
       "lastSynced": "2026-12-15"
     },
     "wiki/ai-agent/dacon-2026-beijing.md": {
@@ -14,8 +14,8 @@
     },
     "wiki/ai-agent/index.md": {
       "path": "wiki/ai-agent/index.md",
-      "mtime": 1795398820545.5098,
-      "contentHash": "127ce3c1a61b2497",
+      "mtime": 1797302633378.1497,
+      "contentHash": "ca11ca104ae3f0f5",
       "lastSynced": "2026-12-15"
     },
     "wiki/ai-ml/amap-route-recommendation-agent.md": {
@@ -1982,14 +1982,14 @@
     },
     "wiki/ai-agent/knowledge-base/graphrag.md": {
       "path": "wiki/ai-agent/knowledge-base/graphrag.md",
-      "mtime": 1783063877156.9333,
-      "contentHash": "f31a2b5a47afb4a6",
+      "mtime": 1797302647967.8777,
+      "contentHash": "fbfadac0e9ddaf16",
       "lastSynced": "2026-12-15"
     },
     "wiki/ai-agent/knowledge-base/index.md": {
       "path": "wiki/ai-agent/knowledge-base/index.md",
-      "mtime": 1795165686975.5986,
-      "contentHash": "cb3a2c40ce271a70",
+      "mtime": 1797302660891.814,
+      "contentHash": "f526e58b0eda8892",
       "lastSynced": "2026-12-15"
     },
     "wiki/ai-agent/knowledge-base/karpathy-agent-obsidian-os.md": {
@@ -2018,8 +2018,8 @@
     },
     "wiki/ai-agent/knowledge-base/knowledge-retrieval-paradigms.md": {
       "path": "wiki/ai-agent/knowledge-base/knowledge-retrieval-paradigms.md",
-      "mtime": 1795165617367.789,
-      "contentHash": "104e279592b0ece9",
+      "mtime": 1797302647953.1565,
+      "contentHash": "8d9499a43bb636d4",
       "lastSynced": "2026-12-15"
     },
     "wiki/ai-agent/knowledge-base/legacy-business-knowledge-foundation.md": {
@@ -2042,8 +2042,8 @@
     },
     "wiki/ai-agent/knowledge-base/llm-wiki-concept.md": {
       "path": "wiki/ai-agent/knowledge-base/llm-wiki-concept.md",
-      "mtime": 1795165630072.9878,
-      "contentHash": "b94a6f1310e9a412",
+      "mtime": 1797302647974.774,
+      "contentHash": "2633ac64572d011b",
       "lastSynced": "2026-12-15"
     },
     "wiki/ai-agent/knowledge-base/llm-wiki-implementations.md": {
@@ -2126,8 +2126,20 @@
     },
     "wiki/ai-agent/knowledge-base/rag-vs-llm-wiki.md": {
       "path": "wiki/ai-agent/knowledge-base/rag-vs-llm-wiki.md",
-      "mtime": 1794815441610.655,
-      "contentHash": "679534116b86b7a8",
+      "mtime": 1797302647961.212,
+      "contentHash": "6ec8d66407b8c638",
+      "lastSynced": "2026-12-15"
+    },
+    "wiki/ai-agent/knowledge-base/sag-wiki.md": {
+      "path": "wiki/ai-agent/knowledge-base/sag-wiki.md",
+      "mtime": 1797302610731.3208,
+      "contentHash": "719aeaa13f8eec0f",
+      "lastSynced": "2026-12-15"
+    },
+    "wiki/ai-agent/knowledge-base/sag2.md": {
+      "path": "wiki/ai-agent/knowledge-base/sag2.md",
+      "mtime": 1797302616980.4668,
+      "contentHash": "713c16ae45b65b5b",
       "lastSynced": "2026-12-15"
     },
     "wiki/ai-agent/knowledge-base/software-as-crystallized-knowledge.md": {
@@ -4198,6 +4210,30 @@
       "path": "sources/2026/12/15/Manus产品负责人张涛：AI产品设计的六个核心观点.md",
       "mtime": 1797301253287.2375,
       "contentHash": "3754ed832112ecfc",
+      "lastSynced": "2026-12-15"
+    },
+    "sources/2026/12/15/SAG-Wiki-README-CN.md": {
+      "path": "sources/2026/12/15/SAG-Wiki-README-CN.md",
+      "mtime": 1797302652697.8462,
+      "contentHash": "9a598ae8637196be",
+      "lastSynced": "2026-12-15"
+    },
+    "sources/2026/12/15/SAG-Wiki-架构设计.md": {
+      "path": "sources/2026/12/15/SAG-Wiki-架构设计.md",
+      "mtime": 1797302713461.2996,
+      "contentHash": "fdd9fb10fb3b2bf8",
+      "lastSynced": "2026-12-15"
+    },
+    "sources/2026/12/15/SAG2-Benchmark-README-CN.md": {
+      "path": "sources/2026/12/15/SAG2-Benchmark-README-CN.md",
+      "mtime": 1797302652691.8848,
+      "contentHash": "39834a41155593b5",
+      "lastSynced": "2026-12-15"
+    },
+    "sources/2026/12/15/SAG2-Embedding-Free-Multi-Hop-Retrieval-with-BM25-and-Decision-Models.md": {
+      "path": "sources/2026/12/15/SAG2-Embedding-Free-Multi-Hop-Retrieval-with-BM25-and-Decision-Models.md",
+      "mtime": 1797302652683.0615,
+      "contentHash": "f37e882bf4c7b8c4",
       "lastSynced": "2026-12-15"
     },
     "sources/2026/08/11/AI Native数据湖让企业Agent拥有统一的智能数据底座（腾讯云专场）/1. AI 时代的数据基础设施展望.md": {

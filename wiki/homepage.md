@@ -33,6 +33,8 @@ updated: 2026-12-15
 
 ## 最近更新
 
+- [[sag2]] — SAG2（Zleap AI，2026-10）：Embedding-Free 多跳检索——SQLite FTS5 + 查询时决策模型，不建向量/图；MuSiQue/2Wiki/HotpotQA R@10 86.62/97.43/99.00；建库 2.36 s，成本从索引挪到查询
+- [[sag-wiki]] — SAG-Wiki：本地文件知识库——原文件保留、哈希校验、增量索引、CLI/Skill 接入 Claude Code/Codex/OpenCode；与 LLM Wiki 冷热分层
 - [[manus-ai-product-principles]] — Manus 产品负责人张涛（北大分享）：AI 产品设计六原则——全新体验而非改良旧体验、免费是最大陷阱、轻结构重智能用单 Agent、Day One 做 General Agent、Personal Agent 看本地化、AI 产品经理是科技与美好生活的桥梁
 - [[gravitino-2-0]] — Gravitino 2.0（2026-12-07）：业务语义层五部分（Domain / Glossary / 知识库文章 / 语义模型 / 本体与映射）+ Ossie 原生导入导出；标签化策略与行列级控制（实验性）、Lance 同权、内置表维护；1.3 升级需迁移策略绑定
 - [[taobao-flash-ontology-platform]] — 淘宝闪购本体平台（阿里技术，2026-11-18）：三层元模型（3E/1L/7S）+ 单向派生链路；变更查重、三方合并、回调对账与稳定标识；四端 18 方法「只提供定义、不承担计算」，机器可读性三问

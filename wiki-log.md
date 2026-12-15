@@ -1637,3 +1637,14 @@ Append-only record of wiki operations. Format: `[date] verb | subject`
 - updated `manus-context-engineering`、`agent-pattern-ladder`、`silicon-valley-pm-methodology` — 加交叉引用
 - 口径说明：来源为用户提供的要点整理，未含演讲日期、现场细节与量化数据；原文未展开的内容未作补充
 - run `llm-wiki sync`
+
+## [2026-12-15] ingest | SAG2：Embedding-Free 多跳检索（论文 + SAG-Benchmark / SAG-Wiki）
+- 来源：SAG2 论文 arXiv:2610.22588v2（2026-11-10，v1 2026-10-15；Zleap AI）；SAG-Benchmark `sag2/README-CN.md`；SAG-Wiki `README-CN.md` 与 `docs/zh-CN/架构设计.md`
+- 归档：`sources/2026/12/15/SAG2-Embedding-Free-Multi-Hop-Retrieval-with-BM25-and-Decision-Models.html` + 同名 `.md` sidecar（原文为 arXiv HTML，未改正文）；`SAG2-Benchmark-README-CN.md`、`SAG-Wiki-README-CN.md`、`SAG-Wiki-架构设计.md`（Markdown 原文加 frontmatter）
+- created `sag2` — 方法：SQLite FTS5 词法索引隐含“段落—词项”超图，建库 0 模型调用/0 embedding；查询时 BM25 候选 → 决策模型（Jev/Noul 概率）判断答案链 → 种子词项激活 → 每词独立检索并交错合并 → 重评分/最终重排；默认 B=100/K=10/L=20/F=5/H=2，最多约 340 次段落判断。MuSiQue/2Wiki/HotpotQA 的 R@10 为 86.62/97.43/99.00；EnterpriseRAG-Bench 81.12%；建库 2.36 s；每 1,000 题索引+检索 $4.33（Jev 输入 $0.042/M）。记录 R@1 非最高、成本从索引挪到查询、1,976/10,216 题成本反超、词法桥失败 1.9%/88.1% 等边界
+- created `sag-wiki` — 产品：本地文件知识库、SAG2 核心检索；原文件保留、SQLite 存位置/哈希、FTS5 `content=''`、按位置回读并校验、文件监听增量索引；CLI（`@zleap-ai/sag`）与桌面共享本机服务，通过 Skill 接入 Claude Code / Codex / OpenCode；快速搜索免模型、语义检索需决策模型、问答需回答模型；对比 LLM Wiki / 向量 RAG；记录“冷热分层”为工程判断
+- updated `ai-agent/knowledge-base/index` 32→34 篇（+SAG2/SAG-Wiki 入口）、`ai-agent/index`（行计数与说明）、`homepage`（最近更新 +2）
+- updated `knowledge-retrieval-paradigms`（2026-12 补记：SAG2 把关联后置，不推翻三代划分）、`rag-vs-llm-wiki`（运行时证据检索补充）、`graphrag`（不建图对照）、`llm-wiki-concept`（相关页面）
+- 口径说明：论文 v2 与官方 README 有 0.01–0.09 的数值差异（Enterprise 81.10 vs 81.12、MuSiQue BM25 54.41 vs 54.50）；基线 dense/structure-augmented 数字来自 Wu et al. (2026) 原始运行；MuSiQue 用于方法开发；论文主指标为检索召回，不含答案生成；“本地 Personal Agent 适合 SAG2”与“LLM Wiki 冷热分层”为工程判断，非论文结论
+- 外部分享稿：`reports/SAG2-深度解析.md`（`.gitignore` 已忽略 `reports/`，未纳入本次提交）
+- run `llm-wiki sync`

@@ -3,9 +3,9 @@ title: LLM Wiki 概念
 description: Andrej Karpathy 的 LLM Wiki 方案——三层架构（Raw→Wiki→Schema）、三操作（Ingest/Query/Lint），从检索到积累的范式转移
 aliases: [LLM Wiki, Karpathy LLM Wiki, 编译式知识库]
 tags: [ai-agent, concept, architecture]
-sources: [2026/04/06/Karpathy LLM Wiki颠覆RAG.md, 2026/07/03/三代知识检索范式-RAG-GraphRAG-LLM-Wiki.html]
+sources: [2026/04/06/Karpathy LLM Wiki颠覆RAG.md, 2026/07/03/三代知识检索范式-RAG-GraphRAG-LLM-Wiki.html, 2026/12/15/SAG2-Embedding-Free-Multi-Hop-Retrieval-with-BM25-and-Decision-Models.html]
 created: 2026-05-09
-updated: 2026-11-16
+updated: 2026-12-15
 ---
 
 # LLM Wiki 概念
@@ -78,3 +78,5 @@ AGENTS.md、MEMORY.md、memory/ 目录本质上就是 LLM Wiki 模式的雏形�
 - [[obsidian-second-brain]] — Obsidian 第二大脑
 - [[obsidian-claudian]] — Obsidian + Claude Code
 - [[bookrag]] — BookRAG
+- [[sag2]] — 运行时证据检索：不编译 Wiki，直接在原始语料上做多跳召回
+- [[sag-wiki]] — SAG2 的本地知识库与 Agent 接入

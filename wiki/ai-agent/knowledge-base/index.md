@@ -1,21 +1,23 @@
 ---
 title: 知识库与 RAG
-description: LLM Wiki 概念、开源实现、RAG 对比——AI 驱动的个人/团队知识库方案
+description: LLM Wiki 概念、开源实现、RAG 对比、SAG2 无嵌入检索——AI 驱动的个人/团队知识库方案
 aliases: [knowledge-base, 知识库索引]
 tags: [ai-agent, meta, summary]
 sources: [2026/05/10/lint-stub.md]
 created: 2026-05-18
-updated: 2026-11-20
+updated: 2026-12-15
 ---
 
 # 知识库与 RAG
 
-AI 驱动的知识库方案与 RAG 技术，共 32 篇。
+AI 驱动的知识库方案与 RAG 技术，共 34 篇。
 
 ## 范式总览
 
 - [[knowledge-retrieval-paradigms]] — 知识检索三代范式（RAG/GraphRAG/LLM Wiki）
 - [[rag-vs-llm-wiki]] — RAG vs LLM Wiki 对比（Karpathy 五代演进视角）
+- [[sag2]] — SAG2：Embedding-Free 多跳检索（SQLite FTS5 + 查询时决策模型；不建向量/图）
+- [[sag-wiki]] — SAG-Wiki：本地文件知识库与 Agent 接入（SAG2 核心检索；CLI/Skill）
 - [[legacy-business-knowledge-foundation]] — 存量业务的知识底座：知识五分类、权威事实来源锚定、三个坎（2026-09 天猫技术团队观点文章）
 - [[software-as-crystallized-knowledge]] — 软件是被固化的知识：TBox/ABox 视角下软件与知识底座的关系（2026-09 同源文章）
 

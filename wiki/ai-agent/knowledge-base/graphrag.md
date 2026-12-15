@@ -3,9 +3,9 @@ title: GraphRAG
 description: 微软 2024 年推出的第二代知识检索范式——在摄取阶段抽取实体与关系构建知识图谱，支持向量检索做不到的多跳推理
 aliases: [GraphRAG, 图谱RAG, LightRAG, nano-graphrag]
 tags: [ai-agent, concept, tool]
-sources: [2026/07/03/三代知识检索范式-RAG-GraphRAG-LLM-Wiki.html]
+sources: [2026/07/03/三代知识检索范式-RAG-GraphRAG-LLM-Wiki.html, 2026/12/15/SAG2-Embedding-Free-Multi-Hop-Retrieval-with-BM25-and-Decision-Models.html]
 created: 2026-07-03
-updated: 2026-07-03
+updated: 2026-12-15
 ---
 
 # GraphRAG
@@ -43,8 +43,12 @@ updated: 2026-07-03
 - 图谱质量高度依赖数据质量，噪声难以过滤
 - 对叙述性、概念性、主观判断类知识，强行抽成三元组往往丢失大量语义信息
 
+**不建图的对照**：[[sag2|SAG2]] 把关联后置到查询时——不抽实体、不建图，只用 SQLite FTS5 和决策模型；适合语料频繁变化、查询量不高的场景。它和 GraphRAG 的取舍，本质是“把成本放在索引还是查询”。
+
 ## 相关页面
 
+- [[sag2]] — 不建图的多跳检索对照：查询时由证据判断驱动词项扩展
+- [[sag-wiki]] — SAG2 的本地知识库产品形态
 - [[knowledge-retrieval-paradigms]] — 三代范式对比（RAG/GraphRAG/LLM Wiki）
 - [[rag-vs-llm-wiki]] — RAG vs LLM Wiki
 - [[llm-wiki-concept]] — 第三代 LLM Wiki

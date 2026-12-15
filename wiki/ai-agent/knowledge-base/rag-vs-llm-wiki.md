@@ -3,9 +3,9 @@ title: RAG vs LLM Wiki
 description: Karpathy 用 LLM Wiki 终结 RAG——将原始数据视为源代码，LLM 充当编译器，Wiki 是可执行产物。三个极简组件替代复杂 RAG 架构
 aliases: [RAG对比, LLM Wiki vs RAG]
 tags: [ai-agent, concept, comparison]
-sources: [2026/04/07/Karpathy终结RAG草莽时代.md, 2026/07/03/三代知识检索范式-RAG-GraphRAG-LLM-Wiki.html, "2026/11/16/构建 AI 时代的知识底座：直播数据 LLM Wiki 实践/index.html"]
+sources: [2026/04/07/Karpathy终结RAG草莽时代.md, 2026/07/03/三代知识检索范式-RAG-GraphRAG-LLM-Wiki.html, "2026/11/16/构建 AI 时代的知识底座：直播数据 LLM Wiki 实践/index.html", 2026/12/15/SAG2-Embedding-Free-Multi-Hop-Retrieval-with-BM25-and-Decision-Models.html]
 created: 2026-05-09
-updated: 2026-11-16
+updated: 2026-12-15
 ---
 
 # RAG vs LLM Wiki
@@ -43,6 +43,8 @@ updated: 2026-11-16
 
 Karpathy 的叙事偏"替代"，工程落地时更常见的口径是**分工**：Wiki 是编译时产物（把材料预处理成高质量页面），RAG 是运行时手段（在查询时刻做精准召回）——frontmatter 可用于硬过滤（层级/域/血缘），正文用于语义匹配，Wiki 未覆盖的长尾回退到原始材料检索。完整检索栈 = Wiki 提供语料 + RAG 提供召回，见 [[taobao-live-data-llm-wiki]]。
 
+SAG2（2026-10）是运行时召回的另一条路线：不调用模型建库、不存 embedding、不预建图，用 SQLite FTS5 + 查询时决策模型做多跳证据检索。它适合作为 Wiki 未覆盖的原始材料检索层（冷记忆），与 Wiki 的编译产物（热记忆）分层共存；详见 [[sag2]]、[[sag-wiki]]。
+
 ## 进阶方向
 
 通过合成数据生成与微调，将结构化知识"压缩"进模型权重——从外部知识系统迈向模型内部长期记忆。
@@ -70,3 +72,5 @@ Karpathy 的叙事偏"替代"，工程落地时更常见的口径是**分工**�
 - [[llm-wiki-concept]] — LLM Wiki 核心概念
 - [[graphrag]] — 第二代 GraphRAG / LightRAG
 - [[bookrag]] — 结构感知 RAG 方案
+- [[sag2]] — 不做 Wiki 编译的运行时多跳证据检索
+- [[sag-wiki]] — SAG2 的本地知识库与 Agent 接入

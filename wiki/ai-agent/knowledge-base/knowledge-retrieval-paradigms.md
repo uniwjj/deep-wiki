@@ -3,9 +3,9 @@ title: 知识检索三代范式
 description: RAG（解释器模式）/GraphRAG（图谱关系）/LLM Wiki（编译器模式）三代知识检索范式的核心差异、成本参考与选型建议
 aliases: [三代范式, RAG GraphRAG LLM Wiki 对比, 知识检索范式, retrieval paradigms]
 tags: [ai-agent, comparison, concept]
-sources: [2026/07/03/三代知识检索范式-RAG-GraphRAG-LLM-Wiki.html]
+sources: [2026/07/03/三代知识检索范式-RAG-GraphRAG-LLM-Wiki.html, 2026/12/15/SAG2-Embedding-Free-Multi-Hop-Retrieval-with-BM25-and-Decision-Models.html]
 created: 2026-07-03
-updated: 2026-11-16
+updated: 2026-12-15
 ---
 
 # 知识检索三代范式
@@ -100,9 +100,15 @@ LLM Wiki 支持根据查询类型动态决定回答方式：
 - **幻觉回写是闭环风险**：Save 允许 LLM 把推理结论写回 Wiki，设计优雅但若推理偏差会被「合法化」写入，污染后续所有查询。置信度字段与矛盾标注是对抗机制，但非银弹。
 - **信息丢失是隐形成本**：Wiki 层是综合后知识非原文，细节可能在 Ingest 阶段丢弃。法律/医疗等需精确追溯的场景，Wiki 层只作导航入口，最终答案仍须锚定 Raw 层原文。
 
+## 2026-12 补记：SAG2——把“关联”也后置
+
+SAG2（Zleap AI，2026-10）给出了另一种轴上的变化：不建向量、不抽图，也不做 Wiki 编译，索引只做分词与 SQLite FTS5。段落—词项超图隐含在倒排表里，查询时由决策模型判断证据、激活词项、再检索下一跳。它不推翻“编译 vs 解释”的三代划分，但说明 **RAG 侧的关联构建也可以从索引阶段挪到查询阶段**；代价是查询时的决策模型费用随问题数累积。对频繁更新的语料，这是比预建图/Wiki 更轻的运行时方案。详见 [[sag2]]；产品形态见 [[sag-wiki]]。
+
 ## 相关页面
 
 - [[rag-vs-llm-wiki]] — RAG vs LLM Wiki（Karpathy 五代演进视角）
+- [[sag2]] — 把关联后置：SQLite FTS5 + 决策模型的 Embedding-Free 多跳检索
+- [[sag-wiki]] — SAG2 的本地知识库产品形态
 - [[llm-wiki-concept]] — 第三代 LLM Wiki 概念
 - [[graphrag]] — 第二代 GraphRAG / LightRAG
 - [[storm]] — STORM：让 AI 主动做研究
