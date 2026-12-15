@@ -1627,3 +1627,13 @@ Append-only record of wiki operations. Format: `[date] verb | subject`
 - updated `big-data/index`（元数据治理 +1）、`ai-agent/data-agent/index`（语义层与本体 +1）、`homepage`（最近更新 +1）
 - 口径说明：本文是社区发布公告，原文没有性能、迁移耗时或语义对象规模等量化数据；行过滤/列脱敏与 Iceberg REST 端到端执行均为「实验性」；配图中「Iceberg REST 增强：服务端扫描规划、远程 REST catalog 联邦」为图内信息、正文未提，按配图口径写入
 - run `llm-wiki sync`
+
+## [2026-12-15] ingest | Manus 产品负责人张涛：AI 产品设计的六个核心观点
+- 来源：用户提供的分享要点整理（非逐字稿）；分享人为 Manus 产品负责人张涛，场合为北京大学
+- 归档：`sources/2026/12/15/Manus产品负责人张涛：AI产品设计的六个核心观点.md`（Markdown 原文，含 frontmatter）
+- created `manus-ai-product-principles` — 六个观点：①做全新体验而非改良旧体验（AI 原生浏览器自研七个月后决定不上线）；②免费是最大陷阱（反馈质量低、筛不出深度用户、边际成本不为零，收费才能筛出高质量用户）；③轻结构重智能（单 Agent 而非多 Agent / Workflow，享受模型迭代红利）；④用户心智只有一次机会（Day One 做 General Agent，不从垂直场景起步）；⑤Personal Agent 的机会在本地化（国外 IT 碎片化 vs 国内巨头 App 集中）；⑥AI 产品经理是科技与美好生活之间的桥梁
+- updated `product/index` — 产品方法论 +1 条
+- updated `homepage` — 最近更新 +1
+- updated `manus-context-engineering`、`agent-pattern-ladder`、`silicon-valley-pm-methodology` — 加交叉引用
+- 口径说明：来源为用户提供的要点整理，未含演讲日期、现场细节与量化数据；原文未展开的内容未作补充
+- run `llm-wiki sync`

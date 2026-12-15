@@ -5,7 +5,7 @@ aliases: [PM Methodology, 产品方法论, Lenny's Newsletter, PMF, JTBD]
 tags: [product, concept, practice]
 sources: [2026/05/10/硅谷顶级PM的方法论.pdf]
 created: 2026-05-10
-updated: 2026-05-10
+updated: 2026-12-15
 ---
 
 # 硅谷顶级PM的方法论
@@ -141,3 +141,4 @@ PM 对结果负责但没有管理权。非职权影响力来源：**数据洞察
 
 - [[data-agent-practice-guide]] — 数据智能体实践指南（产品思维在数据领域）
 - [[agent-design-paradigms]] — Agent 设计范式（产品架构决策）
+- [[manus-ai-product-principles]] — AI 产品设计六原则：全新体验、收费筛选、轻结构重智能、通用 Agent 心智

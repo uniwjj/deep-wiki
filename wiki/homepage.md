@@ -5,7 +5,7 @@ aliases: [Deep Study, 知识库首页]
 tags: [meta, summary]
 sources: [2026/05/10/lint-stub.md]
 created: 2026-05-09
-updated: 2026-12-08
+updated: 2026-12-15
 ---
 
 # Deep Study
@@ -33,6 +33,7 @@ updated: 2026-12-08
 
 ## 最近更新
 
+- [[manus-ai-product-principles]] — Manus 产品负责人张涛（北大分享）：AI 产品设计六原则——全新体验而非改良旧体验、免费是最大陷阱、轻结构重智能用单 Agent、Day One 做 General Agent、Personal Agent 看本地化、AI 产品经理是科技与美好生活的桥梁
 - [[gravitino-2-0]] — Gravitino 2.0（2026-12-07）：业务语义层五部分（Domain / Glossary / 知识库文章 / 语义模型 / 本体与映射）+ Ossie 原生导入导出；标签化策略与行列级控制（实验性）、Lance 同权、内置表维护；1.3 升级需迁移策略绑定
 - [[taobao-flash-ontology-platform]] — 淘宝闪购本体平台（阿里技术，2026-11-18）：三层元模型（3E/1L/7S）+ 单向派生链路；变更查重、三方合并、回调对账与稳定标识；四端 18 方法「只提供定义、不承担计算」，机器可读性三问
 - [[taobao-flash-query-evolution]] — 淘宝闪购查询链路（阿里技术，2026-11-18）：三代引擎演进 GDB → OpenSearch/Hologres → NeuG 多模图数据库；节点先于边、MERGE 三层幂等与写租约；RRF 融合 + 降级契约；9511 条回放评测（Top-1 命中 54.2% vs 42.8%）

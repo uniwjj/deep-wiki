@@ -5,7 +5,7 @@ aliases: [Agent 设计模式, 五种设计模式, 五种经典设计模式, Agen
 tags: [ai-agent, concept, comparison]
 sources: [2026/11/12/AI Agent 五种经典设计模式：Multi-Agent、ReAct、Plan-and-Execute 一篇讲透.html]
 created: 2026-11-12
-updated: 2026-11-12
+updated: 2026-12-15
 ---
 
 # Agent 设计模式阶梯
@@ -82,3 +82,4 @@ updated: 2026-11-12
 - [[agent-memory-system]] — Memory 组件：长短期记忆分层
 - [[knowledge-retrieval-paradigms]] — RAG 在「三代知识检索范式」中的定位
 - [[sub-agent-vs-team]] — 多 Agent 的组织形态对比
+- [[manus-ai-product-principles]] — 产品侧取舍：为享受模型迭代红利，用单 Agent 而非多 Agent 或 Workflow

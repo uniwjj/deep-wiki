@@ -5,7 +5,7 @@ aliases: [Manus, 上下文工程, Context Engineering]
 tags: [ai-agent, concept, practice]
 sources: [2026/05/09/AI代理的上下文工程：构建Manus的经验教训.md]
 created: 2026-05-09
-updated: 2026-05-18
+updated: 2026-12-15
 ---
 
 # Manus 上下文工程
@@ -45,3 +45,4 @@ updated: 2026-05-18
 - [[agent-harness-overview]] — Harness 综述
 - [[claude-code-auto-dream]] — 记忆整合
 - [[google-context-engineering]] — 上下文工程
+- [[manus-ai-product-principles]] — 同一团队在产品侧的六条设计原则

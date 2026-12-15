@@ -5,7 +5,7 @@ aliases: [product, 产品管理, 技术管理]
 tags: [product, meta, summary]
 sources: [2026/05/10/lint-stub.md]
 created: 2026-05-10
-updated: 2026-10-30
+updated: 2026-12-15
 ---
 
 # 产品与技术管理
@@ -13,6 +13,7 @@ updated: 2026-10-30
 ## 产品方法论
 
 - [[silicon-valley-pm-methodology]] — 硅谷顶级PM的方法论（Lenny's Newsletter 提炼）
+- [[manus-ai-product-principles]] — Manus 产品负责人张涛：AI 产品设计六原则（全新体验、收费筛选、轻结构重智能、Day One 通用 Agent、PA 本地化）
 
 ## 人才观与方法论
 
