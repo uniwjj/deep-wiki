@@ -5,7 +5,7 @@ aliases: [data-agent, Data Agent, AI 数据平台]
 tags: [ai-agent, big-data, meta, summary]
 sources: [2026/05/10/lint-stub.md]
 created: 2026-07-01
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # Data Agent 与 AI 数据平台
@@ -134,6 +134,7 @@ AI Agent 在数据领域的应用——Data Agent 产品、AI 原生数据平台
 
 - [[dataworks-2026-0528-xialiaori]] — 2026-05-28 虾聊日：Data Agent 发布 & Skills 进展
 - [[taobao-live-data-dev-paradigm]] — 淘宝直播：AI 驱动 R2C 数据研发范式升级
+- [[meituan-aide-data-agent]] — 美团 AIDE：数据研发 Agent 的可信交付——人机协同、语义层与知识飞轮、数据总线与三层评测；7 日留存 70%+、安全生产 13 万次
 - [[cainiao-data-warehouse-architecture]] — 菜鸟数仓未来架构
 - [[data-agent-practice-guide]] — 火山引擎数据智能体实践指南
 - [[dataworks-stock-case]] — 个人量化：用 Data Agent 搭建行情系统

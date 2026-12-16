@@ -1660,3 +1660,14 @@ Append-only record of wiki operations. Format: `[date] verb | subject`
 - updated `data-agent/index`（演进方向 +1）、`ai-agent/index`（data-agent 95→96）、`homepage`（最近更新 +1）
 - 口径说明：原稿为「AI 判断 + 人工补充」，不是已核实事实；贾跃亭观点为来源转述，未取得原文链接；原文未展开数据平台如何实现 RSI
 - run `llm-wiki sync`
+
+## [2026-12-16] ingest | 从代码生成到可信交付：美团 AIDE 数据研发 Agent 实践
+- 来源：美团技术团队 2026-12-03 发表，美团数据平台部供稿，据 QCon 全球软件开发大会分享《从代码生成到可信交付：美团 AIDE 数据研发 Agent 实践》整理；`curl` 取到 VuePress 原页 HTML，定位正文（6 个 h2 / 16 个 h3、26 段、11 张配图），剥离导航、侧栏、推荐与页脚
+- 配图 11 张逐张视觉复核：Before/After 流程对比、三个交付关键点、整体架构、标准/非标流程、专家委派、六阶段人机分工、验证与有限重试、知识飞轮、数据总线、三层评测、虚拟专家生态矩阵；图内补充了架构模块、六阶段阶段任务/异常分支、八项知识飞轮、三层评测指标与各角色活跃占比
+- 归档：`sources/2026/12/03/从代码生成到可信交付：美团 AIDE 数据研发 Agent 实践.html`（自包含 HTML：注入基础 CSS、11 张图 src 为原链、保留标题锚点、无脚本与外部样式；同名 `.md` sidecar 仅 frontmatter）；可双击阅读的下载副本存 `article-downloads/`
+- created `meituan-aide-data-agent` — 三段演进（平台化 → SQL 智能辅助 → 数据垂域 Agent）、三条原则（人机协同 / 规范即配置 / 过程即资产）、User / Rule / 资产三体系、标准与非标流程、单 Agent 主控 + 专家按需委派、六阶段人机分工、两类校验与风险分级、验证 / 有限重试 / 退出、语义层三段（资产知识 / 业务实体知识 / 显式映射）、LLM Wiki 自动编译与知识飞轮、数据总线、L1/L2/L3 评测、7 日留存 70%+ / 数据开发角色 90%+ / 安全生产约 13 万次 / 回滚率与人工 Coding 持平、虚拟专家生态矩阵
+- updated `ai-agent/data-agent/index`（实践案例 +1）、`ai-agent/index`（data-agent 96→97）、`homepage`（最近更新 +1）
+- updated `dataworks-data-agent`、`taobao-live-data-dev-paradigm`、`vivo-dataagent-practice`、`trusted-data-qa`、`agent-eval-trust-dual-loop`、`data-agent-semantic-stack`、`llm-wiki-concept`、`data-agent-next-stage` — 相关页面交叉引用 +1
+- 口径说明：准确率 73%→90%+ 的评测口径 / 样本量 / 时间范围、自检 20% 检出率的统计口径、留存率与 13 万次「安全生产」的统计周期原文未说明；L3 的问题类型与指标、六阶段配图细节来自配图，正文未展开
+- 未改动既有 `sources/` 文件；正文复核回到 HTML
+- run `llm-wiki sync`

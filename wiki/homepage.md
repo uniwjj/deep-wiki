@@ -5,7 +5,7 @@ aliases: [Deep Study, 知识库首页]
 tags: [meta, summary]
 sources: [2026/05/10/lint-stub.md]
 created: 2026-05-09
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # Deep Study
@@ -33,6 +33,7 @@ updated: 2026-12-15
 
 ## 最近更新
 
+- [[meituan-aide-data-agent]] — 美团 AIDE 数据研发 Agent（2026-12-03）：人机协同、规范即配置、过程即资产；单 Agent 主控 + 专家按需委派、两类校验与有限重试、业务域语义层 + 知识飞轮、数据总线 + 三层评测；7 日留存 70%+、安全生产 13 万次
 - [[data-platform-2027-competitor-directions]] — 2027 数据平台竞品方向（2026-12-15，AI 判断 + 人工补充）：数字员工、语义回归、自进化 Harness 五条主线；RSI 分模型 RSI / Harness RSI / 业务递归，数据平台落点是后两类
 - [[sag2]] — SAG2（Zleap AI，2026-10）：Embedding-Free 多跳检索——SQLite FTS5 + 查询时决策模型，不建向量/图；MuSiQue/2Wiki/HotpotQA R@10 86.62/97.43/99.00；建库 2.36 s，成本从索引挪到查询
 - [[sag-wiki]] — SAG-Wiki：本地文件知识库——原文件保留、哈希校验、增量索引、CLI/Skill 接入 Claude Code/Codex/OpenCode；与 LLM Wiki 冷热分层

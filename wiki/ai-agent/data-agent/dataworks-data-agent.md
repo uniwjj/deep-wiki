@@ -5,7 +5,7 @@ aliases: [DataWorks Data Agent, 数据智能体, DataAgent]
 tags: [big-data, ai-agent, platform, tool]
 sources: [2026/05/12/01. DataWorks Data Agent.pdf, 2026/05/12/DataWorks DataAgent分享录音.md, 2026/05/28/DataWorks Data Agent：新一代数据智能体，企业大数据的数字员工.pdf, 2026/06/23/DataWorks Data Agent 总体架构.svg, 2026/06/23/DataWorks DataAgent入口与交互模式.svg, 2026/06/23/DataWorks 架构运行流与内核.svg, 2026/08/11/Agent 驱动的数据智能新范式(阿里云专场)论坛/04-闫建丽-DataWorks Data Agent：从“人机交互”到“碳硅协同”的企业级大数据智能体.pdf, 2026/11/19/DataWorks AI 定时任务（官方文档摘录）.md, 2026/11/19/DataWorks 自带 Agent 与 MCP 路线（官方文档摘录）.md]
 created: 2026-05-12
-updated: 2026-11-19
+updated: 2026-12-16
 ---
 
 # DataWorks Data Agent
@@ -411,3 +411,4 @@ DataWorks **没有一个"托管你自己写的 Agent"的开发者平台**，它�
 - [[hologres-agentic-platform]] — Hologres：一站式 Agentic 多模态检索分析平台（2026-08 同场论坛）
 - [[zhupu-agentic-analytics-api]] — 舟谱数据 Agentic 数据分析与 API 生产实践（2026-08 同场论坛）
 - [[xifei-data-agent-multicountry]] — 信飞科技 Data Agent 多国展业实践（2026-08 同场论坛）
+- [[meituan-aide-data-agent]] — 美团 AIDE：数据研发 Agent 的可信交付实践（人机分工、约束执行、语义层与三层评测）

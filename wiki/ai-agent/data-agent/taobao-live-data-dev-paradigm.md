@@ -5,7 +5,7 @@ aliases: [淘宝直播数据研发, R2C, Requirements To Consign, NL2DSL2SQL, R2
 tags: [big-data, ai-agent, practice]
 sources: [2026/05/28/淘宝直播：AI 驱动的数据研发范式升级.pdf, 2026/06/23/淘宝DataAgent.svg]
 created: 2026-05-29
-updated: 2026-06-23
+updated: 2026-12-16
 ---
 
 # 淘宝直播：AI 驱动的数据研发范式升级
@@ -595,3 +595,4 @@ AI 自动代码 vs 手写代码——**25Q4 交叉**，AI 自动代码持续上�
 - [[emr-skills]] — EMR Skills
 - [[cainiao-data-warehouse-architecture]] — 菜鸟数仓未来架构（同属 Data Mesh + CDM 实践）
 - [[cloud-village-data-agent-platform]] — 云村 DAS Agent 平台（另一种 Agent 平台实践）
+- [[meituan-aide-data-agent]] — 美团 AIDE：数据研发 Agent 的可信交付（同属 AI 驱动的数据研发全流程实践）

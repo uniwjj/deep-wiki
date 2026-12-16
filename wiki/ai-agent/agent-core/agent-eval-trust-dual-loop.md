@@ -5,7 +5,7 @@ aliases: [Agent 评测落地, Agent 评测如何落地, 可信标准与双 Loop,
 tags: [ai-agent, practice, concept]
 sources: [2026/10/29/2026DACon北京站/Agent 评测工程：从度量到改进的闭环/高诗梦-Agent+评测如何落地：可信标准与双+Loop+演进实践.pdf]
 created: 2026-10-29
-updated: 2026-10-29
+updated: 2026-12-16
 ---
 
 # Agent 评测如何落地：可信标准与双 Loop 演进实践
@@ -363,3 +363,4 @@ Case 的四类来源：**用户反馈**（从投诉、纠错和建议中找线�
 - [[agent-auto-evaluation-practice]] — 1688 双轨评测：离线黄金集 + 线上日志与 Judge 可信度治理
 - [[expert-in-the-loop-evaluation]] — 专家在环评测：以专家交互替代一次性 pass/fail
 - [[agent-tdd-workflow]] — Agent TDD 工作流：测试先行的工程约束
+- [[meituan-aide-data-agent]] — 美团 AIDE 的三层评测：L1 离线回测门禁、L2 真实业务场景端到端 + 过程评测、L3 线上 badcase 归因（同属美团评测实践）
