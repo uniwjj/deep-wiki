@@ -3,9 +3,9 @@ title: Agent Context 的三重支柱：开放语义、Ontology 与统一元数�
 description: 堵俊平（Datastrato）在 DACon 2026 的演讲——Agent 从 Answer、Reason 到 Act 演进时暴露四类上下文缺口，需要统一元数据、开放语义层、业务本体三重支柱共同支撑，并由治理贯穿；落地路径是 Top-down 与 Bottom-up 结合的混合闭环
 aliases: [Agent Context 三重支柱, Agent Context 的三重支柱, 开放语义 Ontology 元数据, 三重支柱, Datastrato Agent Context]
 tags: [ai-agent, big-data, architecture, concept]
-sources: [2026/10/29/2026DACon北京站/主论坛/堵俊平-开放语义、Ontology 与元数据：Agent Context 的三重支柱.pdf, 2026/12/08/Apache Gravitino 2.0 正式发布：跨引擎、跨 catalog，语义和数据共用一套权限.html]
+sources: [2026/10/29/2026DACon北京站/主论坛/堵俊平-开放语义、Ontology 与元数据：Agent Context 的三重支柱.pdf, 2026/12/08/Apache Gravitino 2.0 正式发布：跨引擎、跨 catalog，语义和数据共用一套权限.html, 2026/12/17/Databricks开源企业本体，让不同Agent共享一套业务知识！.html]
 created: 2026-10-29
-updated: 2026-12-08
+updated: 2026-12-17
 ---
 
 # Agent Context 的三重支柱
@@ -329,6 +329,8 @@ Bottom-up 的典型缺口是「有结构、没含义」。演讲用 `order_date`
 
 > **2026-12 更新**：Apache Gravitino 2.0.0 已于 2026-12-07 发布，planned 一栏中的 **Ossie models、domains、glossary** 已落地——业务语义层包含业务域（Domain）与业务术语表（Glossary），语义模型与本体/映射可按 Ossie 规范导入导出；语义 MCP、OPA、原生本体与 Context Graph 是否随 2.0 交付，原文未说明。详见 [[gravitino-2-0]]。
 
+同月 16 日，Databricks 的 [[unity-ontology|Unity Ontology]] 也把本体建在其数据目录内：自动生成的 Ontology Snippets 继承 Unity Catalog 源资产权限，Pages、Domains、Metric Views 也纳入 Unity Catalog 治理。它与 Gravitino 2.0 出自不同厂商，但同样体现「目录承载本体、治理贯穿」的方向（此句是 wiki 整理视角，不是原文说法）。
+
 ## 经验与边界
 
 演讲用三个判断收束：
@@ -361,3 +363,4 @@ Bottom-up 的典型缺口是「有结构、没含义」。演讲用 `order_date`
 - [[google-context-engineering]] — 上下文工程的白皮书视角
 - [[model-fullstack-moat]] — 同场主论坛：医疗 Agent 的全栈工程与 Harness 实践
 - [[wing-pay-ontology-trusted-ai]] — 同场金融分论坛：语义映射与对象存储的本体落地取舍
+- [[unity-ontology]] — 2026-12-16：Databricks 把本体建在 Unity Catalog 内，继承源资产权限

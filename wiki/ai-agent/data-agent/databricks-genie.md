@@ -3,9 +3,9 @@ title: Databricks Genie
 description: Databricks 的企业级 Data Agent，通过 specialized knowledge search、parallel thinking 和 Multi-LLM 设计，在内部 benchmark 上将准确率从 32% 提升至 90%+；2026 年衍生为面向业务团队的 Genie One 与面向工程的 Genie Code，后者可作为定时任务或 Lakeflow Jobs 任务被调度
 aliases: [Databricks Genie, Genie, Genie One, Genie Code, Pushing the Frontier for Data Agents with Genie]
 tags: [big-data, ai-agent, tool]
-sources: [2026/05/18/Pushing the Frontier for Data Agents with Genie.html, 2026/06/30/从Databricks产品发布会看数据平台的演进方向.html, 2026/06/30/Databricks官方博客-Introducing Genie One Genie Ontology Genie Agents.md, 2026/11/19/Databricks Genie Code 调度能力（官方文档摘录）.md, 2026/11/19/Databricks Agent 代码执行环境（官方文档摘录）.md, 2026/11/19/Databricks Agent Bricks 平台（官方文档摘录）.md]
+sources: [2026/05/18/Pushing the Frontier for Data Agents with Genie.html, 2026/06/30/从Databricks产品发布会看数据平台的演进方向.html, 2026/06/30/Databricks官方博客-Introducing Genie One Genie Ontology Genie Agents.md, 2026/11/19/Databricks Genie Code 调度能力（官方文档摘录）.md, 2026/11/19/Databricks Agent 代码执行环境（官方文档摘录）.md, 2026/11/19/Databricks Agent Bricks 平台（官方文档摘录）.md, 2026/12/17/Databricks开源企业本体，让不同Agent共享一套业务知识！.html]
 created: 2026-05-18
-updated: 2026-11-19
+updated: 2026-12-17
 ---
 
 # Databricks Genie
@@ -68,6 +68,10 @@ Genie 系列采用**按用量计费（Pay-as-you-go）**模式，标志着 AI �
 
 > Foot Locker 客户证言："Genie isn't just a tool; it's the engine driving self-service insights across our organization."
 
+2026-11-11，Databricks 与 Turing 联合公布的企业 Data Agent 评测中，Genie + Genie Ontology 的任务通过率为 91%、平均耗时 100.3 秒、平均 Token 431,829；对照的 Frontier Agent A / B 分别为 45% / 58%。原文提醒，该评测比较的是完整 Agent 系统，不能把差异全部归因于 Ontology。
+
+2026-12-16，语义底座进一步演进为 [[unity-ontology|Unity Ontology]]：Learned Knowledge 沉淀为 Ontology Snippets，Modeled Knowledge 拆成 Domains / Pages / Metric Views；并提供五种 MCP 工具（读 3 写 2）与 Unity Catalog 权限继承。首版实现随 Unity Catalog OSS 开源，Ontology Manager 同日 GA。
+
 ## 调度：把 Agent 接进平台自己的定时体系
 
 Databricks 支持"调度 Agent"——不是给 Agent 框架外挂一个 cron，而是让 Genie Code 成为调度系统里的一等任务。官方两条路径共用同一套运行时（权限、工具、MCP 连接），区别在编排粒度（文档 2026-10-30 / 2026-11-05）：
@@ -98,6 +102,7 @@ Databricks 支持"调度 Agent"——不是给 Agent 框架外挂一个 cron，�
 
 - [[databricks-2026-summit]] — Databricks 2026 四层架构变革，Genie 系列演进的背景
 - [[genie-ontology]] — Genie Ontology：PageRank 式企业语义资产，Genie 的语义底座
+- [[unity-ontology]] — 2026-12-16 的 Unity Ontology：在 Genie Ontology 上加人工建模组件、MCP 读写工具与权限继承
 - [[code-agent-vs-data-agent]] — Data Agent vs Code Agent 的维度对比
 - [[specialized-knowledge-search]] — 技术突破一：语义搜索索引
 - [[parallel-thinking]] — 技术突破二：多轨迹采样聚合

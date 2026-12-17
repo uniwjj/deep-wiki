@@ -3,9 +3,9 @@ title: Apache Gravitino 2.0
 description: 2.0.0 发布（2026-12-07）：从统一元数据目录扩到语义与治理底座——业务语义层五部分（Domain / Glossary / 知识库文章 / 语义模型 / 本体与映射）、Ossie 原生导入导出、标签化策略与行列级控制（实验性）、Lance 统一权限、内置表维护、Secret / Iceberg V3 / MCP 更新与升级注意事项
 aliases: [Gravitino 2.0, Gravitino 2.0.0, Apache Gravitino 2.0, Gravitino 语义层]
 tags: [big-data, tool, practice]
-sources: [2026/12/08/Apache Gravitino 2.0 正式发布：跨引擎、跨 catalog，语义和数据共用一套权限.html]
+sources: [2026/12/08/Apache Gravitino 2.0 正式发布：跨引擎、跨 catalog，语义和数据共用一套权限.html, 2026/12/17/Databricks开源企业本体，让不同Agent共享一套业务知识！.html]
 created: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-17
 ---
 
 # Apache Gravitino 2.0
@@ -121,3 +121,4 @@ Iceberg 表长时间不维护，性能会下降：小文件越攒越多，旧快
 - [[trusted-data-qa]] — Gravitino Semantic Model 在可信问数链路中的位置：语义定义、Owner、版本、标签、策略与审计
 - [[open-data-stack-evolution]] — 五层开放数据栈：目录层开始内建语义标准的位置变化
 - [[semantic-layer-to-ontology]] — 语义层到业务本体的实践视角：本体与映射是 2.0 语义层的第五个组件
+- [[unity-ontology]] — 同期的另一条路线：Databricks 2026-12-16 把企业本体纳入 Unity Catalog OSS，并继承源资产权限

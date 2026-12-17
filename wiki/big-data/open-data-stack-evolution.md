@@ -3,9 +3,9 @@ title: 开放数据标准栈十年演进
 description: 从 Parquet 到 Ossie，Apache 开源标准逐层吃掉企业数据平台的五层架构——文件→内存→表→目录→语义，十年的产业共识演进
 aliases: [五层开放数据栈, Open Data Stack Evolution, 数据标准栈, 语义标准化]
 tags: [big-data, concept, architecture]
-sources: [2026/07/26/从 Arrow 到 Iceberg 到 Polaris 到 Ossie：语义标准化的最后一块拼图.html, 2026/12/08/Apache Gravitino 2.0 正式发布：跨引擎、跨 catalog，语义和数据共用一套权限.html]
+sources: [2026/07/26/从 Arrow 到 Iceberg 到 Polaris 到 Ossie：语义标准化的最后一块拼图.html, 2026/12/08/Apache Gravitino 2.0 正式发布：跨引擎、跨 catalog，语义和数据共用一套权限.html, 2026/12/17/Databricks开源企业本体，让不同Agent共享一套业务知识！.html]
 created: 2026-07-27
-updated: 2026-12-08
+updated: 2026-12-17
 ---
 
 # 开放数据标准栈十年演进
@@ -80,6 +80,8 @@ Parquet 统一文件格式
 
 这不是推翻层间依赖，而是说明边界会移动——语义定义不再只能由独立的语义层工具承载，目录也可以内建。对架构师有两个可操作的变化：一是目录层多了一个把 Ossie 当交换格式的信号；二是选目录时，「能否承载 Ossie 语义定义」开始成为一个可评估的维度。Ossie 自身是否进入生产，这次发布公告未提及。
 
+同月 16 日，Databricks 把 [[unity-ontology|Unity Ontology]] 的首版实现纳入 Unity Catalog OSS：Ontology Snippets 继承源资产权限，Pages、Domains、Metric Views 也纳入 Unity Catalog 的治理范围；业务知识与它所描述的数据资产放在同一个目录里，不再单独维护一套权限与来源追踪。这同样是「目录层向上吸收语义」的落点。原文把当前实现标为初始阶段，RDF、OWL、OKF、Ossie 的导入导出与交互式关系 / Action 建模都还是后续方向。
+
 ## 对架构师的启示
 
 - **Parquet + Iceberg 是 2026 年的起点线**，不是附加分——文件用 Parquet、表用 Iceberg，没有争议。
@@ -104,3 +106,4 @@ Parquet 统一文件格式
 - [[table-format-selection]] — Iceberg vs Delta/Hudi/Paimon 选型对比
 - [[agentic-data-cloud]] — Google 跨云 Lakehouse 依赖这些开放标准
 - [[databricks-2026-summit]] — Databricks 2026 峰会四层架构与语义层布局
+- [[unity-ontology]] — 2026-12-16：Databricks 把企业本体纳入 Unity Catalog OSS 目录治理

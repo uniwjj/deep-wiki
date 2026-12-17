@@ -3,9 +3,9 @@ title: Apache Ossie
 description: Apache Ossie 语义层——用 YAML 将数据字段映射到业务概念，定义指标口径与同义词，让 AI Agent 和 BI 工具理解"数据是什么意思"
 aliases: [Ossie, Apache Ossie, 语义层, Semantic Layer, 数据语义层]
 tags: [big-data, tool, concept]
-sources: [2026/07/26/从 Arrow 到 Iceberg 到 Polaris 到 Ossie：语义标准化的最后一块拼图.html, 2026/10/29/2026DACon北京站/企业语义层建设/王小军-Apache+Ossie+语义层在蚂蚁的落地实践.pdf, 2026/10/29/2026DACon北京站/关涛-从数据工程到知识工程：AI时代知识与本体的演进与思考.pdf, 2026/12/08/Apache Gravitino 2.0 正式发布：跨引擎、跨 catalog，语义和数据共用一套权限.html]
+sources: [2026/07/26/从 Arrow 到 Iceberg 到 Polaris 到 Ossie：语义标准化的最后一块拼图.html, 2026/10/29/2026DACon北京站/企业语义层建设/王小军-Apache+Ossie+语义层在蚂蚁的落地实践.pdf, 2026/10/29/2026DACon北京站/关涛-从数据工程到知识工程：AI时代知识与本体的演进与思考.pdf, 2026/12/08/Apache Gravitino 2.0 正式发布：跨引擎、跨 catalog，语义和数据共用一套权限.html, 2026/12/17/Databricks开源企业本体，让不同Agent共享一套业务知识！.html]
 created: 2026-07-27
-updated: 2026-12-08
+updated: 2026-12-17
 ---
 
 # Apache Ossie
@@ -55,6 +55,8 @@ Ossie 目前已有 50+ 家公司签署支持，但**尚未进入大规模生产�
 
 **平台侧落点（2026-12）**：Apache Gravitino 2.0.0 原生支持 Apache Ossie (incubating)——语义模型可导出为 YAML 或 JSON 格式的 Ossie 文档、也能从这两种格式导入，本体与映射同样按该规范导入导出；在一个工具里写好的定义可以放进 Gravitino 统一管理，再交给任何支持 Ossie 的工具。这使 Ossie 进入元数据平台的原生能力列表，而不只是一个独立的语义层项目。详见 [[gravitino-2-0]]。
 
+**另一落点（2026-12）**：Databricks 在 2026-12-16 发布的 [[unity-ontology|Unity Ontology]] 中，把 RDF、OWL、OKF 和 Ossie 等开放格式的导入导出列为「后续建设方向」——当前开源实现仍处于初始阶段，不含这部分。Ossie 的跨工具语义交换价值被大厂路线图提及，但还不是已交付能力。
+
 ## 架构师建议
 
 - 暂时不需要把 Ossie 推到生产环境——工具链和生态仍在早期。
@@ -97,3 +99,4 @@ Ossie 目前已有 50+ 家公司签署支持，但**尚未进入大规模生产�
 - [[apache-ossie-ant-practice]] — 蚂蚁基于 Ossie + Ant-OSI 的 1+3+N 可信语义层落地实践（2026-10-29 DACon）
 - [[ontology-five-routes]] — 知识建模的五条路线：Ossie 在"强保证 ↔ 高灵活"轴上的位置
 - [[nvidia-auto-ontology]] — 支持 Ossie YAML 导入导出的开源语义层框架（NVIDIA，2026-11）
+- [[unity-ontology]] — Databricks 2026-12-16 的企业本体发布：把 Ossie 导入导出列为后续方向

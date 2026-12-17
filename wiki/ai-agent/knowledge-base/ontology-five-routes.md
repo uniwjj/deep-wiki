@@ -3,9 +3,9 @@ title: 知识建模的五条路线
 description: 知识（本体）目前没有统一标准——Palantir Ontology、Semantic View 家族、Apache Ossie、Databricks Genie Ontology、Agent Memory 不是同一标准的五个实现，而是五种本体/语义建模模型；按知识表示形态、概念范式、关键原语、运行方式、语义生产与裁决方式逐维对比，并用一条"强保证 ↔ 高灵活"的轴说明每向右一步都在用保证换自由
 aliases: [五条路线, 本体五条路线, 知识建模路线, Ontology Five Routes, 五类知识建模模型, 知识表达路线]
 tags: [ai-agent, concept, comparison]
-sources: [2026/10/29/2026DACon北京站/关涛-从数据工程到知识工程：AI时代知识与本体的演进与思考.pdf]
+sources: [2026/10/29/2026DACon北京站/关涛-从数据工程到知识工程：AI时代知识与本体的演进与思考.pdf, 2026/12/17/Databricks开源企业本体，让不同Agent共享一套业务知识！.html]
 created: 2026-11-05
-updated: 2026-11-16
+updated: 2026-12-17
 ---
 
 # 知识建模的五条路线
@@ -129,6 +129,8 @@ Agent 通过 MCP 工具调用，带类型化错误。生态示意图（数据源
 
 原文的注脚是 "Each layer is independently useful — together they form the Genie Ontology"——**每层可单独用，合起来才是 Genie Ontology**。
 
+**2026-12 更新**：2026-12-16，Databricks 发布 [[unity-ontology|Unity Ontology]]，延续 Genie Ontology 的双轨设计——Learned Knowledge 沉淀为 Ontology Snippets，Modeled Knowledge 补成 Domains / Pages / Metric Views 三类显式组件；OntoRank 综合知识来源、资产认证状态、贡献者专业性、使用情况、时效性五类信号。五种 MCP 工具中，`ontology_search` / `ontology_get_asset_info` / `ontology_list_domains` 负责读，`ontology_submit_feedback` / `ontology_create_page` 负责写（写只到「待审核草稿」，正式发布仍由有权限的人负责）；自动生成的 Ontology Snippets 继承 Unity Catalog 源资产权限。首版实现纳入 Unity Catalog OSS 开源，Ontology Manager 同日 GA。这补齐了「人工建模 + 版本化治理 + 读写」三块，但 **「排序不等于验证」的边界未变**。
+
 详见 [[genie-ontology]] 与 [[databricks-genie]]。
 
 ## 路线五：Agent Memory——自由文本中的个体知识与经验
@@ -210,6 +212,7 @@ Semantic View 贴近"强保证"一侧（确定、准确、可编译，但只覆�
 - [[apache-ossie]] — Apache Ossie 语义层的项目背景与蚂蚁落地实践
 - [[genie-ontology]] — Genie Ontology 的双轨制、PageRank 式权威排名与 84.5% 首答命中率
 - [[databricks-genie]] — Genie 从 Data Agent 到 Genie One / Genie Code 的演进
+- [[unity-ontology]] — 2026-12-16 的 Unity Ontology：Modeled Knowledge 组件、MCP 读写与 Unity Catalog 权限继承
 - [[open-semantic-interchange]] — OSI：语义层作为 Agent 契约语言、语义层之上长本体的两条路线
 - [[semantic-layer-to-ontology]] — 业务本体路线：Palantir / Snowflake / Google Cloud 三条技术路径与 Knora 实践
 - [[data-agent-semantic-stack]] — Data Agent 8 层语义栈（指标层 / 本体层 / 过程层 / 锚定层等）

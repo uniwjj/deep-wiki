@@ -3,9 +3,9 @@ title: Databricks 2026 Data+AI Summit 变革综述
 description: 2026年Data+AI Summit上Databricks一次性发布18项新产品，将全量能力重构为"数据底座—治理语义—Agent平台—应用"四层架构，完成从"模型性能竞赛"到"AI Agent规模化受管控落地"的战略切换
 aliases: [Databricks 2026, Databricks 四层架构, Data+AI Summit 2026, Databricks 范式重塑]
 tags: [big-data, ai-agent, architecture, tool]
-sources: [2026/06/30/从Databricks产品发布会看数据平台的演进方向.html, 2026/06/30/从Databricks产品发布会看-图片识别.md, 2026/06/30/Databricks 发布 LTAP：首个统一事务与分析处理的湖上架构.html, 2026/06/30/Databricks Data + AI Summit 2026 深度回顾：Genie One、Lakebase 与 Agent 全家桶.html, 2026/06/30/Genie 之后，Databricks 真正想抢的是企业 Agent 入口.html, 2026/06/30/Databricks Data + AI Summit 2026 重磅复盘：Databricks 正式迈入「AI 智能体湖仓」时代.html, 2026/06/30/Databricks 一次发了 18 件事：Lakehouse 下沉为底座，Agent Runtime 升到顶层.html, 2026/06/30/318| 企业级AGI：AI的真正战场.html, 2026/10/30/《创业维艰》作者最新万字长文：AI让懂业务的人重新说了算.html]
+sources: [2026/06/30/从Databricks产品发布会看数据平台的演进方向.html, 2026/06/30/从Databricks产品发布会看-图片识别.md, 2026/06/30/Databricks 发布 LTAP：首个统一事务与分析处理的湖上架构.html, 2026/06/30/Databricks Data + AI Summit 2026 深度回顾：Genie One、Lakebase 与 Agent 全家桶.html, 2026/06/30/Genie 之后，Databricks 真正想抢的是企业 Agent 入口.html, 2026/06/30/Databricks Data + AI Summit 2026 重磅复盘：Databricks 正式迈入「AI 智能体湖仓」时代.html, 2026/06/30/Databricks 一次发了 18 件事：Lakehouse 下沉为底座，Agent Runtime 升到顶层.html, 2026/06/30/318| 企业级AGI：AI的真正战场.html, 2026/10/30/《创业维艰》作者最新万字长文：AI让懂业务的人重新说了算.html, 2026/12/17/Databricks开源企业本体，让不同Agent共享一套业务知识！.html]
 created: 2026-06-30
-updated: 2026-10-30
+updated: 2026-12-17
 ---
 
 # Databricks 2026 Data+AI Summit 变革综述
@@ -119,6 +119,8 @@ Unity AI Gateway 被官方定位为"**企业 AI 的治理解决方案（governan
 
 这是 [[ontological-semantic-layer|本体化语义层]] 在 Databricks 产品中的具体实例——把"表里的数据"翻译成"业务世界里的对象和变化"，让 Agent 在企业定义、审核、约束过的语义空间内工作。
 
+**2026-12 更新**：2026-12-16，Databricks 发布 [[unity-ontology|Unity Ontology]]——Genie Ontology 的延续：Learned Knowledge 沉淀为 Ontology Snippets，Modeled Knowledge 补成 Domains / Pages / Metric Views；五种 MCP 工具允许读与回写（发布仍由人审核），知识继承 Unity Catalog 权限；首版实现纳入 Unity Catalog OSS 开源，Ontology Manager 同日 GA。
+
 ## Agent 平台层与应用层：趋于一体化
 
 | 产品 | 定位 | 关键数据/特征 |
@@ -197,6 +199,7 @@ Databricks 的变革集中呈现了上述演进主线：**数据平台正在超�
 - [[databricks-agent-control-plane]] — Databricks Agent 控制面战略：六层控制点拼图与战略判断
 - [[enterprise-agi-framework]] — 企业级 AGI 框架：SoI 四层堆栈 + 本体成熟度 1-9 级 + 数据层冰面化（理论制高点）
 - [[genie-ontology]] — Genie Ontology：PageRank 式企业语义资产，84.5% 首问命中率（含风险视角与成熟度评估）
+- [[unity-ontology]] — 2026-12-16 的 Unity Ontology：Genie Ontology 的延续与 Unity Catalog OSS 开源
 - [[omnigent-meta-harness]] — Omnigent 元编排层（meta-harness），开源多框架 Agent 调度
 - [[ltap-architecture]] — LTAP 架构：存储层统一 OLTP/OLAP 的"第三条路"
 - [[customerlake]] — CustomerLake：Agentic CDP，Agent 进入营销业务流程

@@ -3,9 +3,9 @@ title: Genie Ontology
 description: Databricks 推出的企业知识图谱构建机制——"人工定义＋自动生长"双轨制，借鉴 Google PageRank 思路通过权威性加权识别企业内最具权威的业务定义，将复杂业务首问命中率提升至 84.5%
 aliases: [Genie Ontology, Databricks Ontology, 企业知识图谱, PageRank 语义排名]
 tags: [ai-ml, big-data, ai-agent, concept]
-sources: [2026/06/30/从Databricks产品发布会看数据平台的演进方向.html, 2026/06/30/Databricks Data + AI Summit 2026 深度回顾：Genie One、Lakebase 与 Agent 全家桶.html, 2026/06/30/Genie 之后，Databricks 真正想抢的是企业 Agent 入口.html, 2026/06/30/318| 企业级AGI：AI的真正战场.html, 2026/06/30/Databricks官方博客-Introducing Genie One Genie Ontology Genie Agents.md, 2026/10/30/《创业维艰》作者最新万字长文：AI让懂业务的人重新说了算.html, 2026/10/29/2026DACon北京站/关涛-从数据工程到知识工程：AI时代知识与本体的演进与思考.pdf]
+sources: [2026/06/30/从Databricks产品发布会看数据平台的演进方向.html, 2026/06/30/Databricks Data + AI Summit 2026 深度回顾：Genie One、Lakebase 与 Agent 全家桶.html, 2026/06/30/Genie 之后，Databricks 真正想抢的是企业 Agent 入口.html, 2026/06/30/318| 企业级AGI：AI的真正战场.html, 2026/06/30/Databricks官方博客-Introducing Genie One Genie Ontology Genie Agents.md, 2026/10/30/《创业维艰》作者最新万字长文：AI让懂业务的人重新说了算.html, 2026/10/29/2026DACon北京站/关涛-从数据工程到知识工程：AI时代知识与本体的演进与思考.pdf, 2026/12/17/Databricks开源企业本体，让不同Agent共享一套业务知识！.html]
 created: 2026-06-30
-updated: 2026-11-05
+updated: 2026-12-17
 ---
 
 # Genie Ontology
@@ -119,6 +119,17 @@ Genie Ontology 位于 Databricks 四层架构的**治理/语义层**，与 [[dat
 
 Genie Ontology 是"**语义资产正在取代数据资产成为核心**"这一趋势的典型实例——从"黄金记录"到"黄金上下文"的转变。高质量、可被自动理解与持续生长的语义资产，正在取代原始数据成为企业的差异化竞争壁垒。
 
+## 2026-12：Unity Ontology
+
+2026-12-16，Databricks 发布 [[unity-ontology|Unity Ontology]]，延续 Genie Ontology 的「人工定义 + 自动生长」双轨设计，并把两类知识命名为 **Modeled Knowledge / Learned Knowledge**：
+
+- **人工建模组件**：Domains（业务领域与维护责任）、Pages（业务术语、指标含义、流程规则与已审核知识）、Metric Views（指标定义与计算逻辑）。
+- **OntoRank 的五类信号**：知识来源、资产认证状态、贡献者专业性、使用情况、时效性（排序公式与权重原文未给）。
+- **可读写的 MCP 工具**：`ontology_search` / `ontology_get_asset_info` / `ontology_list_domains` 负责读，`ontology_submit_feedback` / `ontology_create_page` 负责写；写只到「待审核草稿」，正式发布仍由有权限的人负责，MCP 只读模式下两个写工具不可用。
+- **权限继承**：Ontology Snippets 继承 Unity Catalog 源资产权限，Pages / Domains / Metric Views 也纳入 Unity Catalog 治理；每次检索按调用用户或服务主体的权限执行。
+
+同日 Ontology Manager 正式 GA；首版实现纳入 Unity Catalog OSS 开源（不含交互式关系 / Action 建模，RDF、OWL、OKF、Ossie 导入导出列为后续方向）。**2026-11-11 的 Databricks × Turing 联合评测**中，Genie + Genie Ontology 的任务通过率 91%、平均耗时 100.3 秒、平均 Token 431,829（Frontier Agent A：45% / 434.6 秒 / 889,019；Frontier Agent B：58% / 306.5 秒 / 1,051,070）——原文提醒这是完整 Agent 系统的比较，不是隔离本体变量的消融实验。详见 [[unity-ontology]]。
+
 ## 相关页面
 
 - [[databricks-2026-summit]] — Databricks 2026 四层架构变革，Genie Ontology 所在的治理/语义层
@@ -131,3 +142,4 @@ Genie Ontology 是"**语义资产正在取代数据资产成为核心**"这一�
 - [[dataagent-semantic-layer]] — DataWorks DataAgent 语义层的实物实现，同类产品对照
 - [[sora-system-of-record-for-agents]] — SORA 四问中的"它意味着什么"，Genie Ontology 是这一问的答案
 - [[ontology-five-routes]] — 知识建模的五条路线，Genie 在"保证 ↔ 自由"轴上的位置
+- [[unity-ontology]] — 2026-12-16 的下一代：Modeled Knowledge 组件、五种 MCP 读写工具、Unity Catalog 权限继承与 Unity Catalog OSS 开源

@@ -3,9 +3,9 @@ title: Databricks Agent 控制面战略
 description: Databricks 在 DAIS 2026 抢的不是单一模型或 BI 问答框，而是企业 Agent 运行时的控制点——业务入口、语义上下文、运行时治理、工程执行、实时底座、模型生态六层拼图，从"AI 数据底座"升级为"Agent 上下文与执行闭环"
 aliases: [Databricks Agent 控制点, Agent 控制面, Databricks 战略, 企业 Agent 入口, control plane]
 tags: [big-data, ai-agent, architecture, concept]
-sources: [2026/06/30/Genie 之后，Databricks 真正想抢的是企业 Agent 入口.html, 2026/06/30/Databricks-DAIS2026-第二批四篇-图片识别.md]
+sources: [2026/06/30/Genie 之后，Databricks 真正想抢的是企业 Agent 入口.html, 2026/06/30/Databricks-DAIS2026-第二批四篇-图片识别.md, 2026/12/17/Databricks开源企业本体，让不同Agent共享一套业务知识！.html]
 created: 2026-06-30
-updated: 2026-06-30
+updated: 2026-12-17
 ---
 
 # Databricks Agent 控制面战略
@@ -54,6 +54,12 @@ Databricks 本身掌握数据工程、数据资产、MLflow、Unity Catalog 和 
 企业里真正麻烦的业务语义，很多**并不天然存在于表、SQL、dashboard 和文档里**，而是在流程、组织、审批、Excel、邮件、会议和行业规则里。自动抽取可以加速起步，但**能否长期维护一个可信 ontology，仍然要看企业愿不愿意把业务定义、认证资产、owner、质量规则和变更流程持续纳入 Databricks**。
 
 对 Genie Ontology 的判断要降一档：它已清楚表明 Databricks 要抢业务语义入口，但还不能证明它已解决企业语义治理。真正要看后续有没有更多产品文档、API 边界、客户案例和跨系统治理实践。
+
+### 2026-12 更新：Unity Ontology
+
+2026-12-16，Databricks 发布 [[unity-ontology|Unity Ontology]]，把「自动抽取能否走向可治理维护」补上了一部分答案：Learned Knowledge 沉淀为 Ontology Snippets；Modeled Knowledge 拆成 Domains / Pages / Metric Views；OntoRank 综合五类信号；五种 MCP 工具让 Agent 读本体并提交反馈与 Page 草稿（发布仍由有权限的人审核）；知识直接继承 Unity Catalog 权限；首版实现纳入 Unity Catalog OSS 开源，Ontology Manager 同日 GA。尚未开放的是交互式关系 / Action 建模，以及 RDF、OWL、OKF、Ossie 导入导出。
+
+2026-11-11 的 Databricks × Turing 企业 Data Agent 评测中，Genie + Genie Ontology 的任务通过率 91%、平均耗时 100.3 秒、平均 Token 431,829；两个 Frontier Agent 分别为 45% / 58%。原文提醒该评测比较的是完整 Agent 系统，不能把差异全部归因于 Ontology。详见 [[unity-ontology]]。
 
 ## 与 Snowflake 的差别：应用切入 vs 上下文切入
 
@@ -108,3 +114,4 @@ Databricks 的路线已清楚，但还没全部被证明。后续最值得看：
 - [[ontological-semantic-layer]] — 本体化语义层，Genie Ontology 的概念源头
 - [[agentic-data-cloud]] — Google Agentic Data Cloud，同类演进对照
 - [[oceanbase-ai-database]] — OceanBase，国内"数据库→Agent 数据底座"演进
+- [[unity-ontology]] — 2026-12-16 发布：把企业本体放进 Unity Catalog 治理，补上 Genie Ontology 的治理与权限路径

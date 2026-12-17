@@ -5,7 +5,7 @@ aliases: [data-agent, Data Agent, AI 数据平台]
 tags: [ai-agent, big-data, meta, summary]
 sources: [2026/05/10/lint-stub.md]
 created: 2026-07-01
-updated: 2026-12-16
+updated: 2026-12-17
 ---
 
 # Data Agent 与 AI 数据平台
@@ -94,6 +94,7 @@ AI Agent 在数据领域的应用——Data Agent 产品、AI 原生数据平台
 - [[gravitino-2-0]] — 目录侧路线：Gravitino 2.0 把业务域 / 术语表 / 语义模型 / 本体与映射放进元数据目录，语义与数据共用一套权限
 - [[taobao-flash-ontology-platform]] — 淘宝闪购本体平台：三层元模型（3E/1L/7S）、变更治理与四端接口账目（2026-11）
 - [[taobao-flash-query-evolution]] — 淘宝闪购查询链路：三代引擎演进与 NeuG 多模融合检索，9511 条回放评测
+- [[unity-ontology]] — Databricks Unity Ontology（2026-12-16）：Learned / Modeled 双轨知识、五种 MCP 读写工具、Unity Catalog 权限继承；首版随 Unity Catalog OSS 开源
 - [[dataagent-semantic-layer]] — DataAgent 语义层的实物层面内容
 - [[code-agent-vs-data-agent]] — Code Agent 与 Data Agent 的根本差异
 - [[data-agent-vs-ontology-agent]] — Data Agent 与 Ontology Agent 推理范式对比

@@ -1671,3 +1671,15 @@ Append-only record of wiki operations. Format: `[date] verb | subject`
 - 口径说明：准确率 73%→90%+ 的评测口径 / 样本量 / 时间范围、自检 20% 检出率的统计口径、留存率与 13 万次「安全生产」的统计周期原文未说明；L3 的问题类型与指标、六阶段配图细节来自配图，正文未展开
 - 未改动既有 `sources/` 文件；正文复核回到 HTML
 - run `llm-wiki sync`
+
+## [2026-12-17] ingest | Databricks开源企业本体，让不同Agent共享一套业务知识！
+- 来源：DataFunTalk 公众号，作者 DataFun，2026-12-17 11:30 发布；Chrome headless 渲染后提取 `#js_content`（5 节正文 + 2 张表格 + 7 张正文配图），剥离顶部星标横幅、文末会议海报与「点个在看」页脚
+- 配图 7 张逐张视觉复核：图1-3 评测柱状图（通过率 / Token / 耗时），图4 Genie Ontology 整体架构（Authority / Relevance / Permissions、OntoRank、Genie Search、Unity Catalog、Unity Gateway），图5 MCP 四步流程（含 ontology_search 示例），图6-7 Ontology Manager 总览与领域视图（含 1.1M 会话/月等界面示例数）
+- 归档：`sources/2026/12/17/Databricks开源企业本体，让不同Agent共享一套业务知识！.html`（自包含 HTML：注入基础 CSS、7 张图 src 为原链、无脚本）+ 同名 `.md` sidecar（仅 frontmatter）；可双击阅读的下载副本存 `article-downloads/`
+- created `unity-ontology` — Unity Ontology 发布：Context 孤岛、Databricks × Turing 评测（91% / 100.3 秒 / 431,829 tokens）、Learned Knowledge（Ontology Snippets）与 Modeled Knowledge（Domains / Pages / Metric Views）、OntoRank 五类信号、五种 MCP 工具与回写边界、Unity Catalog 权限继承、Ontology Manager / API、开源边界与三层职责
+- updated `genie-ontology`、`databricks-agent-control-plane`、`ontology-five-routes`、`databricks-genie`、`databricks-2026-summit` — 加 2026-12 Unity Ontology 更新与交叉引用
+- updated `open-data-stack-evolution`、`apache-ossie`、`gravitino-2-0`、`ontological-semantic-layer`、`agent-context-three-pillars` — 目录层内建语义 / 权限继承 / Ossie 后续方向等相关段落与交叉引用
+- updated `ai-agent/data-agent/index`（语义层与本体 +1）、`ai-agent/index`（data-agent 97→98）、`homepage`（最近更新 +1）
+- 口径说明：来源为 DataFunTalk 转述（文末列 Databricks 官方资料 5 篇）；评测为完整 Agent 系统比较、非消融实验，原文未给任务数、模型版本与统计区间；AI Index 的 75% / 50% 基于 Unity Gateway 企业数据；图6/7 的界面数字为截图示例；40 亿美元融资为原文口径
+- 未改动既有 `sources/` 文件；正文复核回到 HTML
+- run `llm-wiki sync`

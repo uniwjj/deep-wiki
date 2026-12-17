@@ -3,9 +3,9 @@ title: 本体化语义层
 description: 大数据基建向 AI Infra 演进的核心补位——在数仓/OLAP 之上建立可被 Agent 理解、验证、治理的业务语义控制面
 aliases: [Ontological Semantic Layer, 业务语义层, 本体语义层, AI 语义底座]
 tags: [big-data, ai-agent, architecture, concept]
-sources: [2026/06/15/大数据基建如何迈向 AI Infra？（上）.html, 2026/06/15/大数据基建如何迈向 AI Infra？（下）.html, 2026/08/04/Data Agent的8层语义栈技术构建解决方案详解.html]
+sources: [2026/06/15/大数据基建如何迈向 AI Infra？（上）.html, 2026/06/15/大数据基建如何迈向 AI Infra？（下）.html, 2026/08/04/Data Agent的8层语义栈技术构建解决方案详解.html, 2026/12/17/Databricks开源企业本体，让不同Agent共享一套业务知识！.html]
 created: 2026-06-15
-updated: 2026-11-04
+updated: 2026-12-17
 ---
 
 # 本体化语义层
@@ -186,3 +186,4 @@ AI 给出的答案必须可追溯到：数据事实、语义版本、解释路�
 - [[shufan-ai-native-data-platform]] — 数帆落地：EasyData 表知识图谱（物理/业务实体 + 质检入图）与 DataAgent 业务本体
 - [[table-knowledge-graph]] — 表知识图谱：本体化语义层在数据平台侧的一种具体实现
 - [[dataagent-ontology-harness]] — 语义层之上的 Harness 五道关（选数/计算/权限/验证/评测）
+- [[unity-ontology]] — Databricks 2026-12-16 发布：本体直接建在 Unity Catalog 内，从源资产继承权限
