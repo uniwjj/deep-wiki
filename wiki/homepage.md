@@ -5,7 +5,7 @@ aliases: [Deep Study, 知识库首页]
 tags: [meta, summary]
 sources: [2026/05/10/lint-stub.md]
 created: 2026-05-09
-updated: 2026-12-17
+updated: 2026-12-21
 ---
 
 # Deep Study
@@ -33,6 +33,7 @@ updated: 2026-12-17
 
 ## 最近更新
 
+- [[anthropic-scaling-agents]] — Anthropic Agent 团队规模实证（2026-12-15）：43,000 个并发 agent、5,300 名员工；14 项受控测试的 team scaling factor 0.38–0.91，100-agent 队到 95% 快 10 倍；抗体设计、显微镜与开放式科研的早期证据
 - [[unity-ontology]] — Databricks Unity Ontology（2026-12-16）：Learned / Modeled 双轨知识、五种 MCP 读写工具、Unity Catalog 权限继承；首版随 Unity Catalog OSS 开源，Genie + Genie Ontology 评测通过率 91%
 - [[meituan-aide-data-agent]] — 美团 AIDE 数据研发 Agent（2026-12-03）：人机协同、规范即配置、过程即资产；单 Agent 主控 + 专家按需委派、两类校验与有限重试、业务域语义层 + 知识飞轮、数据总线 + 三层评测；7 日留存 70%+、安全生产 13 万次
 - [[data-platform-2027-competitor-directions]] — 2027 数据平台竞品方向（2026-12-15，AI 判断 + 人工补充）：数字员工、语义回归、自进化 Harness 五条主线；RSI 分模型 RSI / Harness RSI / 业务递归，数据平台落点是后两类

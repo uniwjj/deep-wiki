@@ -3,9 +3,9 @@ title: 面向多 Agent 的容器化沙箱基础设施
 description: 阿里云多 Agent 容器化 Sandbox 实践——安全隔离/极致弹性/状态保持三大挑战，OpenKruise Agents 生命周期管理（休眠唤醒/池化/Commit/Checkpoint），MiniMax 与 Kimi 客户案例
 aliases: [Agent Sandbox, 容器化沙箱, OpenKruise Agents, Agent-Sandbox, 袁瑞杰]
 tags: [ai-agent, practice, tool]
-sources: [2026/08/11/多Agent协作论坛/02-袁瑞杰-面向多 Agent 的容器化沙箱基础设施实践.pdf]
+sources: [2026/08/11/多Agent协作论坛/02-袁瑞杰-面向多 Agent 的容器化沙箱基础设施实践.pdf, 2026/12/15/Evidence from scaling agents at Anthropic.html]
 created: 2026-08-11
-updated: 2026-08-11
+updated: 2026-12-21
 ---
 
 # 面向多 Agent 的容器化沙箱基础设施
@@ -142,6 +142,10 @@ MaxClaw / MaxHermes——控制平面与执行平面分离，海量 Agent 从「
 
 关键数据：**90% 虚拟化开销降低**（数千沙箱秒级并发启动）；**60%+ 沙箱启动提速**（镜像缓存 + Quota 热更新 burst，Python 类沙箱启动时间缩短过半）；**10万+ Pod 规模稳定调度**（调度器性能达开源数倍，千节点每秒数百 Pod 稳定运行）；**数秒克隆 RL 分支路径探索**（内存级 Checkpoint 快照，瞬时克隆数千副本供 MCTS 探索）。数据来源：阿里云 × Kimi（月之暗面）公开技术合作披露。
 
+## Anthropic 规模化 agent 的安全底座（2026-12）
+
+Anthropic Institute 在团队规模报告里自述：每个 agent 在可追踪的身份下运行（它自己的，或它为之工作的那个人的）；由 agent 之外的系统决定 agent 能做什么——在**沙箱**里跑代码、管理员可切断网络，沙箱外的**网关**默认阻断出站并只放行白名单站点，按任务敏感度把 agent 分入不同 **compartment**。详见 [[anthropic-scaling-agents]]。
+
 ## 相关页面
 
 - [[agent-multi-agent-collaboration]] — 多 Agent 协作模式（沙箱服务于多 Agent 执行）
@@ -149,3 +153,4 @@ MaxClaw / MaxHermes——控制平面与执行平面分离，海量 Agent 从「
 - [[agent-mcp-protocol]] — MCP 协议（沙箱上层的工具接入）
 - [[ai-agent-security]] — AI Agent 安全（沙箱安全隔离实践）
 - [[agent-architecture-patterns]] — Agent 架构模式
+- [[anthropic-scaling-agents]] — Anthropic 的 agent 团队规模实证（含沙箱、网关、compartment 的自述）

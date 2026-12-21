@@ -3,9 +3,9 @@ title: openJiuwen AgentOS——从 Model Scale up 走向 Agent Scale out
 description: 金雪锋（2026 Agent 大会主论坛 Keynote）介绍 openJiuwen 通用 AgentOS：Agent 架构范式从 Context/Harness 演进到 Coordination/Symbiosis；多智能体原生（Swarm Skills/AutoGenetic Memory）、自演进原生（蜂群多参数演进）、分布式可靠运行时（百万级 Agent）、算力亲和（Agentic Inference KVC 管理）四大设计理念及社区生态数据
 aliases: [JiuwenSwarm, openJiuwen, Agent Scale out, AgentOS, 蜂群智能体, Swarm]
 tags: [ai-agent, tool, concept]
-sources: [2026/08/11/主论坛Keynote演讲/03-金雪锋-JiuwenSwarm：从Model Scale up 走向 Agent Scale.pdf]
+sources: [2026/08/11/主论坛Keynote演讲/03-金雪锋-JiuwenSwarm：从Model Scale up 走向 Agent Scale.pdf, 2026/12/15/Evidence from scaling agents at Anthropic.html]
 created: 2026-08-11
-updated: 2026-08-11
+updated: 2026-12-21
 ---
 
 # openJiuwen AgentOS——从 Model Scale up 走向 Agent Scale out
@@ -50,6 +50,8 @@ updated: 2026-08-11
   - 技能包结构：`SKILL.md`、`roles/`、`workflow.md`、`bind.md`、`dependencies.yaml`、`scripts/workflow.py`；分组为元数据（团队角色定义、协作流程）、边界约束（工具依赖）、可控执行脚本
 - **Swarm 编排调度**：执行层 ReAct 与 Workflow 动静结合；任务层可抢占 Harness；协作层多 Agent 协同（自动+可控，SwarmFlow）、多模型路由
 - **AutoGenetic Memory**：自主生长、分层沉淀的组织级记忆基因库；**LoCoMo 评测准确率较 OpenClaw 提升 15%，Token 消耗降低 60%**
+
+> **2026-12 的量化旁证（Anthropic）**：team scaling factor 的 14 项测试 λ 为 0.38–0.91；100-agent 队达到最终得分 50% 比 10-agent 队快 4.2 倍、95% 快 10 倍。收益随任务可分解程度而变，且有 setup period。详见 [[team-scaling-factor]]、[[anthropic-scaling-agents]]。
 
 ### 自演进原生：全链路、多参数、蜂群协同
 
@@ -126,3 +128,5 @@ updated: 2026-08-11
 - [[agent-architecture-patterns]] — Agent 架构模式（Harness/Loop 工程）
 - [[claude-code-swarm]] — Claude Code Swarm 对等协作（Swarm 的另一工程实现）
 - [[enterprise-agi-framework]] — 企业级 AGI 框架（Mission-critical 应用与受治理智能资产）
+- [[anthropic-scaling-agents]] — Anthropic 的 agent 团队规模实证
+- [[team-scaling-factor]] — 团队扩展因子

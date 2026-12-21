@@ -3,9 +3,9 @@ title: Agent 设计模式阶梯
 description: 从 RAG 到 ReAct 的五种 Agent 设计模式——各自解决什么问题、边界在哪、怎么选与怎么组合，以及模式之上的工程体系
 aliases: [Agent 设计模式, 五种设计模式, 五种经典设计模式, Agent 能力阶梯, design pattern ladder]
 tags: [ai-agent, concept, comparison]
-sources: [2026/11/12/AI Agent 五种经典设计模式：Multi-Agent、ReAct、Plan-and-Execute 一篇讲透.html]
+sources: [2026/11/12/AI Agent 五种经典设计模式：Multi-Agent、ReAct、Plan-and-Execute 一篇讲透.html, 2026/12/15/Evidence from scaling agents at Anthropic.html]
 created: 2026-11-12
-updated: 2026-12-15
+updated: 2026-12-21
 ---
 
 # Agent 设计模式阶梯
@@ -72,6 +72,10 @@ updated: 2026-12-15
 
 原文的建议是：**先把业务任务拆清楚，再决定采用什么架构；简单任务不要过度设计，复杂任务不要指望一个 Prompt 就能解决**。Agent 的能力上限取决于模型，能否稳定完成真实业务任务，取决于背后的架构设计与工程体系。
 
+## 另一条轴：团队规模
+
+上述阶梯回答「用哪种模式组织任务」；Anthropic Institute 的 2026-12 报告提示还有一条独立的轴：**逐级加 agent、组成团队**。它用 team scaling factor λ 衡量「团队扩大 k 倍，达到同一分数的时间约变为 1/k^λ」：14 项内部测试的 λ 为 0.38–0.91；100-agent 队比 10-agent 队早 4.2 倍达到最终得分 50%、早 10 倍达到 95%，达到 95% 时只多 1.14 倍 output tokens。加人有 setup period 的固定开销，收益也随任务可分解程度而变——给足时间，小团队也能追上大团队。详见 [[team-scaling-factor]]、[[anthropic-scaling-agents]]。
+
 ## 相关页面
 
 - [[agent-design-paradigms]] — ReAct / Plan-and-Execute / Reflection 三种范式的机制细节与选型（本文只给能力边界，细节在那页）
@@ -83,3 +87,5 @@ updated: 2026-12-15
 - [[knowledge-retrieval-paradigms]] — RAG 在「三代知识检索范式」中的定位
 - [[sub-agent-vs-team]] — 多 Agent 的组织形态对比
 - [[manus-ai-product-principles]] — 产品侧取舍：为享受模型迭代红利，用单 Agent 而非多 Agent 或 Workflow
+- [[anthropic-scaling-agents]] — 八个月 agent 团队数据与受控实验
+- [[team-scaling-factor]] — 团队扩展因子

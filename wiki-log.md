@@ -1683,3 +1683,15 @@ Append-only record of wiki operations. Format: `[date] verb | subject`
 - 口径说明：来源为 DataFunTalk 转述（文末列 Databricks 官方资料 5 篇）；评测为完整 Agent 系统比较、非消融实验，原文未给任务数、模型版本与统计区间；AI Index 的 75% / 50% 基于 Unity Gateway 企业数据；图6/7 的界面数字为截图示例；40 亿美元融资为原文口径
 - 未改动既有 `sources/` 文件；正文复核回到 HTML
 - run `llm-wiki sync`
+
+## [2026-12-21] ingest | Evidence from scaling agents at Anthropic
+- 来源：The Anthropic Institute，2026-12-15 发布，作者 Zhengdong Wang（研究指导 Marina Favaro、Jack Clark）；原页 36k 字符正文，另有同文 full report（22 页）与 one-page summary（1 页）PDF
+- 归档：`sources/2026/12/15/Evidence from scaling agents at Anthropic.html`（自包含 HTML：内联原页 CSS，保留正文、16 幅编号图与 1 幅无编号「Two feedback loops」图、1 段显微镜视频，剥离导航/目录/脚本/下载按钮/复制按钮）+ 同名 `.md` sidecar（仅 frontmatter）；可双击阅读的下载副本存 `article-downloads/`
+- 配图逐幅视觉复核：图 1 员工/agent hours 与 AECI、图 2 人均峰值 agent 数、图 3 团队规模构成、图 4 公开消息收发方、图 5 对话伙伴数、图 6 任务时长、图 7 成功 session 难度、图 8 追上 3 月工作量耗时、图 9 训练步加速、图 10 14 项团队扩展因子、图 11 时间/ token 两条进度曲线、图 12 模型代际对比、图 13 抗体设计、图 14 显微镜观察（1/2 台）、图 15 开放科研结果数、图 16 分歧解决方式；另有 Two feedback loops 图与视频（视频未作逐帧内容复核，只确认题注）
+- created `anthropic-scaling-agents` — 八个月观测（43,000 并发 agent vs 5,300 员工；≥10 agent 团队 1%→72%；周级工作 4%→70%；开放题 5%→41%；工作量 3 月→10 月约 200×）+ 受控实验（T(N)=W/N^λ，14 项 λ 0.38–0.91，100-agent vs 10-agent 到 50% 快 4.2× / 到 95% 快 10×、token 2.5×→1.14×；setup period；模型代际；两个反馈回路）+ 以下学科早期证据（抗体设计 λ≈0.3；显微镜 λ≈0.6 与硬件上限；开放科研 λ≈1）+ 治理（身份/沙箱/网关/compartment、10 工作周监督成本、1/3 token 自查、分歧统计）
+- created `team-scaling-factor` — λ 定义、公式、测法、14 项分领域数值、时间-算力权衡与 setup period 的延迟幂律、其他场景 λ 与读法边界
+- updated `agent-multi-agent-collaboration`、`sub-agent-vs-team`、`agent-self-evolution`、`agent-capability-moore-law`、`ai-agent-security`、`agent-pattern-ladder`、`agent-sandbox-infrastructure`、`openjiuwen-agent-os` — 加规模收益、两个反馈回路、AECI 观测、安全与监督等对应段落与交叉引用
+- updated `ai-agent/agent-core/index`（新增两条 + 共 49→51 篇）、`ai-agent/index`（agent-core 48→51，修正为当前实际计数）、`homepage`（最近更新 +1）
+- 口径说明：观测数据仅来自 Anthropic 内部系统；时长/难度/成功与分歧标签由 Claude Sonnet 5.5 估计（每月约 20,000 个抽样 session）；AECI 是综合 benchmark 分数、不是 METR 任务时长；λ 是任务相关的内部测试经验值
+- 未改动既有 `sources/` 文件；正文复核回到 HTML
+- run `llm-wiki sync`

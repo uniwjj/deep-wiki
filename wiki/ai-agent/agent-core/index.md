@@ -5,12 +5,12 @@ aliases: [agent-core, Agent 理论]
 tags: [ai-agent, meta, summary]
 sources: [2026/05/10/lint-stub.md]
 created: 2026-05-18
-updated: 2026-11-12
+updated: 2026-12-21
 ---
 
 # Agent 基础理论
 
-Agent 核心理论与机制，共 49 篇。
+Agent 核心理论与机制，共 51 篇。
 
 ## 设计范式
 
@@ -44,6 +44,8 @@ Agent 核心理论与机制，共 49 篇。
 
 - [[agent-multi-agent-collaboration]] — 多 Agent 协作模式
 - [[sub-agent-vs-team]] — Sub-Agent vs Agent Team
+- [[anthropic-scaling-agents]] — Anthropic 八个月 agent 工作实证：43,000 个并发 agent、团队扩展因子、跨学科早期证据
+- [[team-scaling-factor]] — 团队扩展因子：T(N)=W/N^λ，14 项测试 λ 0.38–0.91
 - [[multi-llm-design]] — Multi-LLM 架构设计
 - [[parallel-thinking]] — 并行思考机制
 - [[agent-sandbox-infrastructure]] — 多 Agent 容器化沙箱基础设施：安全隔离/弹性/状态保持（OpenKruise Agents，2026-08 论坛）

@@ -3,9 +3,9 @@ title: Sub-Agent vs Agent Team
 description: 多 Agent 两种核心协作模式对比——Sub-Agent 隔离执行 vs Agent Team 实时协作，选型铁律：独立用 Sub-Agent，依赖用 Team
 aliases: [多Agent架构, Sub-Agent, Agent Team]
 tags: [ai-agent, concept, architecture]
-sources: [2026/05/09/Sub-Agent VS Agent Team：多智能体架构和上下文边界.md]
+sources: [2026/05/09/Sub-Agent VS Agent Team：多智能体架构和上下文边界.md, 2026/12/15/Evidence from scaling agents at Anthropic.html]
 created: 2026-05-09
-updated: 2026-05-09
+updated: 2026-12-21
 ---
 
 # Sub-Agent vs Agent Team
@@ -43,6 +43,10 @@ updated: 2026-05-09
 
 > "删除一个 Agent 往往比增加一个 Agent 更值钱。"
 
+## Agent Team 的规模收益（Anthropic 2026-12）
+
+Anthropic Institute 的受控测试把「团队该多大」量化了：14 项任务（Claude Fable 5.2，10/30/100 agent）的 **team scaling factor** λ 为 0.38–0.91，团队扩大 k 倍时达到同一分数的时间约变为 1/k^λ。100-agent 队达到最终得分的 50% 比 10-agent 队快 4.2 倍、达到 95% 快 10 倍；λ 由任务能否拆成独立部分决定，且开头有 setup period（加人几乎不提速）。给足时间，小团队也能追上。详见 [[anthropic-scaling-agents]]、[[team-scaling-factor]]。
+
 ## 相关页面
 
 - [[agent-harness-overview]] — Harness 综述
@@ -50,6 +54,8 @@ updated: 2026-05-09
 - [[openclaw]] — OpenClaw SubAgent + Routed Agent
 - [[hermes-agent]] — Hermes PLUR 经验传播
 - [[agent-multi-agent-collaboration]] — 多 Agent 协作
+- [[anthropic-scaling-agents]] — Anthropic 的八个月 agent 团队数据与受控实验
+- [[team-scaling-factor]] — 团队扩展因子
 
 ## 三框架多 Agent 对比
 

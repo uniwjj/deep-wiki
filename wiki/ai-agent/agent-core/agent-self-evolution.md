@@ -3,9 +3,9 @@ title: 自进化智能体——研究与实践
 description: 肖仰华（复旦大学）2026 Agent 大会主论坛 Keynote——自进化智能体的四个闭环（经验沉淀→可学习更新→验证写回→持续评估）、"资产-决策-治理"视图、九大技术方向前沿综述（记忆/Skill/工作流/工具/训练/环境/用户模型/安全/架构）、GenericAgent 极简自进化实践（<30K 上下文、9 原子工具、四条进化铁律、Token 成本 1/3-1/10）与落地原则（可审计/可评测/可回滚的改进闭环、Harness 进化、人审产品化）
 aliases: [自进化智能体, Self-Evolving Agent, Self-Evolving Agents, GenericAgent, 自进化Agent, 大模型驱动的自进化智能体, 肖仰华, Agent 自进化]
 tags: [ai-agent, concept, practice]
-sources: [2026/08/11/主论坛Keynote演讲/01-肖仰华-大模型驱动的自进化智能体研究与实践.pdf, 2026/12/15/2027数据平台竞品方向（AI判断，含RSI补充）.md]
+sources: [2026/08/11/主论坛Keynote演讲/01-肖仰华-大模型驱动的自进化智能体研究与实践.pdf, 2026/12/15/2027数据平台竞品方向（AI判断，含RSI补充）.md, 2026/12/15/Evidence from scaling agents at Anthropic.html]
 created: 2026-08-11
-updated: 2026-12-15
+updated: 2026-12-21
 ---
 
 # 自进化智能体——研究与实践
@@ -45,6 +45,15 @@ updated: 2026-12-15
 | ④ | **持续评估**（Continuous Evaluation） | 在未来任务中检验收益、迁移与风险，触发下一轮更新 |
 
 概念依据：*Self-Improvements in Modern Agentic Systems: A Survey*（arXiv:2607.13104）。
+
+## 两个反馈回路：模型自改进 × agent team 自改进（Anthropic 2026-12）
+
+Anthropic Institute 把 AI R&D 的加速拆成两个可能相互喂力的回路：
+
+- **Loop 1 — 模型自改进**：更好的模型 → 更好的训练数据和算法 → 更好的模型。
+- **Loop 2 — agent team 自改进**：agent 团队在运行中改进自己使用的软件与协调方式 → 更好的 agent team → 用它们加速 AI 研究 → 为下一代模型提供更多被测试的研究想法。
+
+作者举了一个实例：数学证明测试中的 agent 队为缺失引理建了共享队列，让其他 agent 认领任务，避免重复劳动。同任务对比也显示两条轴都在起作用：1 个 Opus 5 agent 把训练步加速 1.2×，4 个 Opus 5 为 1.4×，1 个 Opus 5.5 为 1.9×。详见 [[anthropic-scaling-agents]]、[[team-scaling-factor]]。
 
 ## "资产—决策—治理"视图
 
@@ -445,3 +454,5 @@ AI 的大规模使用并没有显著降低当代人的工作压力，因为劳�
 - [[ai-governance]] — AI 治理（安全与溯源贯穿自进化生命周期）
 - [[openjiuwen-agent-os]] — JiuwenSwarm（同一主论坛：从 Model Scale up 走向 Agent Scale）
 - [[data-platform-2027-competitor-directions]] — 2027 数据平台竞品方向：模型 RSI / Harness RSI / 业务递归三层划分与五条判断
+- [[anthropic-scaling-agents]] — Anthropic 的 agent team 自改进与两个反馈回路
+- [[team-scaling-factor]] — 团队扩展因子（加 agent 换时间）

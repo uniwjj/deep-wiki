@@ -3,9 +3,9 @@ title: 智能体能力的新摩尔定律
 description: METR 的实证观测——智能体能以 50% 成功率独立完成的任务时长自 2019 年起约每 7 个月翻一番，从 2022 年的 30 秒到今天的 1 个工作日，2030 年代初将达数年
 aliases: [智能体新摩尔定律, Agent Moore's Law, METR, 任务时长翻倍, task-length doubling, 50% 成功率任务时长]
 tags: [ai-agent, ai-ml, concept]
-sources: [2026/10/30/《创业维艰》作者最新万字长文：AI让懂业务的人重新说了算.html]
+sources: [2026/10/30/《创业维艰》作者最新万字长文：AI让懂业务的人重新说了算.html, 2026/12/15/Evidence from scaling agents at Anthropic.html]
 created: 2026-10-30
-updated: 2026-10-30
+updated: 2026-12-21
 ---
 
 # 智能体能力的新摩尔定律
@@ -25,6 +25,12 @@ updated: 2026-10-30
 文章指出，最近的进展甚至更快，并且在编程之外的领域也呈现出类似趋势。
 
 > 译文图注（图 4，数据来源 METR，截至 2026-05-08）：自 2019 年起，智能体以 50% 成功率独立完成的软件任务时长约每 7 个月翻一番，近期模型（如 Claude Opus 4.6、Claude Mythos Preview）已突破 12～17 小时人类工作量。
+
+## Anthropic 的 AECI 观测（2026-12）
+
+Anthropic Institute 用 **Anthropic Epoch Capabilities Index（AECI）**——把研究生级科学、修软件、用电脑等 benchmark 合成一个分数的指数——报告：Claude 自 2025 年底以来的改进速度是此前年份的两倍多；2024-01 到 2025-10 的趋势线之外，当前读数标注为 **2.2× above trend**。同期 agent 工作小时数增长 500 倍，员工数大体沿趋势（图 1 标注 2.7×）；2026-10 约有 43,000 个 agent 同时运行。
+
+**口径不同**：AECI 是综合 benchmark 分数，不是 METR 的任务时长指标；但两者都描述「能力在加速」。完整报告见 [[anthropic-scaling-agents]]。
 
 ## 为什么这条曲线重要
 
@@ -51,3 +57,4 @@ Ali Ghodsi 的解释是："**AI 没有智力问题，它有的是上下文问题
 - [[agent-evaluation-framework]] — 智能体评测框架：如何度量"能不能干完"
 - [[agent-self-evolution]] — 智能体在闭环中自我改进的机制
 - [[kimi-long-horizon-agentic]] — 长时程智能体的另一种工程视角
+- [[anthropic-scaling-agents]] — Anthropic 的 AECI 观测与 agent 团队规模实证
